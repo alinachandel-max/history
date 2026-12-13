@@ -65,7 +65,8 @@ const st=document.createElement('style');st.textContent=`
 #burg{display:flex;order:1}
 #bar:not(.mopen) .wrap>*:not(.brand):not(#burg){display:none!important}
 #bar.mopen .wrap>.scroll,#bar.mopen .wrap>.cur{display:none!important}
-#bar.mopen .wrap{padding-bottom:12px}
+#bar.mopen .wrap{height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:8px;background:#fff}
+#bar.mopen{box-shadow:0 12px 32px rgba(0,0,0,.08)}
 #bar.mopen .wrap>.fs,#bar.mopen #openC,#bar.mopen #authB,#bar.mopen #openP{display:flex!important;order:2;flex-basis:100%;align-items:center;justify-content:flex-start;min-height:48px;padding:0 4px;font-size:16px;color:#111;border-top:1px solid #eee;border-radius:0}
 #bar.mopen .wrap>.fs{gap:8px}
 #bar.mopen .wrap>.fs button{border-top:0;font-size:16px;color:#111}
