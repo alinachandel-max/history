@@ -63,7 +63,8 @@ const st=document.createElement('style');st.textContent=`
 #bar .wrap{flex-wrap:wrap;height:auto;min-height:60px;row-gap:0}
 #bar .brand{order:0}
 #burg{display:flex;order:1}
-#bar .wrap>*:not(.brand):not(#burg){display:none!important}
+#bar:not(.mopen) .wrap>*:not(.brand):not(#burg){display:none!important}
+#bar.mopen .wrap>.scroll,#bar.mopen .wrap>.cur{display:none!important}
 #bar.mopen .wrap{padding-bottom:12px}
 #bar.mopen .wrap>.fs,#bar.mopen #openC,#bar.mopen #authB,#bar.mopen #openP{display:flex!important;order:2;flex-basis:100%;align-items:center;justify-content:flex-start;min-height:48px;padding:0 4px;font-size:16px;color:#111;border-top:1px solid #eee;border-radius:0}
 #bar.mopen .wrap>.fs{gap:8px}
