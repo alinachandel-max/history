@@ -54,3 +54,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')pnl.classList.remove
 })();
 
 try{const f=location.pathname.split("/").pop();if(/^ch\d+\.html$/.test(f))localStorage.setItem("lastCh",f)}catch(e){}
+// ---- mobile burger menu ----
+(()=>{const bar=document.getElementById('bar');if(!bar)return;const w=bar.querySelector('.wrap');if(!w)return;
+const st=document.createElement('style');st.textContent=`
+#burg{display:none;flex:none;margin-left:auto;width:44px;height:44px;min-height:44px;padding:0;align-items:center;justify-content:center;background:none;border:0;border-radius:8px;cursor:pointer;color:#111}
+#burg svg{display:block}
+@media(max-width:700px){
+#bar .wrap{flex-wrap:wrap;height:auto;min-height:60px;row-gap:0}
+#bar .brand{order:0}
+#burg{display:flex;order:1}
+#bar .wrap>*:not(.brand):not(#burg){display:none!important}
+#bar.mopen .wrap{padding-bottom:12px}
+#bar.mopen .wrap>.fs,#bar.mopen #openC,#bar.mopen #authB,#bar.mopen #openP{display:flex!important;order:2;flex-basis:100%;align-items:center;justify-content:flex-start;min-height:48px;padding:0 4px;font-size:16px;color:#111;border-top:1px solid #eee;border-radius:0}
+#bar.mopen .wrap>.fs{gap:8px}
+#bar.mopen .wrap>.fs button{border-top:0;font-size:16px;color:#111}
+#bar.mopen #openP #cnt{margin-left:8px}
+}`;document.head.appendChild(st);
+const b=document.createElement('button');b.id='burg';b.setAttribute('aria-label','Меню');b.setAttribute('aria-expanded','false');
+const ico=o=>o?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+b.innerHTML=ico(false);w.appendChild(b);
+const set=o=>{bar.classList.toggle('mopen',o);b.innerHTML=ico(o);b.setAttribute('aria-expanded',String(o))};
+b.onclick=e=>{e.stopPropagation();set(!bar.classList.contains('mopen'))};
+w.addEventListener('click',e=>{const t=e.target.closest('#openC,#authB,#openP');if(t)set(false)});
+document.addEventListener('click',e=>{if(!bar.contains(e.target))set(false)});
+})();
