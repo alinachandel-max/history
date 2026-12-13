@@ -27,12 +27,12 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 /* top bar */
 #bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-#bar .brand{font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
+#bar .brand{text-decoration:none;font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
 #bar .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{display:none}}
+@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
@@ -305,7 +305,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
-  <span class="brand">История</span><span class="cur">Орда и Великое княжество Литовское</span>
+  <a class="brand" href="./">История</a><span class="cur">Орда и Великое княжество Литовское</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
   <button id="openC">Весь курс</button>
@@ -541,7 +541,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 
 <div id="qv" role="dialog" aria-label="Тест"><div class="qvh"><span class="t">Тест · Орда и Великое княжество Литовское</span><span id="qvp"></span><button id="qvx" aria-label="Закрыть">✕</button></div><div class="qvbar"><span id="qvbar"></span></div><div class="qvw"><div id="qvb"></div></div><div class="qvf"><div class="qnav" id="qvn"></div></div></div>
 <script id="manifest" type="application/json">[{"file": "horde_coin.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Coin_of_Jani_Beg,_Gulistan_mint._Dated_AH_753_(1352-3_CE).jpg", "author": "CNG coins (фото)", "date": "2023", "license": "CC BY-SA 3.0", "w": 800, "h": 398}, {"file": "ice_battle.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.06,_page_085_-_Battle_of_the_Ice.jpg", "author": "Лицевой летописный свод", "date": "XVI век", "license": "Public domain", "w": 1000, "h": 1845}, {"file": "kivshenko_sergius.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B8%D0%B2%D1%88%D0%B5%D0%BD%D0%BA%D0%BE._%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D0%B9_%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9_%D0%B8_%D0%A1%D0%B5%D1%80%D0%B3%D0%B8%D0%B9_%D0%A0%D0%B0%D0%B4%D0%BE%D0%BD%D0%B5%D0%B6%D1%81%D0%BA%D0%B8%D0%B9.jpg", "author": "Алексей Кившенко", "date": "1880", "license": "Public domain", "w": 1200, "h": 887}, {"file": "kulikovo_minia.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Kulikovo_17th_century_miniature.jpg", "author": "неизвестный мастер", "date": "XVII век", "license": "Public domain", "w": 1000, "h": 1179}, {"file": "matejko_grunwald.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Jan_Matejko,_Bitwa_pod_Grunwaldem.jpg", "author": "Ян Матейко", "date": "1878", "license": "Public domain", "w": 1600, "h": 710}, {"file": "rashid_mongols.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Bataille_entre_mongols_%26_chinois_(1211).jpeg", "author": "Герат, ок. 1430", "date": "1430", "license": "Public domain", "w": 1600, "h": 981}, {"file": "rublev_trinity.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Angelsatmamre-trinity-rublev-1410.jpg", "author": "Андрей Рублёв", "date": "1412", "license": "Public domain", "w": 1300, "h": 1619}, {"file": "vladimir_siege.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.11,_p.213_-_Sack_of_Vladimir.gif", "author": "Лицевой летописный свод", "date": "XVI век", "license": "Public domain", "w": 827, "h": 1574}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {

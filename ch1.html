@@ -27,12 +27,12 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 /* top bar */
 #bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-#bar .brand{font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
+#bar .brand{text-decoration:none;font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
 #bar .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{display:none}}
+@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
@@ -305,7 +305,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
-  <span class="brand">История</span><span class="cur">До Руси: степь, славяне, Византия, варяги</span>
+  <a class="brand" href="./">История</a><span class="cur">До Руси: степь, славяне, Византия, варяги</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
   <button id="openC">Весь курс</button>
@@ -569,7 +569,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 
 <div id="qv" role="dialog" aria-label="Тест"><div class="qvh"><span class="t">Тест · До Руси: степь, славяне, Византия, варяги</span><span id="qvp"></span><button id="qvx" aria-label="Закрыть">✕</button></div><div class="qvbar"><span id="qvbar"></span></div><div class="qvw"><div id="qvb"></div></div><div class="qvf"><div class="qnav" id="qvn"></div></div></div>
 <script id="manifest" type="application/json">[{"file": "gnezdovo.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:01881_Vikings_artefacts_from_Gnezdovo,_Smolensk.jpg", "author": "Рисунок из отчёта о раскопках", "date": "1881", "license": "CC0", "w": 1600, "h": 793}, {"file": "hagia_sophia.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Interior_Panorama.jpg", "author": "Ronan Reinart", "date": "2010", "license": "CC BY-SA 3.0", "w": 1600, "h": 1264}, {"file": "justinian_ravenna.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Meister_von_San_Vitale_in_Ravenna.jpg", "author": "мастер Сан-Витале, Равенна", "date": "ок. 547", "license": "Public domain", "w": 1409, "h": 1907}, {"file": "khazar_coin.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Khazar_coin_Spillings_Hoard.jpg", "author": "W.carter", "date": "2015", "license": "CC BY-SA 4.0", "w": 1031, "h": 1031}, {"file": "pectoral_scythian.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Pektoral111.JPG", "author": "Terminator", "date": "2006", "license": "Public domain", "w": 1233, "h": 1176}, {"file": "radz_varangians.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Calling_of_varangians_01.jpg", "author": "неизвестный мастер", "date": "XV век", "license": "Public domain", "w": 1600, "h": 911}, {"file": "roerich_guests.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Nicholas_Roerich,_Guests_from_Overseas.jpg", "author": "Николай Рерих", "date": "1901", "license": "Public domain", "w": 1600, "h": 1206}, {"file": "runestone_ingvar.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:S%C3%B6_179,_Gripsholm.JPG", "author": "Berig", "date": "2008", "license": "CC BY-SA 3.0", "w": 1228, "h": 1800}, {"file": "siemiradzki_funeral.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Funeral_of_ruthenian_noble_by_Siemiradzki.jpg", "author": "Генрих Семирадский", "date": "1884", "license": "Public domain", "w": 1600, "h": 1131}, {"file": "skylitzes_fire.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Greekfire-madridskylitzes1.jpg", "author": "неизвестный мастер", "date": "XII век", "license": "Public domain", "w": 1600, "h": 819}, {"file": "staraya_ladoga.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:The_Fortress_Of_Staraya_Ladoga._Klimentovskaya_and_Vorotnaya_towers.jpg", "author": "Александр Байдуков", "date": "2020", "license": "CC BY-SA 4.0", "w": 1600, "h": 1067}, {"file": "vasnetsov_varangians.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%80%D1%8F%D0%B3%D0%B8.jpg", "author": "Виктор Васнецов", "date": "до 1913", "license": "Public domain", "w": 1600, "h": 1129}, {"file": "zbruch_idol.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Svetovid_%E2%80%93_Zbruch_Idol_(MAK-63).jpg", "author": "неизвестный мастер", "date": "X век (?)", "license": "Public domain", "w": 1600, "h": 1600}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {

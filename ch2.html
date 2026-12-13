@@ -27,12 +27,12 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 /* top bar */
 #bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-#bar .brand{font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
+#bar .brand{text-decoration:none;font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
 #bar .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{display:none}}
+@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
@@ -305,7 +305,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
-  <span class="brand">История</span><span class="cur">Киевская Русь и крещение</span>
+  <a class="brand" href="./">История</a><span class="cur">Киевская Русь и крещение</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
   <button id="openC">Весь курс</button>
@@ -557,7 +557,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 
 <div id="qv" role="dialog" aria-label="Тест"><div class="qvh"><span class="t">Тест · Киевская Русь и крещение</span><span id="qvp"></span><button id="qvx" aria-label="Закрыть">✕</button></div><div class="qvbar"><span id="qvbar"></span></div><div class="qvw"><div id="qvb"></div></div><div class="qvf"><div class="qnav" id="qvn"></div></div></div>
 <script id="manifest" type="application/json">[{"file": "boris_gleb.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Unknow_-_St_Boris_and_St_Gleb_-_Google_Art_Project.jpg", "author": "неизвестный иконописец", "date": "середина XIV века", "license": "Public domain", "w": 1177, "h": 1800}, {"file": "lebedev_svyatoslav.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Lebedev_Svyatoslavs_meeting_with_Emperor_John.jpg", "author": "Клавдий Лебедев", "date": "ок. 1880", "license": "Public domain", "w": 851, "h": 921}, {"file": "ostromir.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Ostromir_luke.jpg", "author": "неизвестный мастер", "date": "1056–1057", "license": "Public domain", "w": 1600, "h": 1734}, {"file": "pechersk.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Dormition_and_Refectory_Churches_Lavra.jpg", "author": "Daniel Kraft", "date": "2019", "license": "CC BY-SA 3.0", "w": 1600, "h": 842}, {"file": "radz_olga.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Revenge_of_S._Olga_(Radzivill_Chronicle).jpg", "author": "неизвестный мастер", "date": "XV век", "license": "Public domain", "w": 667, "h": 1800}, {"file": "skylitzes_olga.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Reception_by_Emperor_Constantine_Porphyrogenitus_of_Princess_Olga_and_her_entourage.jpg", "author": "Мадридский Скилица", "date": "XII век", "license": "CC BY-SA 4.0", "w": 900, "h": 503}, {"file": "sophia_kyiv.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Saint_Sophia_Cathedral_Kiev.jpg", "author": "Daniel Kraft", "date": "2019", "license": "CC BY-SA 3.0", "w": 1600, "h": 1600}, {"file": "sophia_kyiv_oranta.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Oranta-Kyiv.jpg", "author": "неизвестный мастер", "date": "XI век", "license": "Public domain", "w": 1303, "h": 1800}, {"file": "vasnetsov_baptism.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Vasnetsov_Bapt_Vladimir_fresco_in_Kiev.jpg", "author": "Виктор Васнецов", "date": "1885–1893", "license": "Public domain", "w": 1000, "h": 731}, {"file": "yaroslav_daughters.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Daughters_of_Yaroslav_the_Wise.jpg", "author": "неизвестный мастер", "date": "XI век", "license": "Public domain", "w": 836, "h": 590}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {

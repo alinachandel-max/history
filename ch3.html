@@ -27,12 +27,12 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 /* top bar */
 #bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-#bar .brand{font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
+#bar .brand{text-decoration:none;font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
 #bar .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{display:none}}
+@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
@@ -305,7 +305,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
-  <span class="brand">История</span><span class="cur">Раздробленность: Новгород, Галич, Владимир</span>
+  <a class="brand" href="./">История</a><span class="cur">Раздробленность: Новгород, Галич, Владимир</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
   <button id="openC">Весь курс</button>
@@ -548,7 +548,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 
 <div id="qv" role="dialog" aria-label="Тест"><div class="qvh"><span class="t">Тест · Раздробленность: Новгород, Галич, Владимир</span><span id="qvp"></span><button id="qvx" aria-label="Закрыть">✕</button></div><div class="qvbar"><span id="qvbar"></span></div><div class="qvw"><div id="qvb"></div></div><div class="qvf"><div class="qnav" id="qvn"></div></div></div>
 <script id="manifest" type="application/json">[{"file": "birch_bark.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Birch_bark_letter_N_955.jpg", "author": "сваха Милуша", "date": "XII век", "license": "Public domain", "w": 1600, "h": 1213}, {"file": "bogolyubovo.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:%D0%A3%D0%B1%D0%B8%D0%B9%D1%81%D1%82%D0%B2%D0%BE_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D1%8F_%D0%91%D0%BE%D0%B3%D0%BE%D0%BB%D1%8E%D0%B1%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.jpg", "author": "Радзивилловская летопись", "date": "конец XV века", "license": "Public domain", "w": 1600, "h": 923}, {"file": "dmitrievsky.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Vladimir._Cathedral_of_Saint_Demetrius_P5191027_3285.jpg", "author": "Alexxx1979", "date": "2025", "license": "CC BY-SA 4.0", "w": 1600, "h": 1280}, {"file": "galich.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Daniel_of_Galicia_and_his_mother_meet_the_papal_envoy.jpg", "author": "неизвестный мастер", "date": "1905", "license": "CC BY-SA 4.0", "w": 1600, "h": 1105}, {"file": "lebedev_veche.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Veche_of_Novgorod.jpg", "author": "Андрей Рябушкин", "date": "конец XIX века", "license": "Public domain", "w": 1600, "h": 1050}, {"file": "nerl.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Bogolyubovo._Church_of_the_Intercession_on_the_Nerl_P7130014_2350.jpg", "author": "Alexxx1979", "date": "2020", "license": "CC BY-SA 4.0", "w": 1600, "h": 1066}, {"file": "novgorod_sophia.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Veliky_Novgorod._Cathedral_of_Saint_Sophia_P7201015_2350.jpg", "author": "Alexxx1979", "date": "2020", "license": "CC BY-SA 4.0", "w": 1600, "h": 1066}, {"file": "onfim.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Birch_bark_manuscript_200_Novgorod_GIM.jpg", "author": "Лапоть", "date": "2012", "license": "CC0", "w": 1600, "h": 1391}, {"file": "perov_yaroslavna.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%BE%D0%B2_%D0%9F%D0%BB%D0%B0%D1%87_%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B.jpg", "author": "Василий Перов", "date": "1881", "license": "Public domain", "w": 758, "h": 962}, {"file": "polovtsian_baba.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Polovtsian_Stone_Statues_Polohy_Museum_05_(YDS_4560).jpg", "author": "Nataliya Shestakova", "date": "2017", "license": "CC BY 4.0", "w": 1313, "h": 1800}, {"file": "slovo_first.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Slovo_o_polku_igoreve_1800.djvu", "author": "неизвестный мастер", "date": "", "license": "Public domain", "w": 1260, "h": 1800}, {"file": "vasnetsov_igor.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:1880_Vasnetsov_Nach_der_Schlacht_von_Igor_anagoria.JPG", "author": "Виктор Васнецов", "date": "1880", "license": "Public domain", "w": 1600, "h": 859}, {"file": "vladimir_icon.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg", "author": "неизвестный иконописец (фото Michel Bakni)", "date": "2020", "license": "Public domain", "w": 1236, "h": 1800}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {

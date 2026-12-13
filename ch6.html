@@ -27,12 +27,12 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 /* top bar */
 #bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 #bar .wrap{display:flex;align-items:center;gap:12px;height:60px}
-#bar .brand{font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
+#bar .brand{text-decoration:none;font:20px/1 "Ruslan Display",serif;color:var(--cin);white-space:nowrap;position:relative;top:4px}
 #bar .scroll{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{display:none}}
+@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
@@ -305,7 +305,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
-  <span class="brand">История</span><span class="cur">Иван Грозный, Казань, Сибирь</span>
+  <a class="brand" href="./">История</a><span class="cur">Иван Грозный, Казань, Сибирь</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
   <button id="openC">Весь курс</button>
@@ -547,7 +547,7 @@ header button.x{border:0;background:none;min-height:40px;width:40px;padding:0;fo
 
 <div id="qv" role="dialog" aria-label="Тест"><div class="qvh"><span class="t">Тест · Иван Грозный, Казань, Сибирь</span><span id="qvp"></span><button id="qvx" aria-label="Закрыть">✕</button></div><div class="qvbar"><span id="qvbar"></span></div><div class="qvw"><div id="qvb"></div></div><div class="qvf"><div class="qnav" id="qvn"></div></div></div>
 <script id="manifest" type="application/json">[{"file": "apostol_1564.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Apostol_1564_Frontispis.jpg", "author": "Иван Фёдоров, Пётр Мстиславец", "date": "1563/1564", "license": "Public domain", "w": 1600, "h": 1175}, {"file": "basil_cathedral.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Basil-cathedral-morning.jpg", "author": "A.Savin", "date": "2009", "license": "CC BY-SA 3.0", "w": 1125, "h": 1800}, {"file": "kazan_siege.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Capture_of_Kazan,_Ivan_the_Terrible_(Grigoriy_Ugryumov).jpg", "author": "Григорий Угрюмов", "date": "до 1800", "license": "Public domain", "w": 791, "h": 1000}, {"file": "narva_flyer.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Livonia.jpg", "author": "Георг Бресляйн, Нюрнберг", "date": "1561", "license": "Public domain", "w": 682, "h": 883}, {"file": "nevrev_philip.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Wassiljewitsch_Newrew_-_Philip_II,_Metropolitan_of_Moscow_and_Malyuta_Skuratov.jpg", "author": "Николай Неврев", "date": "1898", "license": "Public domain", "w": 1000, "h": 783}, {"file": "oprichniki_vasnetsov.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B2%D1%80%D0%B5%D0%B2_%D0%9D.%D0%92._%D0%9E%D0%BF%D1%80%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%D0%B8.JPG", "author": "Николай Неврев", "date": "конец 1890-х", "license": "Public domain", "w": 1600, "h": 1064}, {"file": "repin_ivan.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:R%C3%A9pine_Ivan_le_Terrible_et_son_fils_Ivan_principale_version_1883_-_1885.jpg", "author": "Илья Репин", "date": "1883–1885", "license": "Public domain", "w": 1600, "h": 1245}, {"file": "surikov_ermak.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Vasily_Surikov_-_Yermak%27s_Conquest_of_Siberia_-_Google_Art_Project.jpg", "author": "Василий Суриков", "date": "1895", "license": "Public domain", "w": 1600, "h": 745}, {"file": "vasnetsov_ivan4.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Vasnetsov_Ioann_4.jpg", "author": "Виктор Васнецов", "date": "1897", "license": "Public domain", "w": 961, "h": 1800}, {"file": "yermak_remezov.jpg", "page_url": "https://commons.wikimedia.org/wiki/File:Yermak_Timofeyevich_and_his_band_of_adventurers_crossing_the_Ural_Mountains_at_Tagil,_entering_Asia_from_Europe.jpg", "author": "Семён Ремезов", "date": "1697–1703", "license": "Public domain", "w": 852, "h": 767}]</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script>
 {
