@@ -53,4 +53,4 @@ if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!window.__sbIn){wind
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pnl.classList.remove('open')});
 })();
 
-try{localStorage.setItem("lastCh",location.pathname.split("/").pop()||"ch1.html")}catch(e){}
+try{const f=location.pathname.split("/").pop();if(/^ch\d+\.html$/.test(f))localStorage.setItem("lastCh",f)}catch(e){}
