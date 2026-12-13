@@ -52,3 +52,5 @@ ready.then(render);
 if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!window.__sbIn){window.__sbIn=1;ready.then(s=>{if(!s)location.reload()})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pnl.classList.remove('open')});
 })();
+
+try{localStorage.setItem("lastCh",location.pathname.split("/").pop()||"ch1.html")}catch(e){}
