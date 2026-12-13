@@ -32,7 +32,8 @@ button.pri{background:var(--cin);border-color:var(--cin);color:#fff}
 #bar .scroll a{flex:none;font-size:14px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--mute);white-space:nowrap}
 #bar .scroll a.on{color:var(--ink);background:var(--card)}
 #prog{height:3px;background:var(--cin);width:0;transition:width .3s}
-@media(max-width:700px){#bar .brand{font-size:15px;top:3px}}
+#bar .brand{flex:none}
+@media(max-width:700px){#bar .brand{font-size:14px;top:3px;margin-right:2px}#bar .wrap{gap:0}#bar button{padding:0 6px}}
 /* hero */
 .hero{background:#fff;color:#111;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding-top:40px;padding-bottom:40px}
