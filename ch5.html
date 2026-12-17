@@ -321,6 +321,7 @@ figure.map.full figcaption,figure.map.full .mnote{display:none}
 body.mapfull{overflow:hidden}
 @media (max-width:700px){.msv svg{min-width:0!important}.mtg button{padding:0 16px}}
 /*/mapfs*/#bar{transition:transform .28s ease}body.hbar #bar{transform:translateY(calc(-100% + 3px))}aside .stick{transition:top .28s ease}body.hbar aside .stick{top:36px}
+#bar a.mapb{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font:700 14px Manrope,sans-serif;color:var(--mute);border-radius:8px;text-decoration:none;white-space:nowrap}#bar a.mapb:hover{color:var(--ink);background:#f4f4f4}@media(max-width:700px){#bar a.mapb{display:none}}
 </style>
 </head>
 <body class="h2v hb2">
@@ -328,7 +329,7 @@ body.mapfull{overflow:hidden}
   <a class="brand" href="./">История</a><span class="cur">Возвышение Москвы, Иван III</span>
   <nav class="scroll" id="nav"></nav>
   <span class="fs" role="group" aria-label="Размер текста"><button id="fsM" aria-label="Уменьшить шрифт">A−</button><button id="fsP" aria-label="Увеличить шрифт">A+</button></span>
-  <button id="openC">Весь курс</button>
+  <a class="mapb" href="rusmap.html">Карта до Руси</a><button id="openC">Весь курс</button>
   <button id="openP" aria-label="Заметки">Заметки <span id="cnt">0</span></button>
 </div><div id="prog"></div></div>
 
