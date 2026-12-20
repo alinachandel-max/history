@@ -323,6 +323,272 @@ body.mapfull{overflow:hidden}
 /*/mapfs*/#bar{transition:transform .28s ease}body.hbar #bar{transform:translateY(calc(-100% + 3px))}aside .stick{transition:top .28s ease}body.hbar aside .stick{top:36px}
 #bar a.mapb{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font:700 14px Manrope,sans-serif;color:var(--mute);border-radius:8px;text-decoration:none;white-space:nowrap}#bar a.mapb:hover{color:var(--ink);background:#f4f4f4}@media(max-width:700px){#bar a.mapb{display:none}}
 </style>
+<style>/*reels*/
+/* ===== Лента-«рилсы» для мобильной версии (body.reels) ===== */
+body.reels{--bg:#000;--card:#121212;--card2:#1f1f1f;--ink:#ededed;--ink2:#fff;--mute:#8f8f8f;--mute2:#6f6f6f;--line:#2a2a2a;--chip:#262626;--sheet:#161616;--inv:#fff;--invt:#000;
+  --fs:17.5px;background:var(--bg);overflow:hidden;height:100%;overscroll-behavior:none}
+body.reels.rl-light{--bg:#fff;--card:#fff;--card2:#f0f0ee;--ink:#1c1c1c;--ink2:#000;--mute:#6f6f6f;--mute2:#8a8a8a;--line:#dcdcdc;--chip:#e6e6e4;--sheet:#fff;--inv:#111;--invt:#fff}
+body.reels.rl-big{--fs:20px}
+html:has(body.reels){background:#000;overflow:hidden;height:100%}
+html:has(body.rl-light){background:#fff}
+body.reels>#bar,body.reels>header.hero,body.reels>main,body.reels>footer{display:none!important}
+
+#rbar{position:fixed;z-index:25;bottom:24px;left:calc(max(10px,(100vw - 500px) / 2) + 10px);display:flex;gap:4px;color:#111}
+body.rdark #rbar{color:#fff}
+#rbar button{width:44px;height:44px;border:0;background:none;color:inherit;border-radius:22px;display:grid;place-items:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rbar button svg{width:24px;height:24px}
+#rbar .badge{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#111;color:#fff;font:700 11px/17px Manrope,sans-serif;text-align:center;box-sizing:border-box}
+body.rdark #rbar .badge{background:#fff;color:#000}
+#rbar .badge:empty{display:none}
+#rprog{position:fixed;z-index:26;bottom:5px;left:calc(max(10px,(100vw - 500px) / 2) + 28px);right:calc(max(10px,(100vw - 500px) / 2) + 28px);height:2px;background:var(--line);border-radius:1px;overflow:hidden}
+#rprog i{display:block;height:100%;width:0;background:var(--ink2);transition:width .25s}
+
+#feed{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);outline:none}
+#feed::-webkit-scrollbar{display:none}
+#feed.pk .rb{justify-content:flex-start!important}
+.reel{height:var(--rh,100dvh);box-sizing:border-box;padding:10px 10px 14px;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center}
+.rc{flex:1;max-width:500px;min-width:0;display:flex;flex-direction:column;background:var(--card);color:var(--ink);
+  border-radius:28px;corner-shape:squircle;overflow:hidden;position:relative;touch-action:manipulation}
+@supports (corner-shape:squircle){.rc{border-radius:56px}}
+.rh{flex:none;padding:20px 24px 0;font:600 13px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.rh span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.rb{flex:1;min-height:0;overflow:hidden;padding:12px 24px 6px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.reel.over .rb{overflow-y:auto;justify-content:flex-start}
+.rf{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px 10px 112px;min-height:52px;position:relative;z-index:2}
+.rf .rn{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--mute);font:400 14px/1.35 Literata,Georgia,serif;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rf .rn:not(:empty)::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:2px}
+.rf button.ra{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;border-radius:22px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.rf button.ra:active{transform:scale(.88)}
+.rf button.ra svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.reel.saved .rf .rs svg,.reel.noted .rf .rnb svg{fill:currentColor}
+.heart{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;transform:scale(.4);z-index:5;color:var(--ink2)}
+.heart svg{width:100%;height:100%;fill:currentColor}
+.heart.go{animation:hpop .75s ease-out}
+@keyframes hpop{0%{opacity:0;transform:scale(.4)}25%{opacity:.95;transform:scale(1.1)}55%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-30px)}}
+
+/* текст */
+.rc .rb,.rc .rb p,.rc .rb li{font-family:Literata,Georgia,serif;font-size:var(--fs);line-height:1.58;color:var(--ink)}
+.rc .rb p{margin:0 0 16px}
+.rc .rb p:last-child{margin-bottom:0}
+.rc .rb p.lead{font-size:calc(var(--fs) + 3.5px);line-height:1.45;color:var(--ink2)}
+.reel.big .rb p{font-size:calc(var(--fs) + 5px);line-height:1.42;color:var(--ink2)}
+.rc .rb h3{font:600 calc(var(--fs) + 3.5px)/1.3 Literata,Georgia,serif;color:var(--ink2);margin:0 0 12px}
+.rc .rb h2{font:600 calc(var(--fs) + 4.5px)/1.3 Literata,Georgia,serif;color:var(--ink2);margin:0 0 14px}
+.rc .rb b,.rc .rb strong{color:var(--ink2)}
+.rc .rb a{color:var(--ink2);text-decoration-color:var(--mute2)}
+.rc .rb .gl,.rc .rb .pp{color:var(--ink2);text-decoration-color:var(--mute2)}
+.rc .rb mark.hl{color:#111}
+.rc .rb .foot,.rc .rb p.foot{font-size:14px;line-height:1.5;color:var(--mute)}
+.rc .rb ul,.rc .rb ol{margin:0 0 14px;padding-left:22px}
+.rc .rb li{margin:0 0 14px}
+.rc .rb li:last-child{margin-bottom:0}
+.rc .rb ul.tl{list-style:none;padding:0 0 0 4px;margin:0}
+.rc .rb ul.tl li{margin:0;padding:0 0 26px 24px}
+.rc .rb ul.tl li::after{background:var(--line)!important}
+.rc .rb ul.tl li::before{background:var(--ink2)!important;left:-5px;width:10px;height:10px;top:9px}
+.rc .rb ul.tl li:last-child::after{display:none}
+.rc .rb ul.tl .y{display:inline-block;font:600 calc(var(--fs) + 2.5px)/1.3 Literata,Georgia,serif;color:var(--ink2)!important;margin-bottom:2px}
+.rc .rb ul.tl li *:not(.y){color:var(--mute)!important}
+.rc .rb ul.tl li .gl,.rc .rb ul.tl li .pp{color:var(--ink)!important}
+.rc .rb .box,.rc .rb .deb,.rc .rb .mf,.rc .rb .ev{background:none!important;border:0!important;padding:0!important;margin:0 0 16px!important;color:var(--ink)!important;box-shadow:none!important}
+.rc .rb .tag{display:inline-block;font:600 13px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:10px;background:none!important;border:0!important;padding:0!important}
+.rc .rb *{border-color:var(--line)}
+.rc .rb .deb *,.rc .rb .mf *{color:inherit}
+.rc .rb ul.links a{color:var(--ink2)}
+.rc .rb [data-end]{height:1px;margin:0;flex:none}
+
+/* картинка сверху текстового экрана (~четверть), вплотную к краям карточки */
+.rv{flex:none;position:relative;height:calc(var(--rh,100dvh) * .25);overflow:hidden;cursor:zoom-in;background:var(--card2)}
+.rv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.02);transition:transform 6s ease}
+.reel.on .rv img{transform:scale(1.08)}
+.rv .vc{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 9px;font:500 11.5px/1.35 Manrope,sans-serif;color:#eee;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv.none{display:none}
+.reel.k-flow .rh{padding-bottom:4px}
+
+/* обложка главы и титулы разделов — картинка во весь экран */
+.rcov{position:absolute;inset:0;margin:0;z-index:0;overflow:hidden}
+.rcov img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;animation:kb 24s ease-in-out infinite alternate}
+.rcov figcaption,.rcov .cr{display:none}
+.rcov::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25) 10%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.92) 80%)}
+.reel.k-cover .rc,.reel.k-title.img .rc{background:#000;color:#fff}
+.reel.k-cover .rh,.reel.k-title.img .rh,.reel.k-cover .rf button.ra,.reel.k-title.img .rf button.ra,.reel.k-cover .rf .rn,.reel.k-title.img .rf .rn{color:#fff}
+.reel.k-cover .rb,.reel.k-title.img .rb{justify-content:flex-end;padding-bottom:10px}
+.reel.k-cover .k{font:600 14px/1.3 Manrope,sans-serif;color:#cfcfcf;margin-bottom:14px}
+.reel.k-cover h1{font:400 40px/1.08 'Ruslan Display',Literata,serif;color:#fff;margin:0 0 18px;letter-spacing:.01em}
+.reel.k-cover .rb p{font-size:16.5px;color:#e0e0e0}
+.rcap{font:400 12px/1.4 Manrope,sans-serif;color:#a5a5a5;margin-top:12px}
+.rdown{display:block;margin:16px auto 0;width:28px;height:28px;color:#fff;opacity:.8;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@keyframes kb{to{transform:scale(1.08) translate(-2%,-1%)}}
+.reel.k-title .eb{font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px;display:block}
+.reel.k-title h2{font:600 34px/1.15 Literata,Georgia,serif!important;color:var(--ink2);margin:0 0 22px}
+.reel.k-title .aq,.reel.k-title p{font-size:19px!important;color:var(--ink)!important;font-style:italic}
+.reel.k-title.img .eb{color:#cfcfcf}.reel.k-title.img h2{color:#fff!important}.reel.k-title.img .aq,.reel.k-title.img p{color:#e6e6e6!important}
+.reel.k-title .rb>*{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.reel.k-title.on .rb>*{opacity:1;transform:none}
+.reel.k-title.on .rb>*:nth-child(2){transition-delay:.12s}
+.reel.k-title.on .rb>*:nth-child(3){transition-delay:.24s}
+
+/* картинка-экран */
+.reel.k-fig .rb{padding:12px 14px 4px}
+.reel.k-fig figure{margin:0;display:flex;flex-direction:column;min-height:0;flex:1;justify-content:center}
+.reel.k-fig figure img{display:block;width:100%;height:auto;max-height:calc(var(--rh,100dvh) - 330px);object-fit:contain;border-radius:20px;corner-shape:squircle;cursor:zoom-in;transform:scale(.97);transition:transform 1.2s ease}
+@supports (corner-shape:squircle){.reel.k-fig figure img{border-radius:40px}}
+.reel.k-fig.on figure img{transform:none}
+.reel.k-fig figcaption{font:400 15px/1.5 Literata,Georgia,serif;color:var(--ink);margin:14px 10px 0}
+.reel.k-fig .cr{display:block;font:400 11.5px/1.4 Manrope,sans-serif;color:var(--mute2);margin:8px 10px 0}
+.reel.k-fig .cr a{color:var(--mute)}
+.reel.k-fig h3{margin:0 10px 12px!important}
+
+/* живая карта */
+.reel.k-map .rb{padding:0;justify-content:flex-start}
+.rmap{position:relative;flex:1;min-height:0;margin:10px 10px 0;border-radius:22px;corner-shape:squircle;overflow:hidden;background:#d9d2bd}
+@supports (corner-shape:squircle){.rmap{border-radius:44px}}
+.rmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.reel.k-map.live .rmap iframe{pointer-events:auto}
+.rmap .go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;background:#111;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.reel.k-map.live .rmap .go,.reel.k-map.live .rmap .myr{display:none}
+.rmap .myr{position:absolute;left:14px;top:14px;z-index:2;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,.92);color:#111;font:700 14px/1 Manrope,sans-serif;pointer-events:none}
+.mdone{display:none;padding:12px 10px 0}
+.reel.k-map.live .mdone{display:block}.reel.k-map.live .mcap{display:none}
+.reel.k-map .mcap{font:400 14px/1.5 Literata,Georgia,serif;color:var(--ink);margin:12px 20px 0}
+
+/* к чему это привело */
+.reel.k-next .rb{justify-content:center}
+.reel.k-next p.next{font-size:calc(var(--fs) + 5px)!important;line-height:1.45!important;color:var(--ink2)!important}
+.reel.k-next p.next b{display:block;font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px}
+
+/* проверь себя */
+.reel.k-recall .rb{justify-content:center}
+.reel.k-recall details{margin:0}
+.reel.k-recall summary{list-style:none;font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:16px;pointer-events:none;background:none!important;padding:0!important}
+.reel.k-recall summary::-webkit-details-marker{display:none}
+.reel.k-recall .rq{font-size:26px!important;line-height:1.32!important;color:var(--ink2)!important;font-weight:600;margin-bottom:24px!important}
+.reel.k-recall .ans{opacity:0;max-height:0;overflow:hidden;transition:opacity .45s,max-height .45s}
+.reel.k-recall.open .ans{opacity:1;max-height:600px}
+.rpill{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:26px;border:0;background:var(--inv);color:var(--invt);
+  font:700 15px/1 Manrope,sans-serif;cursor:pointer;align-self:flex-start;-webkit-tap-highlight-color:transparent}
+.reel.k-recall.open .rpill{display:none}
+
+/* голоса эпохи — цитаты каруселью */
+.reel.k-voice .rb{justify-content:center}
+.reel.k-voice details.qt{margin:6px -24px 0}
+.reel.k-voice details.qt>summary{display:none}
+.qcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.qcar::-webkit-scrollbar{display:none}
+.qcar blockquote{flex:0 0 84%;scroll-snap-align:center;margin:0;background:var(--card2);border-radius:22px;corner-shape:squircle;padding:20px 20px 18px;
+  font:400 calc(var(--fs) + 1px)/1.48 Literata,Georgia,serif;color:var(--ink2);box-sizing:border-box;border:0!important}
+@supports (corner-shape:squircle){.qcar blockquote{border-radius:44px}}
+.qcar blockquote cite{display:block;font:400 14px/1.45 Literata,Georgia,serif;font-style:normal;color:var(--mute);margin-top:12px}
+.qdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.qdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:background .2s,width .2s}
+.qdots i.on{background:var(--ink2);width:16px}
+
+/* тест */
+.reel.k-quiz .rb{justify-content:center;align-items:flex-start}
+.reel.k-quiz h2{font:600 34px/1.2 Literata,serif!important}
+.reel.k-quiz .qstart button,.rc .rb button.pri{background:var(--inv)!important;color:var(--invt)!important;border:0!important;height:52px;padding:0 28px;border-radius:26px;font:700 15px/1 Manrope,sans-serif}
+.reel.k-quiz #sc{display:block;margin-top:14px;font:500 14px/1.4 Manrope,sans-serif;color:var(--mute)}
+
+/* шторки: меню, заметка, настройки */
+.rsheet{position:fixed;left:0;right:0;bottom:0;z-index:55;max-width:520px;margin:0 auto;background:var(--sheet);color:var(--ink);border-radius:28px 28px 0 0;
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-sizing:border-box;display:flex;flex-direction:column;
+  padding:8px 0 calc(12px + env(safe-area-inset-bottom));font-family:Manrope,system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.rsheet.on{transform:none}
+#rmenu{height:86dvh}
+.rshade{position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.rshade.on{opacity:1;pointer-events:auto}
+.rsh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 22px}
+.rsh b{flex:1;font:700 17px/1.2 Manrope,sans-serif;color:var(--ink2)}
+.rsh .x{width:40px;height:40px;border:0;border-radius:20px;background:var(--chip);color:var(--ink2);font-size:16px;cursor:pointer}
+.rtabs{display:flex;gap:8px;padding:2px 18px 12px;overflow-x:auto;scrollbar-width:none}
+.rtabs button,.rseg button{flex:none;height:40px;padding:0 18px;border-radius:20px;border:0;background:var(--chip);color:var(--ink);font:600 14px/1 Manrope,sans-serif;cursor:pointer}
+.rtabs button.on,.rseg button.on{background:var(--inv);color:var(--invt)}
+.rtabs button span{opacity:.6;margin-left:4px}
+.rlist{flex:1;overflow-y:auto;padding:0 10px 10px;overscroll-behavior:contain}
+.rlist .it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:14px 12px;border-radius:18px;cursor:pointer;font:inherit}
+.rlist .it:active{background:var(--chip)}
+.rlist .it small{display:block;font:600 12.5px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:5px}
+.rlist .it span{font:400 15.5px/1.45 Literata,Georgia,serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rlist .it em{font:400 14px/1.45 Literata,Georgia,serif;font-style:normal;color:var(--mute);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rlist .it.sec{display:flex;align-items:center;gap:12px;padding:12px;font:500 15px/1.3 Manrope,sans-serif}
+.rlist .it.sec i{width:6px;height:6px;border-radius:3px;background:var(--line);flex:none}
+.rlist .it.sec.cur i{background:var(--ink2)}
+.rlist .it.sec.cur{color:var(--ink2);font-weight:700}
+.rlist .empty{color:var(--mute);font:400 15px/1.5 Literata,serif;padding:24px 12px}
+.rlinks{display:flex;gap:8px;padding:10px 18px 4px;flex-wrap:wrap}
+.rlinks a,.rlinks button{height:40px;padding:0 16px;border-radius:20px;background:var(--chip);color:var(--ink2);border:0;font:600 14px/40px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+#rnote textarea{margin:0 18px;min-height:30dvh;max-height:46dvh;resize:none;border:0;outline:none;background:var(--chip);color:var(--ink2);border-radius:20px;corner-shape:squircle;padding:16px 18px;
+  font:400 17px/1.5 Literata,Georgia,serif;box-sizing:border-box;width:calc(100% - 36px)}
+@supports (corner-shape:squircle){#rnote textarea{border-radius:40px}}
+#rnote .row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 4px}
+#rnote .row .lnk{border:0;background:none;color:var(--mute);font:600 14px/1 Manrope,sans-serif;cursor:pointer;padding:10px 4px}
+#rnote .row .rpill{align-self:auto}
+#rset .grp{padding:8px 22px 18px}
+#rset .grp>small{display:block;font:600 13px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:10px}
+.rseg{display:flex;gap:8px;flex-wrap:wrap}
+
+/* просмотр картинки */
+#rlb{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.94);display:none;flex-direction:column;justify-content:center;padding:56px 14px 24px;box-sizing:border-box}
+#rlb.on{display:flex}
+#rlb img{max-width:100%;max-height:72dvh;object-fit:contain;margin:0 auto;border-radius:14px}
+#rlb p{color:#e6e6e6;font:400 15px/1.5 Literata,Georgia,serif;margin:16px 8px 0;max-width:520px;align-self:center}
+#rlb p a{color:#bbb}
+#rlb .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:20px;background:#262626;color:#fff;font-size:16px;cursor:pointer}
+
+
+@media (prefers-reduced-motion:reduce){
+  .rcov img,.rdown{animation:none}
+  .rv img{transition:none;transform:none}
+  .reel.k-title .rb>*{opacity:1;transform:none;transition:none}
+}
+
+/* картина во весь экран */
+.reel.k-pic .rcov img{opacity:1;animation:none;transform:scale(1.02);transition:transform 8s ease}
+.reel.k-pic.on .rcov img{transform:scale(1.1)}
+.reel.k-pic .rcov::after{background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 55%,rgba(0,0,0,.85))}
+.reel.k-pic .rb{justify-content:flex-end}
+.reel.k-pic .pcap{font:400 15px/1.5 Literata,Georgia,serif!important;color:#f2f2f2!important;margin:0}
+.reel.k-pic .pcap a{font:500 12px/1 Manrope,sans-serif;color:#bdbdbd;margin-left:4px}
+/* кнопка «Лента» в режиме сплошного текста */
+#rtoReels{display:none}
+@media (max-width:700px){#rtoReels{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;height:48px;padding:0 22px;border-radius:24px;border:0;background:#111;color:#fff;font:700 15px/1 Manrope,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}}
+
+/* акцентные экраны: чёрный и синий */
+.reel.k-next .rc,.reel.k-title:not(.img) .rc{--card:#0e0e0e;--card2:#222;--ink:#ededed;--ink2:#fff;--mute:#9a9a9a;--mute2:#777;--line:#333;--chip:#2a2a2a;--inv:#fff;--invt:#000;background:var(--card);color:var(--ink)}
+.reel.k-recall .rc,.reel.k-quiz .rc,.reel.k-mini .rc{--card:#1f3fa0;--card2:#2c4fb8;--ink:#eef2ff;--ink2:#fff;--mute:rgba(255,255,255,.68);--mute2:rgba(255,255,255,.5);--line:rgba(255,255,255,.25);--chip:rgba(255,255,255,.16);--inv:#fff;--invt:#1f3fa0;background:var(--card);color:var(--ink)}
+.reel.k-quiz .rc .rb button.pri{color:#1f3fa0!important}
+
+.reel.img .rh,.reel.img .rf button.ra,.reel.img .rf .rn{color:#fff}
+.reel.k-recall summary::before,.reel.k-recall summary::after{display:none!important}
+.reel.k-recall summary{border:0!important}
+#rprog{display:none!important}
+
+/* мини-вопрос */
+.reel.k-mini .rb{justify-content:center}
+.reel.k-mini .eb{font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px;display:block}
+.reel.k-mini .mq{font:600 calc(var(--fs) + 5px)/1.35 Literata,Georgia,serif!important;color:var(--ink2)!important;margin:0 0 22px!important}
+.mopts{display:flex;flex-direction:column;gap:10px}
+.mopts.two{flex-direction:row;flex-wrap:wrap}
+.mopts button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:12px 18px;border-radius:22px;border:0;background:var(--chip);color:var(--ink2);font:500 15.5px/1.35 Manrope,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mopts.two button{flex:1;justify-content:center;text-align:center}
+.mopts button.right{background:#fff;color:#111}
+.mopts button.right::before{content:'✓';flex:none;width:24px;height:24px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-size:13px}
+.mopts button.wrong{opacity:.55}
+.mopts button.wrong::before{content:'✕';flex:none;width:22px;height:22px;border-radius:12px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
+.mopts button:disabled{cursor:default}
+.min input{width:100%;box-sizing:border-box;height:52px;border-radius:22px;border:0;padding:0 18px;background:rgba(255,255,255,.95);color:#111;font:500 16px/1 Manrope,sans-serif;outline:none}
+.min .row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.min .lnk{border:0;background:none;color:var(--mute);font:600 14px/1 Manrope,sans-serif;cursor:pointer;padding:10px 4px}
+.mres{font:700 16px/1.3 Manrope,sans-serif!important;color:var(--ink2)!important;margin:18px 0 6px!important;display:none}
+.mex{font-size:15px!important;line-height:1.5!important;color:var(--ink)!important;display:none}
+.reel.k-mini.done .mres,.reel.k-mini.done .mex{display:block}
+.reel.k-mini .rb{overflow-y:auto!important;justify-content:safe center}
+
+/*/reels*/</style>
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
@@ -1127,4 +1393,381 @@ document.addEventListener('dblclick',e=>{if(!cur)return;const s=e.target.closest
 /*/mapfs*/(function(){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;document.body.classList.toggle('hbar',d>0&&y>160);ly=y},{passive:true})})();
 </script>
 <script src="sb.js?v=9"></script>
+<script>window.REELS_CH="ch1";window.REELS_MAP={src:"rusmap-embed.html",t:880};window.REELS_IMG=[{"k": "roerich_guests", "src": "img/roerich_guests.jpg", "cap": "Н. К. Рерих. «Заморские гости», 1901. Взгляд начала XX века.", "url": "https://commons.wikimedia.org/wiki/File:Nicholas_Roerich,_Guests_from_Overseas.jpg", "tags": ["гост", "заморск", "парус"], "g": false}, {"k": "pectoral_scythian", "src": "img/pectoral_scythian.jpg", "cap": "Золотая пектораль из скифского кургана Толстая Могила, IV век до н. э. Её делали греческие ювелиры для степной знати: степь и Средиземноморье были связаны задолго до Руси.", "url": "https://commons.wikimedia.org/wiki/File:Pektoral111.JPG", "tags": ["скиф", "курган", "геродот"], "g": false}, {"k": "justinian_full", "src": "img/justinian_full.jpg", "cap": "Император Юстиниан со свитой: слева стража со щитом, рядом придворные, справа архиепископ Максимиан и духовенство. Мозаика в церкви Сан-Витале в Равенне, около 547 года. При Юстиниане византийские историки впервые подробно описали славян.", "url": "https://commons.wikimedia.org/wiki/File:Meister_von_San_Vitale_in_Ravenna_003.jpg", "tags": ["юстиниан", "прокопи", "византийск"], "g": false}, {"k": "zbruch_idol", "src": "img/zbruch_idol.jpg", "cap": "Збручский идол, найденный в 1848 году в реке Збруч. Четырёхликое изваяние часто считают изображением славянского божества, но его возраст и назначение до сих пор спорны.", "url": "https://commons.wikimedia.org/wiki/File:Svetovid_%E2%80%93_Zbruch_Idol_(MAK-63).jpg", "tags": ["збруч", "идол", "перун", "божеств", "громовержц"], "g": false}, {"k": "khazar_coin", "src": "img/khazar_coin.jpg", "cap": "Хазарский серебряный дирхем 837/838 года с надписью «Моисей посланник Бога» вместо мусульманской формулы. Такие монеты нашли в кладе на острове Готланд: хазарское серебро доходило до Швеции.", "url": "https://commons.wikimedia.org/wiki/File:Khazar_coin_Spillings_Hoard.jpg", "tags": ["хазар", "каган", "иуда"], "g": false}, {"k": "staraya_ladoga", "src": "img/staraya_ladoga.jpg", "cap": "Старая Ладога на Волхове. Каменная крепость построена позже, в XII–XVI веках, но поселение на этом месте существует с середины VIII века.", "url": "https://commons.wikimedia.org/wiki/File:The_Fortress_Of_Staraya_Ladoga._Klimentovskaya_and_Vorotnaya_towers.jpg", "tags": ["ладог", "волхов"], "g": false}, {"k": "hagia_sophia", "src": "img/hagia_sophia.jpg", "cap": "Собор Святой Софии в Константинополе изнутри. Построен при Юстиниане в 530-х годах и был главным храмом города, у стен которого русь появилась в 860 году.", "url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Interior_Panorama.jpg", "tags": ["софи", "константинопол", "царьград"], "g": false}, {"k": "vasnetsov_varangians", "src": "img/vasnetsov_varangians.jpg", "cap": "Виктор Васнецов, «Призвание варягов» (1909). Сцена из летописи глазами художника, который всю жизнь писал былинную Русь.", "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%80%D1%8F%D0%B3%D0%B8.jpg", "tags": ["варяг", "дружин"], "g": false}, {"k": "radz_varangians", "src": "img/radz_varangians.jpg", "cap": "Призвание варягов на миниатюре Радзивилловской летописи (конец XV века). Летописец изобразил его как торжественное посольство.", "url": "https://commons.wikimedia.org/wiki/File:Calling_of_varangians_01.jpg", "tags": ["летопис", "нестор", "повесть временных"], "g": false}, {"k": "siemiradzki_funeral", "src": "img/siemiradzki_funeral.jpg", "cap": "Генрих Семирадский, «Похороны знатного руса» (1883). Картина написана по рассказу арабского путешественника Ибн Фадлана, видевшего такое погребение на Волге в 922 году.", "url": "https://commons.wikimedia.org/wiki/File:Funeral_of_ruthenian_noble_by_Siemiradzki.jpg", "tags": ["ибн фадлан", "похорон", "погребальн", "сожжен"], "g": false}, {"k": "gnezdovo", "src": "img/gnezdovo.jpg", "cap": "Подвески в скандинавском стиле из курганов Гнёздова под Смоленском (рисунок 1881 года). Гнёздово было крупнейшим поселением на пути «из варяг в греки»: здесь вместе жили славяне, скандинавы и балты.", "url": "https://commons.wikimedia.org/wiki/File:01881_Vikings_artefacts_from_Gnezdovo,_Smolensk.jpg", "tags": ["гнёздов", "гнездов", "смоленск"], "g": false}, {"k": "runestone_ingvar", "src": "img/runestone_ingvar.jpg", "cap": "Рунический камень из Грипсхольма (Швеция, XI век) в память о брате, погибшем в походе Ингвара на восток. Камней в память об участниках этого похода в Швеции около двадцати пяти.", "url": "https://commons.wikimedia.org/wiki/File:S%C3%B6_179,_Gripsholm.JPG", "tags": ["рунич", "ингвар", "серкланд", "швеци", "шведск"], "g": false}, {"k": "skylitzes_fire", "src": "img/skylitzes_fire.jpg", "cap": "«Греческий огонь» на миниатюре Мадридской рукописи хроники Иоанна Скилицы (XII век). Этим оружием византийцы сжигали флоты врагов, в том числе русские ладьи в X веке.", "url": "https://commons.wikimedia.org/wiki/File:Greekfire-madridskylitzes1.jpg", "tags": ["греческий огонь", "фотий", "860", "нашестви"], "g": false}, {"k": "ivanov_torg", "src": "img/prerus_ivanov_torg.jpg", "cap": "С. В. Иванов. «Торг в стране восточных славян», 1909 (из серии «Картины по русской истории»). Художественная реконструкция. Sergey Ivanov, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:S._V._Ivanov._Trade_negotiations_in_the_country_of_Eastern_Slavs._Pictures_of_Russian_history._(1909).jpg", "tags": ["торг", "торгов", "купц", "купе", "обмен", "мех"], "g": false}, {"k": "roerich_dnepr", "src": "img/prerus_roerich_dnepr.jpg", "cap": "Н. К. Рерих. «Славяне на Днепре», 1905. Художественная реконструкция. Nicholas Roerich, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Roerich_slavs.jpg", "tags": ["днепр", "полян"], "g": true}, {"k": "roerich_gorod", "src": "img/prerus_roerich_gorod.jpg", "cap": "Н. К. Рерих. «Город строят», 1902; Третьяковская галерея. Художественная реконструкция. Nicholas Roerich, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Roerich_gorod.jpg", "tags": ["город", "частокол", "укреплен"], "g": true}, {"k": "roerich_idols", "src": "img/prerus_roerich_idols.jpg", "cap": "Н. К. Рерих. «Идолы», 1901. Художественная реконструкция славянского святилища. Nikolai Roerich (Никола́й Константи́нович Ре́рих), общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Roerich_02_Idols.jpg", "tags": ["святилищ", "язычес", "жрец", "идол"], "g": false}, {"k": "vasnetsov_prizvanie", "src": "img/prerus_vasnetsov_prizvanie.jpg", "cap": "В. М. Васнецов. «Призвание варягов» (прибытие Рюрика с братьями в Старую Ладогу), 1909. Художественная реконструкция. Viktor Vasnetsov, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D1%80%D1%8F%D0%B3%D0%B8.jpg", "tags": ["призван", "рюрик", "синеус", "трувор"], "g": false}, {"k": "temple_vyatichi", "src": "img/prerus_temple_vyatichi.jpg", "cap": "Семилопастные височные кольца вятичей XI–XII вв. и гривна XII в. на манекене-бюсте; Музей Москвы. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Grivna,_temple_rings_-_11-12c_-_Museum_of_Moscow.jpg", "tags": ["вятич", "височн"], "g": false}, {"k": "temple_sloven", "src": "img/prerus_temple_sloven.jpg", "cap": "Ромбощитковые височные кольца новгородских словен, XI–XIII вв.; Государственный исторический музей. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Novgorod_Slovenes_temple_rings_GIM.jpg", "tags": ["словен", "ильмен"], "g": false}, {"k": "temple_kriv", "src": "img/prerus_temple_kriv.jpg", "cap": "Височные кольца кривичей и новгородских словен (браслетообразные и др.); Новгородский музей-заповедник. Фото: Александр Сигачёв, CC0", "url": "https://commons.wikimedia.org/wiki/File:Novgorod_Art_and_History_Museum_-_Temple-rings_of_krivichi_and_slovene_01.jpg", "tags": ["кривич", "полоцк", "изборск"], "g": false}, {"k": "kuloba", "src": "img/prerus_kuloba.jpg", "cap": "Электровый сосуд из кургана Куль-Оба (Керчь) с изображением скифов; вторая половина IV в. до н. э., Эрмитаж (снимок с выставки сокровищ Эрмитажа в музее MARQ, Аликанте). Фото: Joanbanjo, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Vas_d%27or_amb_representaci%C3%B3_d%27escites,_kurgan_de_Kul-Oba,_segona_meitat_del_segle_IV_aC.JPG", "tags": ["скиф"], "g": false}, {"k": "martynovka", "src": "img/prerus_martynovka.jpg", "cap": "Серебряные бляшки-фигурки мужчин из Мартыновского клада (найден в 1909 г. в с. Мартыновка Черкасской обл.), VI–VII вв.; Музей исторических драгоценностей Украины, Киев. Общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Anty,_bljashky.jpg", "tags": ["анты", "антов", "антам", "мартынов"], "g": false}, {"k": "martynovka_2", "src": "img/prerus_martynovka_2.jpg", "cap": "Часть Мартыновского клада (Поросье, Украина), около 550–650 гг.: фигурки и украшения; Британский музей. Фото: Völkerwanderer, CC0", "url": "https://commons.wikimedia.org/wiki/File:Slavic_silver_hoard.JPG", "tags": ["мартыновско", "порос", "украи", "британск"], "g": false}, {"k": "scyth", "src": "img/prerus_scyth.jpg", "cap": "Золотой гребень из кургана Солоха (Поднепровье) со сценой битвы скифских воинов; 430–390 гг. до н. э., Эрмитаж. Levan Ramishvili from Tbilisi, Georgia, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Scythian_gold_comb_with_the_image_of_a_battle_scene,_from_the_Solokha_kurgan,_430-390_BC_(47362587962).jpg", "tags": ["скиф", "солох"], "g": false}, {"k": "sarmat", "src": "img/prerus_sarmat.jpg", "cap": "Сарматские катафракты (всадники в чешуйчатых доспехах) на рельефе колонны Траяна в Риме, II в. н. э.; прорисовка К. Чихориуса. Фото: Conrad Cichorius  (1863–1932), CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Sarmatian_cataphracts_in_Trajan%27s_column,_2nd_century_CE.jpg", "tags": ["сармат", "всадник", "катафракт", "аланы", "алан"], "g": false}, {"k": "sarmat_2", "src": "img/prerus_sarmat_2.jpg", "cap": "Золотая диадема сарматской царицы из кургана Хохлач (Новочеркасский клад) с гранатами, стеклом и фигурками; I в. н. э., Эрмитаж. Графическое изображение предмета. Фото: AnnKarmin, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B8%D0%B0%D0%B4%D0%B5%D0%BC%D0%B0_%D1%81%D0%B0%D1%80%D0%BC%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B9_%D1%86%D0%B0%D1%80%D0%B8%D1%86%D1%8B.jpg", "tags": ["сармат"], "g": false}, {"k": "greek", "src": "img/prerus_greek.jpg", "cap": "Руины античного Херсонеса Таврического (Севастополь) — греческой колонии в Крыму, основанной в V в. до н. э. Фото: Slavikus, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B5%D1%81_%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9.JPG", "tags": ["херсонес", "колони", "крым"], "g": false}, {"k": "greek_2", "src": "img/prerus_greek_2.jpg", "cap": "Бронзовая монета Пантикапея (Боспорское царство): голова Пана / лук и стрела, надпись ΠΑΝ. Фото: DmVlKam, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Bronze_coin_from_Pantikapaion,_Bosporan_Kingdom.jpg", "tags": ["боспор", "пантикап"], "g": false}, {"k": "balt", "src": "img/prerus_balt.jpg", "cap": "Музейная реконструкция костюма и украшений женщины-латгалки XII в., Национальный музей истории Латвии (Рига). Фото: Evita wiki, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Latga%C4%BCu_sievietes_t%C4%93rpa_un_rotu_rekonstrukcija_LNVM_ekspoz%C4%ABcij%C4%81.jpg", "tags": ["балт", "литов", "латыш", "голядь"], "g": false}, {"k": "finn", "src": "img/prerus_finn.jpg", "cap": "Реконструкция одежды окских финнов V–VII вв. по материалам Шатрищенского могильника; Рязанский историко-архитектурный музей-заповедник. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Oka_Finns_clothes_reconstruction_-_5-7c_-_Ryazan_Museum_Center.jpg", "tags": ["финн", "меря", "мерю", "мери", "весь", "чудь", "чуди", "мещер", "мордв"], "g": false}, {"k": "finn_2", "src": "img/prerus_finn_2.jpg", "cap": "Украшения муромы VIII–IX вв. (шумящие подвески, бляха); Муромский историко-художественный музей. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Muroma_jewellery_1_-_Murom_History_and_Art_Museum.jpg", "tags": ["мурома", "муромы", "финно-угр"], "g": false}, {"k": "goth", "src": "img/prerus_goth.jpg", "cap": "Большой Людовизийский саркофаг: битва римлян с варварами (готами), около 250–260 гг. н. э.; Палаццо Альтемпс, Рим. Фото: Livioandronico2013, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Grande_Ludovisi_sarcophagus.jpg", "tags": ["готы", "готск", "готам", "германарих"], "g": false}, {"k": "goth_2", "src": "img/prerus_goth_2.jpg", "cap": "Золотая орлиная фибула из клада Пьетроасе (остготы, IV–V вв.); Национальный музей истории Румынии, Бухарест. Фото: автор неизвестен, CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Tezaurul_de_la_Pietroasele_Closca_MNIR_Tezaur.JPG", "tags": ["остгот", "готы", "готск"], "g": false}, {"k": "hun", "src": "img/prerus_hun.jpg", "cap": "Гуннская диадема: серебро, бронза, гранаты; конец IV–V в., могильник у с. Верхнепогромное (Волгоградская обл.); Эрмитаж. Фото: Netelo, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hermitage_hall_033_-_02.jpg", "tags": ["гунн", "аттил"], "g": false}, {"k": "hun_2", "src": "img/prerus_hun_2.jpg", "cap": "Искусственно деформированный (вытянутый) череп гуннской эпохи, V в., найден в Мёже (Венгрия); Венгерский национальный музей. Фото: Ceoil, CC0", "url": "https://commons.wikimedia.org/wiki/File:Elongated_skull_Hungarian_national_Museum_1.jpg", "tags": ["гунн"], "g": false}, {"k": "avar", "src": "img/prerus_avar.jpg", "cap": "Золотой поясной наконечник аварского воина; Метрополитен-музей, Нью-Йорк. Фото: Metropolitan Museum of Art (Open Access), CC0", "url": "https://commons.wikimedia.org/wiki/File:Gold_Belt_End_MET_DT205054.jpg", "tags": ["авар", "обры", "обров", "дулеб"], "g": false}, {"k": "avar_2", "src": "img/prerus_avar_2.jpg", "cap": "Позолоченный поясной набор аварского воина VIII в. из погребения 81 в Леобердорфе (Австрия); Музей доистории MAMUZ, Аспарн-ан-дер-Цайя. Фото: Wolfgang Sauber, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:MAMUZ_-_Awaren_3_G%C3%BCrtelgarnitur.jpg", "tags": ["авар"], "g": false}, {"k": "bulgar", "src": "img/prerus_bulgar.jpg", "cap": "Золотая чаша из Перещепинского клада (сокровища хана Кубрата, VII в.); Эрмитаж. Фото: Vassia Atanassova - Spiritia, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mala-Pereshchepina-treasure-3.jpg", "tags": ["булгар", "болгар", "кубрат"], "g": false}, {"k": "bulgar_2", "src": "img/prerus_bulgar_2.jpg", "cap": "Золотая пряжка из Перещепинского клада (VII в.); Эрмитаж. Фото: Vassia Atanassova - Spiritia, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mala-Pereshchepina-treasure-5.jpg", "tags": ["болгар", "булгар"], "g": false}, {"k": "khazar", "src": "img/prerus_khazar.jpg", "cap": "Хазарская крепость Саркел (Белая Вежа) на Дону: аэрофотоснимок раскопок М. И. Артамонова, 1930-е гг. (ныне затоплена Цимлянским водохранилищем). Общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Sarkel.jpg", "tags": ["саркел", "хазар"], "g": false}, {"k": "khazar_2", "src": "img/prerus_khazar_2.jpg", "cap": "Серебряные поясные украшения салтово-маяцкой культуры (население Хазарского каганата); Государственный исторический музей, Москва. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Decorations_Saltovo-Mayaki_GIM_Zlatnik.jpg", "tags": ["салтов", "хазар", "алан"], "g": false}, {"k": "slav", "src": "img/prerus_slav.jpg", "cap": "Височные кольца XI–XII вв. разных типов: щитковые, бусинные, пяти- и семилопастные, семилучевые, браслетообразные; Музей Москвы. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Temple_rings_-_11-12c_-_Museum_of_Moscow.jpg", "tags": ["славян", "украшен"], "g": false}, {"k": "slav_2", "src": "img/prerus_slav_2.jpg", "cap": "Женские украшения вятичей (височные кольца и др.); Тульский областной краеведческий музей. Фото: Лапоть, CC0", "url": "https://commons.wikimedia.org/wiki/File:Jewellery_-_Vyatichi_-_Tula_regional_museum_of_local_lore.jpg", "tags": ["вятич", "славянк"], "g": false}, {"k": "viking", "src": "img/prerus_viking.jpg", "cap": "Корабль викингов под парусом с воинами — деталь резного камня из Тьенгвиде (Готланд), VIII–IX вв.; Шведский исторический музей, Стокгольм. Фото: Bengt A. Lundberg/Historiska museet, CC BY 2.5 se", "url": "https://commons.wikimedia.org/wiki/File:Bildsten_med_skepp_800-1099_Tj%C3%A4ngvide,_Gotland.jpg", "tags": ["викинг", "варяг", "корабл", "норман", "скандинав"], "g": false}, {"k": "viking_2", "src": "img/prerus_viking_2.jpg", "cap": "План погребения воина Bj 581 в Бирке (Швеция): оружие, конь; рисунок Яльмара Стольпе, опубл. 1889 г. Evalo Hansen, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Birka,_Sweden_Viking_grave_Bj_581_by_Hjalmar_Stolpe_in_1889.jpg", "tags": ["бирк", "воин", "погребен", "дружинн"], "g": false}, {"k": "magyar", "src": "img/prerus_magyar.jpg", "cap": "Позолоченные серебряные накладки сабельных сумок (ташек) венгров эпохи обретения родины, X в., из Сольнок-Стражахалома и Гальгоца; Венгерский национальный музей. Фото: OrionNimrod, CC0", "url": "https://commons.wikimedia.org/wiki/File:Magyar_honfoglal%C3%A1skori_tarsolylemezek_-_Szolnok-Str%C3%A1zsahalom,_Galg%C3%B3c.jpg", "tags": ["мадьяр", "угры", "венгры", "венгров"], "g": false}, {"k": "dirham", "src": "img/prerus_dirham.jpg", "cap": "Серебряные монеты (в основном арабские дирхемы) из клада Спиллингс, IX в.; Музей Готланда, Висбю. Фото: W.carter, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Coins_Spilling_Silver_Hoard_2_closeup.jpg", "tags": ["серебр", "дирхем", "клад", "монет"], "g": false}, {"k": "dirham_2", "src": "img/prerus_dirham_2.jpg", "cap": "Серебряный дирхем аббасидского халифа аль-Мансура, 150 г. х. (767 г.), чеканка Мухаммадии (Тегеран). Фото: Jean-Michel Moullec from Vern sur Seiche (35, Bretagne), France, CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Dirham_of_Abbasid_caliph_al-Mansur,_AH_150.jpg", "tags": ["халиф", "аббас", "араб", "багдад"], "g": false}, {"k": "oka_forest", "src": "img/prerus_oka_forest.jpg", "cap": "И. И. Шишкин. «Дубовая роща», 1887. Холст, масло; Киевская картинная галерея. Ivan Shishkin, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%B8%D1%88%D0%BA%D0%B8%D0%BD_%D0%98._%D0%98._(1887)_%D0%94%D1%83%D0%B1%D0%BE%D0%B2%D0%B0%D1%8F_%D1%80%D0%BE%D1%89%D0%B0.jpg", "tags": ["лес", "дуб", "пашн", "подсек", "земледел"], "g": true}, {"k": "oka_forest_2", "src": "img/prerus_oka_forest_2.jpg", "cap": "И. И. Шишкин. «Лесные дали», 1884. Холст, масло (Третьяковская галерея). Ivan Shishkin, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Forest_distant_views,_1884.jpg", "tags": ["лес", "болот", "равнин"], "g": true}, {"k": "steppe", "src": "img/prerus_steppe.jpg", "cap": "А. И. Куинджи. «Степь», 1875. Arkhip Kuindzhi, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Steppe_1875.jpg", "tags": ["степ", "кочев"], "g": true}, {"k": "steppe_2", "src": "img/prerus_steppe_2.jpg", "cap": "А. И. Куинджи. «Степь. Пасмурный день». Государственный Русский музей. Arkhip Kuindzhi, общественное достояние", "url": "https://commons.wikimedia.org/wiki/File:0791Ha._Kuindzhi_A._Steppe._Cloudy_Day.jpg", "tags": ["степ", "кочевник"], "g": true}, {"k": "p2_lyubsha", "src": "img/prerus2_lyubsha.jpg", "cap": "Остатки каменной кладки Любшанской крепости на правом берегу Волхова, напротив Старой Ладоги. Фото: Peterv240, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Lubshansk_castle.jpg", "tags": ["любш", "крепост"], "g": false}, {"k": "p2_tsarsky", "src": "img/prerus2_tsarsky.jpg", "cap": "Царский курган в Керчи: вход в дромос — длинный коридор из каменных блоков, ведущий к погребальной камере (IV в. до н. э.). Фото: Alexxx1979, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Kerch_Tsarskiy_Kurgan_IMG_2145_1725.jpg", "tags": ["курган", "керч"], "g": false}, {"k": "p2_kostroma", "src": "img/prerus2_kostroma.jpg", "cap": "Золотой олень из Костромского кургана на Кубани, VII–VI вв. до н. э. Эрмитаж. Фото: Joanbanjo, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Placa_en_forma_de_c%C3%A9rvol_tombat,_trobada_al_t%C3%BAmul_de_Kostromskoy_a_Kuban,_segle_VII_aC.JPG", "tags": ["скиф", "олен"], "g": false}, {"k": "p2_mayaki", "src": "img/prerus2_mayaki.jpg", "cap": "Маяцкое городище в Дивногорье (Воронежская область) с высоты: площадка хазарской крепости у впадения Тихой Сосны в Дон. Фото: Кочевники, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%8F%D1%86%D0%BA%D0%BE%D0%B5_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%89%D0%B5_%D1%81_%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D1%8B.jpg", "tags": ["маяц", "крепост", "дона", "дону", "доном", "донск"], "g": false}, {"k": "p2_zmiev", "src": "img/prerus2_zmiev.jpg", "cap": "Змиевы валы у села Иванковичи под Киевом: древний земляной вал. Фото: Kiyanka, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%BC%D1%96%D1%94%D0%B2%D1%96_%D0%B2%D0%B0%D0%BB%D0%B8_%D0%B1%D1%96%D0%BB%D1%8F_%D1%81%D0%B5%D0%BB%D0%B0_%D0%86%D0%B2%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2%D0%B8%D1%87%D1%96.jpg", "tags": ["змиев", "валы", "валов", "печенег", "оборон"], "g": false}, {"k": "p2_sopki", "src": "img/prerus2_sopki.jpg", "cap": "Шум-гора — новгородская сопка VIII–X вв. на реке Луге (Батецкий район). Фото: Дар Ветер, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:000_Shum_gora.JPG", "tags": ["сопк", "новгород", "ильмен"], "g": false}, {"k": "p2_p2", "src": "img/prerus2_p2.jpg", "cap": "Руины Пантикапея на горе Митридат в Керчи — столицы Боспорского царства. Фото: Alexxx1979, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Kerch._Panticapaeum_P5030796_2350.jpg", "tags": ["пантикап", "боспор", "грек", "греческ"], "g": false}, {"k": "p2_olbia", "src": "img/prerus2_olbia.jpg", "cap": "Руины Ольвии — греческого города в устье Южного Буга (село Парутино). Фото: Yara shark, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BB%D1%8C%D0%B2%D0%B8%D1%8F_(4).JPG", "tags": ["ольви", "грек", "греческ"], "g": false}, {"k": "p2_p3", "src": "img/prerus2_p3.jpg", "cap": "Колонна Траяна в Риме: римляне переправляются через Дунай на кораблях (рельеф начала II в.). Фото: Gary Todd from Xinzheng, China, Public domain", "url": "https://commons.wikimedia.org/wiki/File:Trajan%27s_Column_(48423661926).jpg", "tags": ["дуна", "рим", "траян"], "g": false}, {"k": "p2_p4", "src": "img/prerus2_p4.jpg", "cap": "Находки черняховской культуры, 300–350 гг.: коралловые бусы, глиняные сосуды, стеклянный кубок и римская амфора. Археологический музей НАН Украины. Фото: Ismoon, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Chernyakhov_culture._Coral,_vessel,_glass,_Roman_amphora._Ukrainian_Academy_of_Sciences_Archaeological_Museum.jpeg", "tags": ["черняхов", "амфор"], "g": false}, {"k": "p2_p5", "src": "img/prerus2_p5.jpg", "cap": "Гуннский котёл, IV–V вв. (музейная копия 2006 г.). Казанский кремль. Фото: Vyacheslav Kirillin, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Hunnic_cauldron_(2023-03-07)_01.jpg", "tags": ["гунн", "котёл", "котел"], "g": false}, {"k": "p2_ladoga_fort", "src": "img/prerus2_ladoga_fort.jpg", "cap": "Староладожская крепость на берегу Волхова: стена и башня (каменная крепость XII–XVI вв. на месте древней Ладоги). Фото: Alexxx1979, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Staraya_Ladoga_Fortress_P7103780_2200.jpg", "tags": ["ладог", "волхов"], "g": false}, {"k": "p2_tanais", "src": "img/prerus2_tanais.jpg", "cap": "Музей-заповедник «Танаис»: витрины с находками — амфоры и посуда греческого города в устье Дона. Фото: Davide Mauro, CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Tanais_Museum_03.jpg", "tags": ["танаис", "азов"], "g": false}, {"k": "p2_birka", "src": "img/prerus2_birka.jpg", "cap": "Раскопки «Чёрной земли» — культурного слоя торгового города Бирка на острове Бьёркё (Швеция), 1991 год. Фото: Holger.Ellgaard, CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Birka_Svarta_jorden_1991.jpg", "tags": ["бирк", "торговый город", "скандинав"], "g": false}, {"k": "p3_skylitzes_rus", "src": "img/prerus3_skylitzes_rus.jpg", "cap": "Миниатюра Мадридской рукописи «Хроники» Иоанна Скилицы (XII в., Национальная библиотека Испании): византийский флот отражает нападение руси на Константинополь в 941 г.", "url": "https://commons.wikimedia.org/wiki/File:Byzantines_repel_the_Russian_attack_of_941.jpg", "tags": ["византи", "росы", "росов", "русы", "договор"], "g": false}, {"k": "p3_radziwill_oleg", "src": "img/prerus3_radziwill_oleg.jpg", "cap": "Миниатюра Радзивилловской летописи (конец XV в., БАН): поход Олега на Царьград в 907 г. — ладьи поставлены на колёса и идут под парусами по суше к городу, греки выходят просить мира.", "url": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B4%D0%B7%D0%B8%D0%B2%D1%96%D0%BB%D0%BB%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BB%D1%96%D1%82%D0%BE%D0%BF%D0%B8%D1%81_%D0%BF%D0%BE%D1%85%D1%96%D0%B4_%D0%9E%D0%BB%D0%B5%D0%B3%D0%B0_%D0%BD%D0%B0_%D0%A6%D0%B0%D1%80%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_(907_%D1%80%D1%96%D0%BA).jpg", "tags": ["олег", "царьград", "щит"], "g": false}];window.REELS_QX=[{"id": "m1", "t": "mc", "q": "Почему богатство в IX веке приносила не пашня, а торговля?", "opts": ["Славяне не умели пахать", "Подсека давала мало излишков, а за меха и рабов платили арабским серебром", "Князья запрещали продавать зерно", "Византия покупала только хлеб"], "ans": 1, "ex": "Пашня кормила семью, но не делала богатым. Серебро приходило издалека, и его получал тот, кто держал реки."}, {"id": "m2", "t": "mc", "q": "Какая версия лучше всего объясняет и скандинавские имена первых князей, и славянский язык нового государства?", "opts": ["Классический норманизм: государство принесли пришельцы", "Антинорманизм: варяги были славянами", "Современный синтез: скандинавская верхушка возглавила общество, складывавшееся вокруг торговли", "Варягов не было, это легенда"], "ans": 2, "ex": "Норманизм не объясняет, почему государство так быстро стало славянским, антинорманизм не объясняет запись 839 года и названия порогов. Синтез объясняет и то, и другое."}, {"id": "m5", "t": "in", "q": "Как называлось поселение на Волхове, основанное около 753 года, где рядом жили скандинавы, славяне и финны? Впишите название.", "ans": ["ладога", "старая ладога"], "show": "Ладога (Старая Ладога)", "ex": "Ладога старше Новгорода. По Ипатьевскому списку летописи, Рюрик сначала сел именно в Ладоге."}, {"id": "m6", "t": "mc", "q": "Что значит слово «наряд» в летописной фразе «а наряда в ней нет»?", "opts": ["Одежда", "Порядок, управление", "Войско", "Дань"], "ans": 1, "ex": "«Наряд» в древнерусском значит порядок, устройство власти. Д. С. Лихачёв переводит: «а порядка в ней нет»."}, {"id": "m7", "t": "mc", "q": "Откуда большинство лингвистов выводит имя «русь»?", "opts": ["От реки Рось под Киевом", "От финского «руотси», которым финны звали шведов-«гребцов»", "От греческого слова «рыжий»", "От племени роксоланов"], "ans": 1, "ex": "Финское «Ruotsi» восходит к древнескандинавскому корню со значением «грести». Другие версии существуют, но поддержки среди лингвистов у них намного меньше."}, {"id": "m9", "t": "in", "q": "Какой титул, по Бертинским анналам, носил правитель людей «рос» в 839 году? Впишите слово.", "ans": ["каган", "хакан", "хаган"], "show": "Каган (хакан)", "ex": "Это хазарский титул. Русские князья употребляли его ещё в XI веке: так митрополит Иларион называл Владимира."}, {"id": "m10_0", "t": "tf", "head": "Что подтверждают источники IX–X веков, а что известно только из поздних преданий или домыслов?", "q": "Росы, приехавшие в 839 году к Людовику, оказались шведами", "cats": ["Источники IX–X веков", "Поздние предания и домыслы"], "ans": 0, "ex": ""}, {"id": "m10_1", "t": "tf", "head": "Что подтверждают источники IX–X веков, а что известно только из поздних преданий или домыслов?", "q": "Синеус и Трувор — это «свой род» и «верная дружина»", "cats": ["Источники IX–X веков", "Поздние предания и домыслы"], "ans": 1, "ex": ""}, {"id": "m10_2", "t": "tf", "head": "Что подтверждают источники IX–X веков, а что известно только из поздних преданий или домыслов?", "q": "В 860 году русь напала на Константинополь", "cats": ["Источники IX–X веков", "Поздние предания и домыслы"], "ans": 0, "ex": ""}, {"id": "m10_3", "t": "tf", "head": "Что подтверждают источники IX–X веков, а что известно только из поздних преданий или домыслов?", "q": "Олег погиб от змеи, выползшей из черепа коня", "cats": ["Источники IX–X веков", "Поздние предания и домыслы"], "ans": 1, "ex": ""}, {"id": "m11", "t": "mc", "q": "Кто в 1749 году яростно спорил с Миллером о происхождении руси?", "opts": ["Карамзин", "Ломоносов", "Татищев", "Шлёцер"], "ans": 1, "ex": "Ломоносов счёл речь Миллера оскорбительной, её запретили. С этого спора началась долгая история норманизма и антинорманизма."}, {"id": "m12", "t": "mc", "q": "Почему днепровские пороги в книге Константина Багрянородного так важны для спора о варягах?", "opts": ["Он описывает их как границу Хазарии", "«Росские» названия порогов объясняются из скандинавских языков", "Там погиб Олег", "Там стояла первая столица руси"], "ans": 1, "ex": "Император дал названия порогов «по-росски» и «по-славянски». «Росские» названия хорошо объясняются из древнескандинавского."}, {"id": "m13", "t": "in", "q": "Какую азбуку создали для славян Кирилл и Мефодий в 863 году? Впишите название.", "ans": ["глаголица", "глаголицу"], "show": "Глаголица", "ex": "Кириллицу создали позже, в конце IX века, их ученики в Болгарии и назвали в честь учителя."}, {"id": "m14", "t": "mc", "q": "Что особенно удивило Прокопия в устройстве славян?", "opts": ["Они подчиняются кагану", "Ими не управляет один человек, они живут в «народоправстве»", "У них уже есть письменные законы", "Они живут в каменных городах"], "ans": 1, "ex": "Для подданного императора общество без царя было удивительным. Прокопий так и пишет: славяне «не управляются одним человеком»."}, {"id": "m15", "t": "mc", "q": "Что такое дирхем?", "opts": ["Хазарский титул", "Арабская серебряная монета", "Скандинавский корабль", "Славянский оберег"], "ans": 1, "ex": "Дирхемы шли в Восточную Европу сотнями тысяч. Их часто рубили на куски и взвешивали на весах."}];</script><script>/*reels*/
+/* ===== Лента-«рилсы»: мобильная версия главы =====
+   Включается при ширине ≤700px (или window.REELS_FORCE).
+   Разделы главы режутся на экраны-карточки, листаются свайпом вверх/вниз.
+   У каждого экрана — «Сохранить» и «Заметка»; хранение: localStorage + облако (claude.use('db')). */
+(async()=>{
+const FORCE=!!window.REELS_FORCE;
+if(!FORCE&&!matchMedia('(max-width:700px)').matches)return;
+const art=document.getElementById('art');if(!art)return;
+document.body.classList.add('reels');
+const PK='hist-reels-pref';let PREF={theme:'light',size:'n',mode:'reels'};
+try{Object.assign(PREF,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+if(PREF.mode==='text'){document.body.classList.remove('reels');
+  const to=sessionStorage.getItem('hist-text-to');if(to){sessionStorage.removeItem('hist-text-to');setTimeout(()=>{const e=document.getElementById(to);if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-70)},500)}
+  const b=document.createElement('button');b.type='button';b.id='rtoReels';b.textContent='Лента';document.body.append(b);
+  b.onclick=()=>{let c=null;for(const x of art.querySelectorAll(':scope>section'))if(x.getBoundingClientRect().top<=90)c=x;
+    try{if(c)sessionStorage.setItem('hist-reels-to',c.id);PREF.mode='reels';localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}location.reload()};
+  return}
+const applyPref=()=>{document.body.classList.toggle('rl-light',PREF.theme==='light');document.body.classList.toggle('rl-big',PREF.size==='big');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=PREF.theme==='light'?'#ffffff':'#000000'};
+applyPref();
+await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
+const CH=window.REELS_CH||(location.pathname.match(/(ch\d+)/)||[])[1]||'ch';
+const LK='hist-reels-'+CH;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const txt=n=>(n.textContent||'').replace(/\s+/g,' ').trim();
+
+const IC={
+ save:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>',
+ note:'<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.8V17A2.5 2.5 0 0 1 4 14.5z"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>'
+};
+
+/* ---------- состояние ---------- */
+let R={saved:{},notes:{},pos:null,mini:{}};
+try{const r=JSON.parse(localStorage.getItem(LK)||'null');if(r)R=Object.assign(R,r)}catch(e){}
+let DB=null,UID=null,syncT;
+const docRef=()=>DB.doc('data/users/'+UID+'/reels_'+CH);
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify(R))}catch(e){}
+  if(!DB)return;clearTimeout(syncT);syncT=setTimeout(()=>docRef().set({saved:R.saved,notes:R.notes,pos:R.pos,mini:R.mini||{}}).catch(()=>{}),700)};
+const merge=(a={},b={})=>{const o={...a};for(const k in b){if(!o[k]||(b[k].at||0)>(o[k].at||0))o[k]=b[k]}return o};
+
+/* ---------- каркас ---------- */
+const bar=el('div','');bar.id='rbar';
+const home=document.querySelector('#bar .brand');
+bar.innerHTML=`<button type="button" id="rbSet" aria-label="Настройки">${IC.gear}</button><button type="button" id="rbMenu" aria-label="Разделы, сохранённое и заметки">${IC.menu}<span class="badge"></span></button>`;
+const prog=el('div','','<i></i>');prog.id='rprog';
+const feed=el('div','');feed.id='feed';feed.tabIndex=-1;feed.className='pk';
+document.body.append(feed,bar,prog);
+const setRH=()=>document.documentElement.style.setProperty('--rh',feed.clientHeight+'px');
+setRH();
+
+const REELS=[];      // {node, sec, rid, units:[]}
+const UNIT={};       // uhash -> reel
+function newReel(kind,sec){
+  const r=el('div','reel k-'+kind);
+  const rc=el('div','rc');
+  const rh=el('div','rh',`<span>${esc(sec?sec.dataset.title:'')}</span><span class="cnt"></span>`);
+  const rb=el('div','rb');
+  const rf=el('div','rf',`<button type="button" class="rn" aria-label="Заметка"></button><button type="button" class="ra rnb" aria-label="Заметка">${IC.note}</button><button type="button" class="ra rs" aria-label="Сохранить">${IC.save}</button>`);
+  const ht=el('div','heart',IC.heart);
+  rc.append(rh,rb,rf,ht);r.append(rc);feed.append(r);
+  const o={node:r,rb,kind,sec:sec?sec.id:'',title:sec?sec.dataset.title:'',rid:null,units:[]};
+  r._o=o;REELS.push(o);return o}
+const POOL=(window.REELS_IMG||[]).map(x=>({...x,re:(x.tags||[]).map(t=>new RegExp('(^|[^а-яёa-z0-9])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi')),n:0}));
+const body=o=>[...o.rb.children].filter(x=>!x.classList.contains('rv'));
+const fits=o=>o.rb.scrollHeight<=o.rb.clientHeight+1;
+const posAt=(root,off)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,acc=0,last=null;while(n=w.nextNode()){last=n;if(acc+n.length>=off)return [n,off-acc];acc+=n.length}return last?[last,last.length]:[root,0]};
+function splitP(p,o){
+  const T=p.textContent,cuts=[],re=/[.!?…][»"]?\s+(?=[«"(—–A-ZА-ЯЁ0-9])/g;let m;while(m=re.exec(T))cuts.push(m.index+m[0].length);
+  for(let k=cuts.length-1;k>=0;k--){
+    const c=p.cloneNode(true),[n,off]=posAt(c,cuts[k]),r=document.createRange();r.setStart(n,off);r.setEnd(c,c.childNodes.length);r.deleteContents();
+    p.replaceWith(c);const ok=fits(o);c.replaceWith(p);
+    if(ok){const [n2,off2]=posAt(p,cuts[k]),r2=document.createRange();r2.setStart(p,0);r2.setEnd(n2,off2);
+      const first=p.cloneNode(false);first.append(r2.extractContents());p.before(first);
+      p.classList.add('cont');p.classList.remove('lead');if(p.dataset.pid)p.dataset.pid+='b';return p}}
+  return null}
+const addUnit=(o,nodes)=>{const k=(o.sec||'c')+'-'+hash(nodes.map(txt).join(' ').slice(0,120));o.units.push(k);if(!o.rid)o.rid=k;UNIT[k]=o};
+
+/* обложка */
+const hero=document.querySelector('header.hero');
+if(hero){
+  const o=newReel('cover',null);o.title='Начало';
+  const f=hero.querySelector('figure');
+  if(f){const fc=f.querySelector('figcaption');f.classList.add('rcov');o.node.querySelector('.rc').prepend(f);
+    o.node.querySelector('.rh span').textContent='';
+    const k=hero.querySelector('.k'),h1=hero.querySelector('h1'),p=hero.querySelector('h1~p');
+    [k,h1,p].forEach(n=>n&&o.rb.append(n));
+    if(fc)o.rb.append(el('div','rcap',esc(txt(fc))));}
+  else hero.querySelectorAll('.k,h1,p').forEach(n=>o.rb.append(n));
+  const d=el('span','rdown',IC.down);o.rb.append(d);
+  addUnit(o,[o.rb]);
+}
+
+/* разделы */
+const SECS=[...art.querySelectorAll(':scope>section')];
+for(const sec of SECS){
+  const tech=sec.dataset.kind==='tech';
+  const kids=[...sec.children];
+  let cur=null,head=[],leadDone=tech;
+  const flow=()=>{if(!cur||cur.kind!=='flow'){cur=newReel('flow',sec)}return cur};
+  const solo=(kind,nodes)=>{const o=newReel(kind,sec);head.concat(nodes).forEach(n=>o.rb.append(n));addUnit(o,head.concat(nodes));head=[];cur=null;return o};
+  const pack=nodes=>{
+    let g=head.concat(nodes);head=[];
+    let o=flow();const had=body(o).length>0;
+    g.forEach(n=>o.rb.append(n));
+    if(had&&!fits(o)){
+      const p=g.length===1&&g[0].tagName==='P'?g[0]:null;const rest=p?splitP(p,o):null;
+      if(rest){addUnit(o,[rest.previousElementSibling]);o=cur=newReel('flow',sec);o.rb.append(rest);g=[rest]}
+      else{o=cur=newReel('flow',sec);g.forEach(n=>o.rb.append(n))}}
+    while(!fits(o)){const p=g[g.length-1];if(!p||p.tagName!=='P')break;const rest=splitP(p,o);if(!rest)break;
+      addUnit(o,g.slice(0,-1).concat([rest.previousElementSibling]));o=cur=newReel('flow',sec);o.rb.append(rest);g=[rest]}
+    if(!fits(o))o.node.classList.add('over');
+    addUnit(o,g)};
+  for(let i=0;i<kids.length;i++){
+    const n=kids[i],t=n.tagName,c=n.classList;
+    if(t==='H2'){
+      if(tech||i>0){head.push(n);continue}
+      const nodes=[n];
+      const m=txt(n).match(/^(Акт [^.]+)\.\s*(.+)$/);
+      if(m){n.textContent=m[2];const eb=el('span','eb',esc(m[1]));nodes.unshift(eb)}
+      else{nodes.unshift(el('span','eb',esc(sec.dataset.title||'')));if(txt(n)===sec.dataset.title)nodes[0].remove(),nodes.shift()}
+      if(kids[i+1]&&kids[i+1].matches('p.aq')){nodes.push(kids[++i])}
+      solo('title',nodes);continue}
+    if(n.matches('[data-end]')){const L=REELS[REELS.length-1];if(L)L.rb.append(n);continue}
+    if(t==='H3'){head.push(n);continue}
+    if(t==='FIGURE'&&c.contains('map')&&window.REELS_MAP){
+      const cap=n.querySelector('figcaption');const o=newReel('map',sec);head.forEach(x=>o.rb.append(x));head=[];cur=null;
+      const m=el('div','rmap','<button type="button" class="rpill go">Исследовать карту</button>');
+      m.append(el('span','myr',esc(REELS_MAP.t)+' год'));const fr=document.createElement('iframe');fr.title='Карта';fr.dataset.src=REELS_MAP.src+'#embed&t='+REELS_MAP.t;m.prepend(fr);o.rb.append(m);o.frame=fr;
+      const mc=el('p','mcap','Земли Руси и соседей около '+esc(REELS_MAP.t)+' года. Границы и расселение показаны приблизительно.');o.rb.append(mc);addUnit(o,[mc]);o.rb.append(el('div','mdone','<button type="button" class="rpill done">Вернуться к ленте</button>'));
+      m.querySelector('.go').onclick=()=>{if(!fr.src)fr.src=fr.dataset.src;o.node.classList.add('live');try{fr.contentWindow.postMessage('rm-live','*')}catch(_){}};
+      o.rb.querySelector('.done').onclick=()=>{o.node.classList.remove('live');try{fr.contentWindow.postMessage('rm-idle','*')}catch(_){}};
+      n.remove();continue}
+    if(t==='FIGURE'){solo('fig',[n]);continue}
+    if(n.matches('p.next')){solo('next',[n]);continue}
+    if(n.matches('details.recall')){n.remove();continue}
+    if(n.matches('div.qstart')){const o=solo('quiz',[n]);o.node.classList.remove('k-flow');continue}
+    if(n.matches('div.box')){
+      const tag=n.querySelector(':scope>.tag');const ps=[...n.querySelectorAll(':scope>p')];
+      ps.forEach((p,j)=>{const nodes=[];const tg=j===0&&tag?tag:(tag?tag.cloneNode(true):null);if(tg)nodes.push(tg);nodes.push(p);
+        const d=p.nextElementSibling&&p.nextElementSibling.matches('details.qt')?p.nextElementSibling:null;
+        if(d){d.open=true;const car=el('div','qcar');d.querySelectorAll('blockquote').forEach(b=>car.append(b));d.append(car);
+          const dots=el('div','qdots',[...car.children].map((_,k)=>`<i${k?'':' class="on"'}></i>`).join(''));d.append(dots);
+          car.addEventListener('scroll',()=>{const w=car.firstElementChild?car.firstElementChild.offsetWidth+10:1;const k=Math.round(car.scrollLeft/w);[...dots.children].forEach((x,q)=>x.classList.toggle('on',q===k))},{passive:true});
+          if(car.children.length<2)dots.remove();nodes.push(d)}
+        const o=newReel('voice',sec);head.concat(nodes).forEach(x=>o.rb.append(x));addUnit(o,head.concat(nodes));head=[];
+        if(!fits(o))o.node.classList.add('over');cur=null});
+      n.remove();continue}
+    if((t==='UL'||t==='OL')&&n.children.length>1){
+      const items=[...n.children];let ul=null,o=null;
+      items.forEach((li,j)=>{
+        const g=j===0?head.concat([]):[];if(j===0)head=[];
+        o=flow();const had=body(o).length>0;
+        if(!ul||ul.parentNode!==o.rb){ul=n.cloneNode(false);if(t==='OL'&&j)ul.start=j+1;g.forEach(x=>o.rb.append(x));o.rb.append(ul)}
+        ul.append(li);
+        if(had&&!fits(o)){
+          li.remove();if(!ul.children.length){ul.remove();g.forEach(x=>x.remove())}
+          o=cur=newReel('flow',sec);ul=n.cloneNode(false);if(t==='OL')ul.start=j+1;g.forEach(x=>o.rb.append(x));o.rb.append(ul);ul.append(li)}
+        if(!fits(o))o.node.classList.add('over');
+        addUnit(o,[li])});
+      n.remove();continue}
+    if(!leadDone&&t==='P'&&!n.className){n.classList.add('lead');leadDone=true}
+    pack([n]);
+  }
+  if(head.length)pack([]);
+  sec.remove();
+}
+feed.classList.remove('pk');
+/* пустые */
+for(let i=REELS.length-1;i>=0;i--){if(!body(REELS[i]).length){REELS[i].node.remove();REELS.splice(i,1)}}
+/* ---------- мини-вопрос ---------- */
+const normA=v=>String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9 -]/g,'').replace(/\s+/g,' ').trim();
+function buildMini(o,q){
+  const eb=q.t==='tf'?q.head:'Вопрос';
+  let h=`<span class="eb">${esc(eb)}</span><p class="mq">${esc(q.t==='tf'?'«'+q.q+'»':q.q)}</p>`;
+  if(q.t==='mc')h+=`<div class="mopts">${q.opts.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='tf')h+=`<div class="mopts two">${q.cats.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='in')h+=`<form class="min"><input type="text" autocomplete="off" autocapitalize="off" placeholder="Ваш ответ" aria-label="Ваш ответ"><div class="row"><button type="submit" class="rpill">Проверить</button><button type="button" class="lnk">Не знаю</button></div></form>`;
+  h+=`<p class="mres"></p><p class="mex">${esc(q.ex||'')}</p>`;
+  o.rb.innerHTML=h;const mq=o.rb.querySelector('.mq');addUnit(o,[mq]);o.qid=q.id;
+  const done=(ok,shown)=>{o.node.classList.add('done',ok?'ok':'bad');
+    o.rb.querySelector('.mres').textContent=(ok?'✓ Верно':'✕ Неверно')+(q.t==='in'?' · '+q.show:'');
+    if(q.t!=='in')o.rb.querySelectorAll('.mopts button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===q.ans)b.classList.add('right');else if(i===shown)b.classList.add('wrong')});
+    else{const f=o.rb.querySelector('.min');f.querySelectorAll('input,button').forEach(x=>x.disabled=true)}};
+  o.mini=done;
+  o.rb.addEventListener('click',e=>{const b=e.target.closest('.mopts button');if(!b||o.node.classList.contains('done'))return;const i=+b.dataset.i,ok=i===q.ans;
+    R.mini=R.mini||{};R.mini[q.id]={ok,i,at:Date.now()};save();done(ok,i)});
+  const f=o.rb.querySelector('.min');
+  if(f){f.addEventListener('submit',e=>{e.preventDefault();const v=normA(f.querySelector('input').value);if(!v)return;const ok=q.ans.map(normA).includes(v);
+      R.mini=R.mini||{};R.mini[q.id]={ok,v,at:Date.now()};save();f.querySelector('input').blur();done(ok)});
+    f.querySelector('.lnk').onclick=()=>{R.mini=R.mini||{};R.mini[q.id]={ok:false,at:Date.now()};save();done(false)}}
+}
+/* ---------- картинки ---------- */
+REELS.forEach(o=>{if(o.kind==='fig'){const im=o.rb.querySelector('figure img');if(im)o.isrc=im.getAttribute('src')}});
+const near=(src,i)=>{for(let j=Math.max(0,i-6);j<=Math.min(REELS.length-1,i+6);j++)if(REELS[j].isrc===src)return true;return false};
+function pick(text,i,min){let best=null,bs=0;
+  for(const p of POOL){if(near(p.src,i))continue;let sc=0;
+    p.re.forEach((r,q)=>{r.lastIndex=0;const m=text.match(r);if(m)sc+=(q?1:1.5)+Math.min(2,m.length-1)*.25});
+    if(sc<min)continue;sc-=p.n*.8;if(sc>=min&&sc>bs){bs=sc;best=p}}
+  return best}
+const secText={};REELS.forEach(o=>{secText[o.sec]=(secText[o.sec]||'')+' '+txt(o.rb)});
+REELS.forEach((o,i)=>{if(o.kind!=='title')return;const p=pick(txt(o.rb),i,1)||pick(secText[o.sec],i,3);
+  if(p){p.n++;o.isrc=p.src;o.node.querySelector('.rc').prepend(el('figure','rcov',`<img src="${esc(p.src)}" alt="">`));o.node.classList.add('img')}});
+/* картина во весь экран — не чаще раза в 3–4 текстовых экрана и только если подходит к тексту */
+const isVis=o=>['fig','map','cover','pic'].includes(o.kind)||o.node.classList.contains('img');
+const ins=[];let gap=0;
+REELS.forEach((o,i)=>{if(isVis(o)){gap=0;return}gap++;
+  if(o.kind!=='flow'||gap<3)return;const nx=REELS[i+1];if(!nx||isVis(nx)||nx.kind==='title')return;
+  const p=pick(txt(o.rb),i,1.5);if(!p)return;p.n++;o.isrc=p.src;ins.push([o,p]);gap=0});
+ins.reverse().forEach(([o,p])=>{
+  const n=newReel('pic',{id:o.sec,dataset:{title:o.title}});REELS.pop();
+  o.node.after(n.node);REELS.splice(REELS.indexOf(o)+1,0,n);n.isrc=p.src;
+  n.node.classList.add('img');n.node.querySelector('.rc').prepend(el('figure','rcov',`<img src="${esc(p.src)}" alt="" loading="lazy">`));
+  const cap=el('p','pcap',esc(p.cap)+(p.url&&/^https:\/\//.test(p.url)?` <a href="${esc(p.url)}" target="_blank" rel="noopener">Источник</a>`:''));n.rb.append(cap);addUnit(n,[cap])});
+/* мини-вопросы: раз в ~10 экранов, к только что прочитанному */
+const QXL=(window.REELS_QX||[]).slice();
+const toks=t=>new Set((t.toLowerCase().replace(/ё/g,'е').match(/[а-яa-z]{5,}/g)||[]).map(w=>w.slice(0,5)));
+QXL.forEach(q=>q.tk=toks([q.q,q.ex,q.opts?q.opts[q.ans]:'',q.show||''].join(' ')));
+{let cnt=0,win=[];const add=[];
+ REELS.slice().forEach(o=>{win.push(txt(o.rb));if(win.length>12)win.shift();if(o.kind==='quiz')return;cnt++;
+   if(cnt<10||!QXL.length||o.kind==='title')return;
+   const T=toks(win.join(' '));let best=-1,bs=1;QXL.forEach((q,k)=>{let sc=0;q.tk.forEach(w=>{if(T.has(w))sc++});if(sc>bs){bs=sc;best=k}});
+   if(best<0)return;add.push([o,QXL.splice(best,1)[0]]);cnt=0});
+ add.reverse().forEach(([o,q])=>{const n=newReel('mini',{id:o.sec,dataset:{title:o.title}});REELS.pop();o.node.after(n.node);REELS.splice(REELS.indexOf(o)+1,0,n);buildMini(n,q)})}
+/* счётчики */
+const bySec={};REELS.forEach(o=>(bySec[o.sec]=bySec[o.sec]||[]).push(o));
+REELS.forEach((o,i)=>{o.i=i;const a=bySec[o.sec];if(o.sec&&a.length>1)o.node.querySelector('.cnt').textContent=(a.indexOf(o)+1)+' / '+a.length});
+/* крупный шрифт на коротких экранах */
+feed.classList.add('pk');REELS.forEach(o=>{if(o.kind!=='flow'||o.node.classList.contains('over'))return;const b=body(o);
+  if(b.some(x=>/^(UL|OL|H3|H2|DIV)$/.test(x.tagName)||x.classList.contains('foot')))return;
+  const L=b.map(txt).join(' ').length;if(L&&L<330){o.node.classList.add('big');if(!fits(o))o.node.classList.remove('big')}});feed.classList.remove('pk');
+const snip=o=>txt(body(o).reduce((d,x)=>(d.append(x.cloneNode(true)),d),document.createElement('div'))).slice(0,160);
+const find=rid=>UNIT[rid]||REELS.find(o=>o.rid===rid)||null;
+
+/* ---------- отрисовка состояния ---------- */
+function paint(){
+  REELS.forEach(o=>{if(o.mini&&R.mini&&R.mini[o.qid]&&!o.node.classList.contains('done')){const a=R.mini[o.qid];o.mini(a.ok,a.i)}});
+  REELS.forEach(o=>{const s=R.saved[o.rid],n=R.notes[o.rid];
+    o.node.classList.toggle('saved',!!(s&&s.on));
+    const has=!!(n&&n.t);o.node.classList.toggle('noted',has);
+    o.node.querySelector('.rn').textContent=has?n.t.split('\n')[0]:''});
+  // записи, чей экран на этом устройстве начинается иначе, — привязать к экрану, где лежит этот фрагмент
+  for(const k of Object.keys(R.saved).concat(Object.keys(R.notes))){const o=find(k);if(o&&o.rid!==k){
+    if(R.saved[k]&&!R.saved[o.rid])R.saved[o.rid]=R.saved[k];if(R.notes[k]&&!R.notes[o.rid])R.notes[o.rid]=R.notes[k];}}
+  const ns=Object.values(R.saved).filter(x=>x.on).length;
+  bar.querySelector('.badge').textContent=ns||'';
+  if(menu.classList.contains('on'))renderMenu();
+}
+function toggleSave(o,force){
+  const s=R.saved[o.rid];const on=force!=null?force:!(s&&s.on);
+  R.saved[o.rid]={on,at:Date.now(),s:snip(o),sec:o.title};save();paint();
+  if(on){const h=o.node.querySelector('.heart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
+}
+
+/* ---------- заметка ---------- */
+const shade=el('div','rshade');document.body.append(shade);
+const note=el('div','rsheet',`<div class="rsh"><b>Заметка</b><button type="button" class="x" aria-label="Закрыть">✕</button></div><textarea placeholder="Мысль, вопрос, связь с другой эпохой…"></textarea><div class="row"><button type="button" class="lnk">Удалить</button><button type="button" class="rpill">Готово</button></div>`);
+note.id='rnote';document.body.append(note);
+const ta=note.querySelector('textarea');let noteFor=null;
+function openNote(o){noteFor=o;ta.value=(R.notes[o.rid]&&R.notes[o.rid].t)||'';note.querySelector('.lnk').style.visibility=ta.value?'':'hidden';
+  note.classList.add('on');shade.classList.add('on');setTimeout(()=>ta.focus(),280)}
+function closeNote(){if(noteFor){const t=ta.value.trim();const was=R.notes[noteFor.rid];
+  if(t||was){R.notes[noteFor.rid]={t,at:Date.now(),s:snip(noteFor),sec:noteFor.title};save();paint()}}
+  noteFor=null;ta.blur();note.classList.remove('on');if(!menu.classList.contains('on'))shade.classList.remove('on')}
+note.querySelector('.x').onclick=closeNote;note.querySelector('.rpill').onclick=closeNote;
+note.querySelector('.lnk').onclick=()=>{ta.value='';closeNote()};
+
+/* ---------- меню ---------- */
+const menu=el('div','rsheet',`<div class="rsh"><b></b><button type="button" class="x" aria-label="Закрыть">✕</button></div><div class="rtabs"></div><div class="rlist"></div><div class="rlinks"></div>`);
+menu.id='rmenu';document.body.append(menu);
+menu.querySelector('.rsh b').textContent=txt(document.querySelector('#bar .cur')||document.createElement('i'))||document.title;
+let tab='sec';
+const links=menu.querySelector('.rlinks');
+[['#openC','Весь курс'],['#openP','Выделения в тексте']].forEach(([s,l])=>{const b=document.querySelector(s);if(b){const x=el('button','',esc(l));x.type='button';x.onclick=()=>{closeMenu();b.click()};links.append(x)}});
+{const a=el('a','','Оглавление');a.href=home?home.getAttribute('href'):'./';links.prepend(a)}
+const mapA=document.querySelector('#bar .mapb');if(mapA){const a=mapA.cloneNode(true);links.append(a)}
+function renderMenu(){
+  const ns=Object.entries(R.saved).filter(([k,v])=>v.on&&find(k)?.rid===k||v.on&&!find(k));
+  const nn=Object.entries(R.notes).filter(([k,v])=>v.t&&(find(k)?.rid===k||!find(k)));
+  menu.querySelector('.rtabs').innerHTML=[['sec','Разделы',''],['saved','Сохранённое',ns.length],['notes','Заметки',nn.length]]
+    .map(([k,l,c])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${l}${c?`<span>${c}</span>`:''}</button>`).join('');
+  const L=menu.querySelector('.rlist');const curO=REELS[curI]||{};
+  if(tab==='sec'){let h='',grp='';
+    REELS.forEach(o=>{if(o!==bySec[o.sec]?.[0]&&o.sec)return;
+      const s=o.sec?document.querySelector('#nav a[data-s="'+o.sec+'"]'):null;
+      h+=`<button type="button" class="it sec${curO.sec===o.sec?' cur':''}" data-rid="${esc(o.rid)}"><i></i>${esc(o.title||'Начало')}</button>`});
+    L.innerHTML=h}
+  else{const arr=(tab==='saved'?ns:nn).sort((a,b)=>(find(a[0])?.i??1e9)-(find(b[0])?.i??1e9));
+    L.innerHTML=arr.length?arr.map(([k,v])=>`<button type="button" class="it" data-rid="${esc(k)}"><small>${esc(v.sec||'')}</small>${tab==='notes'?`<span>${esc(v.t)}</span><em>${esc(v.s||'')}</em>`:`<span>${esc(v.s||'')}</span>`}</button>`).join('')
+      :`<div class="empty">${tab==='saved'?'Пока ничего не сохранено.':'Пока нет заметок.'}</div>`}
+}
+function openMenu(t){if(t)tab=t;renderMenu();menu.classList.add('on');shade.classList.add('on')}
+function closeMenu(){menu.classList.remove('on');if(!note.classList.contains('on'))shade.classList.remove('on')}
+menu.querySelector('.x').onclick=closeMenu;
+menu.querySelector('.rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderMenu()}});
+menu.querySelector('.rlist').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const o=find(b.dataset.rid);closeMenu();if(o)go(o.i,false)});
+bar.querySelector('#rbMenu').onclick=()=>openMenu();
+
+
+/* ---------- просмотр картинки ---------- */
+const lb=el('div','','<button type="button" class="x" aria-label="Закрыть">✕</button><img alt=""><p></p>');lb.id='rlb';document.body.append(lb);
+lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('on')};
+feed.addEventListener('click',e=>{const v=e.target.closest('.rv');if(!v||!v._p)return;const p=v._p;
+  lb.querySelector('img').src=p.src;lb.querySelector('p').innerHTML=esc(p.cap)+(p.url&&/^https:\/\//.test(p.url)?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:'');lb.classList.add('on')});
+
+/* ---------- настройки ---------- */
+const setS=el('div','rsheet',`<div class="rsh"><b>Настройки</b><button type="button" class="x" aria-label="Закрыть">✕</button></div>
+<div class="grp"><small>Режим чтения</small><div class="rseg" data-k="mode"><button type="button" data-v="reels">Лента</button><button type="button" data-v="text">Сплошной текст</button></div></div>
+<div class="grp"><small>Тема</small><div class="rseg" data-k="theme"><button type="button" data-v="dark">Тёмная</button><button type="button" data-v="light">Светлая</button></div></div>
+<div class="grp"><small>Размер текста</small><div class="rseg" data-k="size"><button type="button" data-v="n">Обычный</button><button type="button" data-v="big">Крупный</button></div></div>`);
+setS.id='rset';document.body.append(setS);
+const paintSet=()=>setS.querySelectorAll('.rseg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',PREF[g.dataset.k]===b.dataset.v)));
+setS.addEventListener('click',e=>{const b=e.target.closest('.rseg button');if(!b)return;const k=b.closest('.rseg').dataset.k;if(PREF[k]===b.dataset.v)return;
+  PREF[k]=b.dataset.v;try{localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}paintSet();applyPref();
+  if(k==='mode'){try{if(REELS[curI])sessionStorage.setItem('hist-text-to',REELS[curI].sec)}catch(_){}setTimeout(()=>location.reload(),200);return}
+  if(k==='size'){if(REELS[curI]){R.pos={rid:REELS[curI].rid,at:Date.now()};save()}setTimeout(()=>location.reload(),250)}});
+const closeSet=()=>{setS.classList.remove('on');if(!menu.classList.contains('on')&&!note.classList.contains('on'))shade.classList.remove('on')};
+setS.querySelector('.x').onclick=closeSet;
+bar.querySelector('#rbSet').onclick=()=>{paintSet();setS.classList.add('on');shade.classList.add('on')};
+
+/* ---------- действия на карточке ---------- */
+feed.addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const o=r._o;
+  if(e.target.closest('.rs'))toggleSave(o);
+  else if(e.target.closest('.rnb,.rn'))openNote(o)});
+/* нажатие по карточке — следующий экран; двойное нажатие — сохранить */
+const SKIP='form,.mopts,button,a,summary,input,textarea,select,label,.qcar,.rmap,.rv,.pp,.gl,mark,.k-fig figure img,.mtg,.msv,#rlb';
+let tapT=null,lastTap=0;
+feed.addEventListener('click',e=>{
+  if(e.target.closest(SKIP))return;const r=e.target.closest('.reel');if(!r)return;
+  if(!getSelection().isCollapsed)return;
+  const now=Date.now();
+  if(now-lastTap<320){clearTimeout(tapT);tapT=null;lastTap=0;toggleSave(r._o,true);return}
+  lastTap=now;clearTimeout(tapT);tapT=setTimeout(()=>{tapT=null;go(r._o.i+1)},320)});
+/* ---------- навигация ---------- */
+let curI=0;
+function go(i,smooth=true){i=Math.max(0,Math.min(REELS.length-1,i));
+  feed.scrollTo({top:REELS[i].node.offsetTop,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})}
+let posT;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{const o=en.target._o;
+  if(en.isIntersecting){o.node.classList.add('on');curI=o.i;
+    for(let j=Math.max(0,o.i-1);j<=Math.min(REELS.length-1,o.i+2);j++){const f=REELS[j].frame;if(f&&!f.src)f.src=f.dataset.src}
+    document.body.classList.toggle('rdark',o.node.classList.contains('img')||['next','recall','quiz','cover','pic'].includes(o.kind)||(o.kind==='title')||PREF.theme==='dark');
+    prog.firstChild.style.width=((o.i+1)/REELS.length*100).toFixed(1)+'%';
+    clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200)}})},{root:feed,threshold:.6});
+REELS.forEach(o=>io.observe(o.node));
+shade.onclick=()=>{closeNote();closeMenu();closeSet()};
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input')||document.querySelector('#qv.on,#lb.on,#qv[open]'))return;
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(curI+1)}
+  else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(curI-1)}
+  else if(e.key==='Escape'){closeNote();closeMenu();closeSet();lb.classList.remove('on')}});
+addEventListener('resize',()=>{const w=innerWidth;setRH();if(REELS[curI])feed.scrollTop=REELS[curI].node.offsetTop},{passive:true});
+
+paint();
+{let to=null;try{to=sessionStorage.getItem('hist-reels-to');sessionStorage.removeItem('hist-reels-to')}catch(_){}
+ if(to&&bySec[to])requestAnimationFrame(()=>go(bySec[to][0].i,false));
+ else if(R.pos&&find(R.pos.rid))requestAnimationFrame(()=>go(find(R.pos.rid).i,false));}
+feed.focus({preventScroll:true});
+
+/* ---------- облако ---------- */
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;DB=db;UID=id;
+  const d=await docRef().get();
+  if(d.exists){const v=d.data()||{};R.saved=merge(R.saved,v.saved);R.notes=merge(R.notes,v.notes);R.mini=merge(R.mini,v.mini);
+    if(v.pos&&(!R.pos||(v.pos.at||0)>(R.pos.at||0))){R.pos=v.pos;const o=find(v.pos.rid);if(o&&curI<=1)go(o.i,false)}}
+  paint();save();
+}catch(e){}})();
+})();
+
+/*/reels*/</script>
 </body>

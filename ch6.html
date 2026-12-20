@@ -323,6 +323,272 @@ body.mapfull{overflow:hidden}
 /*/mapfs*/#bar{transition:transform .28s ease}body.hbar #bar{transform:translateY(calc(-100% + 3px))}aside .stick{transition:top .28s ease}body.hbar aside .stick{top:36px}
 #bar a.mapb{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font:700 14px Manrope,sans-serif;color:var(--mute);border-radius:8px;text-decoration:none;white-space:nowrap}#bar a.mapb:hover{color:var(--ink);background:#f4f4f4}@media(max-width:700px){#bar a.mapb{display:none}}
 </style>
+<style>/*reels*/
+/* ===== Лента-«рилсы» для мобильной версии (body.reels) ===== */
+body.reels{--bg:#000;--card:#121212;--card2:#1f1f1f;--ink:#ededed;--ink2:#fff;--mute:#8f8f8f;--mute2:#6f6f6f;--line:#2a2a2a;--chip:#262626;--sheet:#161616;--inv:#fff;--invt:#000;
+  --fs:17.5px;background:var(--bg);overflow:hidden;height:100%;overscroll-behavior:none}
+body.reels.rl-light{--bg:#fff;--card:#fff;--card2:#f0f0ee;--ink:#1c1c1c;--ink2:#000;--mute:#6f6f6f;--mute2:#8a8a8a;--line:#dcdcdc;--chip:#e6e6e4;--sheet:#fff;--inv:#111;--invt:#fff}
+body.reels.rl-big{--fs:20px}
+html:has(body.reels){background:#000;overflow:hidden;height:100%}
+html:has(body.rl-light){background:#fff}
+body.reels>#bar,body.reels>header.hero,body.reels>main,body.reels>footer{display:none!important}
+
+#rbar{position:fixed;z-index:25;bottom:24px;left:calc(max(10px,(100vw - 500px) / 2) + 10px);display:flex;gap:4px;color:#111}
+body.rdark #rbar{color:#fff}
+#rbar button{width:44px;height:44px;border:0;background:none;color:inherit;border-radius:22px;display:grid;place-items:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rbar button svg{width:24px;height:24px}
+#rbar .badge{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#111;color:#fff;font:700 11px/17px Manrope,sans-serif;text-align:center;box-sizing:border-box}
+body.rdark #rbar .badge{background:#fff;color:#000}
+#rbar .badge:empty{display:none}
+#rprog{position:fixed;z-index:26;bottom:5px;left:calc(max(10px,(100vw - 500px) / 2) + 28px);right:calc(max(10px,(100vw - 500px) / 2) + 28px);height:2px;background:var(--line);border-radius:1px;overflow:hidden}
+#rprog i{display:block;height:100%;width:0;background:var(--ink2);transition:width .25s}
+
+#feed{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);outline:none}
+#feed::-webkit-scrollbar{display:none}
+#feed.pk .rb{justify-content:flex-start!important}
+.reel{height:var(--rh,100dvh);box-sizing:border-box;padding:10px 10px 14px;scroll-snap-align:start;scroll-snap-stop:always;display:flex;justify-content:center}
+.rc{flex:1;max-width:500px;min-width:0;display:flex;flex-direction:column;background:var(--card);color:var(--ink);
+  border-radius:28px;corner-shape:squircle;overflow:hidden;position:relative;touch-action:manipulation}
+@supports (corner-shape:squircle){.rc{border-radius:56px}}
+.rh{flex:none;padding:20px 24px 0;font:600 13px/1.3 Manrope,system-ui,sans-serif;color:var(--mute);display:flex;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.rh span:last-child{flex:none;font-variant-numeric:tabular-nums}
+.rb{flex:1;min-height:0;overflow:hidden;padding:12px 24px 6px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.reel.over .rb{overflow-y:auto;justify-content:flex-start}
+.rf{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px 10px 112px;min-height:52px;position:relative;z-index:2}
+.rf .rn{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--mute);font:400 14px/1.35 Literata,Georgia,serif;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rf .rn:not(:empty)::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:2px}
+.rf button.ra{flex:none;width:44px;height:44px;border:0;background:none;color:var(--ink2);display:grid;place-items:center;border-radius:22px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.rf button.ra:active{transform:scale(.88)}
+.rf button.ra svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.reel.saved .rf .rs svg,.reel.noted .rf .rnb svg{fill:currentColor}
+.heart{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;transform:scale(.4);z-index:5;color:var(--ink2)}
+.heart svg{width:100%;height:100%;fill:currentColor}
+.heart.go{animation:hpop .75s ease-out}
+@keyframes hpop{0%{opacity:0;transform:scale(.4)}25%{opacity:.95;transform:scale(1.1)}55%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.05) translateY(-30px)}}
+
+/* текст */
+.rc .rb,.rc .rb p,.rc .rb li{font-family:Literata,Georgia,serif;font-size:var(--fs);line-height:1.58;color:var(--ink)}
+.rc .rb p{margin:0 0 16px}
+.rc .rb p:last-child{margin-bottom:0}
+.rc .rb p.lead{font-size:calc(var(--fs) + 3.5px);line-height:1.45;color:var(--ink2)}
+.reel.big .rb p{font-size:calc(var(--fs) + 5px);line-height:1.42;color:var(--ink2)}
+.rc .rb h3{font:600 calc(var(--fs) + 3.5px)/1.3 Literata,Georgia,serif;color:var(--ink2);margin:0 0 12px}
+.rc .rb h2{font:600 calc(var(--fs) + 4.5px)/1.3 Literata,Georgia,serif;color:var(--ink2);margin:0 0 14px}
+.rc .rb b,.rc .rb strong{color:var(--ink2)}
+.rc .rb a{color:var(--ink2);text-decoration-color:var(--mute2)}
+.rc .rb .gl,.rc .rb .pp{color:var(--ink2);text-decoration-color:var(--mute2)}
+.rc .rb mark.hl{color:#111}
+.rc .rb .foot,.rc .rb p.foot{font-size:14px;line-height:1.5;color:var(--mute)}
+.rc .rb ul,.rc .rb ol{margin:0 0 14px;padding-left:22px}
+.rc .rb li{margin:0 0 14px}
+.rc .rb li:last-child{margin-bottom:0}
+.rc .rb ul.tl{list-style:none;padding:0 0 0 4px;margin:0}
+.rc .rb ul.tl li{margin:0;padding:0 0 26px 24px}
+.rc .rb ul.tl li::after{background:var(--line)!important}
+.rc .rb ul.tl li::before{background:var(--ink2)!important;left:-5px;width:10px;height:10px;top:9px}
+.rc .rb ul.tl li:last-child::after{display:none}
+.rc .rb ul.tl .y{display:inline-block;font:600 calc(var(--fs) + 2.5px)/1.3 Literata,Georgia,serif;color:var(--ink2)!important;margin-bottom:2px}
+.rc .rb ul.tl li *:not(.y){color:var(--mute)!important}
+.rc .rb ul.tl li .gl,.rc .rb ul.tl li .pp{color:var(--ink)!important}
+.rc .rb .box,.rc .rb .deb,.rc .rb .mf,.rc .rb .ev{background:none!important;border:0!important;padding:0!important;margin:0 0 16px!important;color:var(--ink)!important;box-shadow:none!important}
+.rc .rb .tag{display:inline-block;font:600 13px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:10px;background:none!important;border:0!important;padding:0!important}
+.rc .rb *{border-color:var(--line)}
+.rc .rb .deb *,.rc .rb .mf *{color:inherit}
+.rc .rb ul.links a{color:var(--ink2)}
+.rc .rb [data-end]{height:1px;margin:0;flex:none}
+
+/* картинка сверху текстового экрана (~четверть), вплотную к краям карточки */
+.rv{flex:none;position:relative;height:calc(var(--rh,100dvh) * .25);overflow:hidden;cursor:zoom-in;background:var(--card2)}
+.rv img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.02);transition:transform 6s ease}
+.reel.on .rv img{transform:scale(1.08)}
+.rv .vc{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 9px;font:500 11.5px/1.35 Manrope,sans-serif;color:#eee;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv.none{display:none}
+.reel.k-flow .rh{padding-bottom:4px}
+
+/* обложка главы и титулы разделов — картинка во весь экран */
+.rcov{position:absolute;inset:0;margin:0;z-index:0;overflow:hidden}
+.rcov img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75;animation:kb 24s ease-in-out infinite alternate}
+.rcov figcaption,.rcov .cr{display:none}
+.rcov::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25) 10%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.92) 80%)}
+.reel.k-cover .rc,.reel.k-title.img .rc{background:#000;color:#fff}
+.reel.k-cover .rh,.reel.k-title.img .rh,.reel.k-cover .rf button.ra,.reel.k-title.img .rf button.ra,.reel.k-cover .rf .rn,.reel.k-title.img .rf .rn{color:#fff}
+.reel.k-cover .rb,.reel.k-title.img .rb{justify-content:flex-end;padding-bottom:10px}
+.reel.k-cover .k{font:600 14px/1.3 Manrope,sans-serif;color:#cfcfcf;margin-bottom:14px}
+.reel.k-cover h1{font:400 40px/1.08 'Ruslan Display',Literata,serif;color:#fff;margin:0 0 18px;letter-spacing:.01em}
+.reel.k-cover .rb p{font-size:16.5px;color:#e0e0e0}
+.rcap{font:400 12px/1.4 Manrope,sans-serif;color:#a5a5a5;margin-top:12px}
+.rdown{display:block;margin:16px auto 0;width:28px;height:28px;color:#fff;opacity:.8;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+@keyframes kb{to{transform:scale(1.08) translate(-2%,-1%)}}
+.reel.k-title .eb{font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px;display:block}
+.reel.k-title h2{font:600 34px/1.15 Literata,Georgia,serif!important;color:var(--ink2);margin:0 0 22px}
+.reel.k-title .aq,.reel.k-title p{font-size:19px!important;color:var(--ink)!important;font-style:italic}
+.reel.k-title.img .eb{color:#cfcfcf}.reel.k-title.img h2{color:#fff!important}.reel.k-title.img .aq,.reel.k-title.img p{color:#e6e6e6!important}
+.reel.k-title .rb>*{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.reel.k-title.on .rb>*{opacity:1;transform:none}
+.reel.k-title.on .rb>*:nth-child(2){transition-delay:.12s}
+.reel.k-title.on .rb>*:nth-child(3){transition-delay:.24s}
+
+/* картинка-экран */
+.reel.k-fig .rb{padding:12px 14px 4px}
+.reel.k-fig figure{margin:0;display:flex;flex-direction:column;min-height:0;flex:1;justify-content:center}
+.reel.k-fig figure img{display:block;width:100%;height:auto;max-height:calc(var(--rh,100dvh) - 330px);object-fit:contain;border-radius:20px;corner-shape:squircle;cursor:zoom-in;transform:scale(.97);transition:transform 1.2s ease}
+@supports (corner-shape:squircle){.reel.k-fig figure img{border-radius:40px}}
+.reel.k-fig.on figure img{transform:none}
+.reel.k-fig figcaption{font:400 15px/1.5 Literata,Georgia,serif;color:var(--ink);margin:14px 10px 0}
+.reel.k-fig .cr{display:block;font:400 11.5px/1.4 Manrope,sans-serif;color:var(--mute2);margin:8px 10px 0}
+.reel.k-fig .cr a{color:var(--mute)}
+.reel.k-fig h3{margin:0 10px 12px!important}
+
+/* живая карта */
+.reel.k-map .rb{padding:0;justify-content:flex-start}
+.rmap{position:relative;flex:1;min-height:0;margin:10px 10px 0;border-radius:22px;corner-shape:squircle;overflow:hidden;background:#d9d2bd}
+@supports (corner-shape:squircle){.rmap{border-radius:44px}}
+.rmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.reel.k-map.live .rmap iframe{pointer-events:auto}
+.rmap .go{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;background:#111;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.reel.k-map.live .rmap .go,.reel.k-map.live .rmap .myr{display:none}
+.rmap .myr{position:absolute;left:14px;top:14px;z-index:2;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,.92);color:#111;font:700 14px/1 Manrope,sans-serif;pointer-events:none}
+.mdone{display:none;padding:12px 10px 0}
+.reel.k-map.live .mdone{display:block}.reel.k-map.live .mcap{display:none}
+.reel.k-map .mcap{font:400 14px/1.5 Literata,Georgia,serif;color:var(--ink);margin:12px 20px 0}
+
+/* к чему это привело */
+.reel.k-next .rb{justify-content:center}
+.reel.k-next p.next{font-size:calc(var(--fs) + 5px)!important;line-height:1.45!important;color:var(--ink2)!important}
+.reel.k-next p.next b{display:block;font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px}
+
+/* проверь себя */
+.reel.k-recall .rb{justify-content:center}
+.reel.k-recall details{margin:0}
+.reel.k-recall summary{list-style:none;font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:16px;pointer-events:none;background:none!important;padding:0!important}
+.reel.k-recall summary::-webkit-details-marker{display:none}
+.reel.k-recall .rq{font-size:26px!important;line-height:1.32!important;color:var(--ink2)!important;font-weight:600;margin-bottom:24px!important}
+.reel.k-recall .ans{opacity:0;max-height:0;overflow:hidden;transition:opacity .45s,max-height .45s}
+.reel.k-recall.open .ans{opacity:1;max-height:600px}
+.rpill{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:26px;border:0;background:var(--inv);color:var(--invt);
+  font:700 15px/1 Manrope,sans-serif;cursor:pointer;align-self:flex-start;-webkit-tap-highlight-color:transparent}
+.reel.k-recall.open .rpill{display:none}
+
+/* голоса эпохи — цитаты каруселью */
+.reel.k-voice .rb{justify-content:center}
+.reel.k-voice details.qt{margin:6px -24px 0}
+.reel.k-voice details.qt>summary{display:none}
+.qcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.qcar::-webkit-scrollbar{display:none}
+.qcar blockquote{flex:0 0 84%;scroll-snap-align:center;margin:0;background:var(--card2);border-radius:22px;corner-shape:squircle;padding:20px 20px 18px;
+  font:400 calc(var(--fs) + 1px)/1.48 Literata,Georgia,serif;color:var(--ink2);box-sizing:border-box;border:0!important}
+@supports (corner-shape:squircle){.qcar blockquote{border-radius:44px}}
+.qcar blockquote cite{display:block;font:400 14px/1.45 Literata,Georgia,serif;font-style:normal;color:var(--mute);margin-top:12px}
+.qdots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.qdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:background .2s,width .2s}
+.qdots i.on{background:var(--ink2);width:16px}
+
+/* тест */
+.reel.k-quiz .rb{justify-content:center;align-items:flex-start}
+.reel.k-quiz h2{font:600 34px/1.2 Literata,serif!important}
+.reel.k-quiz .qstart button,.rc .rb button.pri{background:var(--inv)!important;color:var(--invt)!important;border:0!important;height:52px;padding:0 28px;border-radius:26px;font:700 15px/1 Manrope,sans-serif}
+.reel.k-quiz #sc{display:block;margin-top:14px;font:500 14px/1.4 Manrope,sans-serif;color:var(--mute)}
+
+/* шторки: меню, заметка, настройки */
+.rsheet{position:fixed;left:0;right:0;bottom:0;z-index:55;max-width:520px;margin:0 auto;background:var(--sheet);color:var(--ink);border-radius:28px 28px 0 0;
+  transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-sizing:border-box;display:flex;flex-direction:column;
+  padding:8px 0 calc(12px + env(safe-area-inset-bottom));font-family:Manrope,system-ui,sans-serif;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.rsheet.on{transform:none}
+#rmenu{height:86dvh}
+.rshade{position:fixed;inset:0;z-index:54;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.rshade.on{opacity:1;pointer-events:auto}
+.rsh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 22px}
+.rsh b{flex:1;font:700 17px/1.2 Manrope,sans-serif;color:var(--ink2)}
+.rsh .x{width:40px;height:40px;border:0;border-radius:20px;background:var(--chip);color:var(--ink2);font-size:16px;cursor:pointer}
+.rtabs{display:flex;gap:8px;padding:2px 18px 12px;overflow-x:auto;scrollbar-width:none}
+.rtabs button,.rseg button{flex:none;height:40px;padding:0 18px;border-radius:20px;border:0;background:var(--chip);color:var(--ink);font:600 14px/1 Manrope,sans-serif;cursor:pointer}
+.rtabs button.on,.rseg button.on{background:var(--inv);color:var(--invt)}
+.rtabs button span{opacity:.6;margin-left:4px}
+.rlist{flex:1;overflow-y:auto;padding:0 10px 10px;overscroll-behavior:contain}
+.rlist .it{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:14px 12px;border-radius:18px;cursor:pointer;font:inherit}
+.rlist .it:active{background:var(--chip)}
+.rlist .it small{display:block;font:600 12.5px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:5px}
+.rlist .it span{font:400 15.5px/1.45 Literata,Georgia,serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rlist .it em{font:400 14px/1.45 Literata,Georgia,serif;font-style:normal;color:var(--mute);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rlist .it.sec{display:flex;align-items:center;gap:12px;padding:12px;font:500 15px/1.3 Manrope,sans-serif}
+.rlist .it.sec i{width:6px;height:6px;border-radius:3px;background:var(--line);flex:none}
+.rlist .it.sec.cur i{background:var(--ink2)}
+.rlist .it.sec.cur{color:var(--ink2);font-weight:700}
+.rlist .empty{color:var(--mute);font:400 15px/1.5 Literata,serif;padding:24px 12px}
+.rlinks{display:flex;gap:8px;padding:10px 18px 4px;flex-wrap:wrap}
+.rlinks a,.rlinks button{height:40px;padding:0 16px;border-radius:20px;background:var(--chip);color:var(--ink2);border:0;font:600 14px/40px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+#rnote textarea{margin:0 18px;min-height:30dvh;max-height:46dvh;resize:none;border:0;outline:none;background:var(--chip);color:var(--ink2);border-radius:20px;corner-shape:squircle;padding:16px 18px;
+  font:400 17px/1.5 Literata,Georgia,serif;box-sizing:border-box;width:calc(100% - 36px)}
+@supports (corner-shape:squircle){#rnote textarea{border-radius:40px}}
+#rnote .row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 4px}
+#rnote .row .lnk{border:0;background:none;color:var(--mute);font:600 14px/1 Manrope,sans-serif;cursor:pointer;padding:10px 4px}
+#rnote .row .rpill{align-self:auto}
+#rset .grp{padding:8px 22px 18px}
+#rset .grp>small{display:block;font:600 13px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:10px}
+.rseg{display:flex;gap:8px;flex-wrap:wrap}
+
+/* просмотр картинки */
+#rlb{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.94);display:none;flex-direction:column;justify-content:center;padding:56px 14px 24px;box-sizing:border-box}
+#rlb.on{display:flex}
+#rlb img{max-width:100%;max-height:72dvh;object-fit:contain;margin:0 auto;border-radius:14px}
+#rlb p{color:#e6e6e6;font:400 15px/1.5 Literata,Georgia,serif;margin:16px 8px 0;max-width:520px;align-self:center}
+#rlb p a{color:#bbb}
+#rlb .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:20px;background:#262626;color:#fff;font-size:16px;cursor:pointer}
+
+
+@media (prefers-reduced-motion:reduce){
+  .rcov img,.rdown{animation:none}
+  .rv img{transition:none;transform:none}
+  .reel.k-title .rb>*{opacity:1;transform:none;transition:none}
+}
+
+/* картина во весь экран */
+.reel.k-pic .rcov img{opacity:1;animation:none;transform:scale(1.02);transition:transform 8s ease}
+.reel.k-pic.on .rcov img{transform:scale(1.1)}
+.reel.k-pic .rcov::after{background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 55%,rgba(0,0,0,.85))}
+.reel.k-pic .rb{justify-content:flex-end}
+.reel.k-pic .pcap{font:400 15px/1.5 Literata,Georgia,serif!important;color:#f2f2f2!important;margin:0}
+.reel.k-pic .pcap a{font:500 12px/1 Manrope,sans-serif;color:#bdbdbd;margin-left:4px}
+/* кнопка «Лента» в режиме сплошного текста */
+#rtoReels{display:none}
+@media (max-width:700px){#rtoReels{display:block;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;height:48px;padding:0 22px;border-radius:24px;border:0;background:#111;color:#fff;font:700 15px/1 Manrope,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}}
+
+/* акцентные экраны: чёрный и синий */
+.reel.k-next .rc,.reel.k-title:not(.img) .rc{--card:#0e0e0e;--card2:#222;--ink:#ededed;--ink2:#fff;--mute:#9a9a9a;--mute2:#777;--line:#333;--chip:#2a2a2a;--inv:#fff;--invt:#000;background:var(--card);color:var(--ink)}
+.reel.k-recall .rc,.reel.k-quiz .rc,.reel.k-mini .rc{--card:#1f3fa0;--card2:#2c4fb8;--ink:#eef2ff;--ink2:#fff;--mute:rgba(255,255,255,.68);--mute2:rgba(255,255,255,.5);--line:rgba(255,255,255,.25);--chip:rgba(255,255,255,.16);--inv:#fff;--invt:#1f3fa0;background:var(--card);color:var(--ink)}
+.reel.k-quiz .rc .rb button.pri{color:#1f3fa0!important}
+
+.reel.img .rh,.reel.img .rf button.ra,.reel.img .rf .rn{color:#fff}
+.reel.k-recall summary::before,.reel.k-recall summary::after{display:none!important}
+.reel.k-recall summary{border:0!important}
+#rprog{display:none!important}
+
+/* мини-вопрос */
+.reel.k-mini .rb{justify-content:center}
+.reel.k-mini .eb{font:600 14px/1.3 Manrope,sans-serif;color:var(--mute);margin-bottom:14px;display:block}
+.reel.k-mini .mq{font:600 calc(var(--fs) + 5px)/1.35 Literata,Georgia,serif!important;color:var(--ink2)!important;margin:0 0 22px!important}
+.mopts{display:flex;flex-direction:column;gap:10px}
+.mopts.two{flex-direction:row;flex-wrap:wrap}
+.mopts button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:12px 18px;border-radius:22px;border:0;background:var(--chip);color:var(--ink2);font:500 15.5px/1.35 Manrope,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mopts.two button{flex:1;justify-content:center;text-align:center}
+.mopts button.right{background:#fff;color:#111}
+.mopts button.right::before{content:'✓';flex:none;width:24px;height:24px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-size:13px}
+.mopts button.wrong{opacity:.55}
+.mopts button.wrong::before{content:'✕';flex:none;width:22px;height:22px;border-radius:12px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:12px}
+.mopts button:disabled{cursor:default}
+.min input{width:100%;box-sizing:border-box;height:52px;border-radius:22px;border:0;padding:0 18px;background:rgba(255,255,255,.95);color:#111;font:500 16px/1 Manrope,sans-serif;outline:none}
+.min .row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.min .lnk{border:0;background:none;color:var(--mute);font:600 14px/1 Manrope,sans-serif;cursor:pointer;padding:10px 4px}
+.mres{font:700 16px/1.3 Manrope,sans-serif!important;color:var(--ink2)!important;margin:18px 0 6px!important;display:none}
+.mex{font-size:15px!important;line-height:1.5!important;color:var(--ink)!important;display:none}
+.reel.k-mini.done .mres,.reel.k-mini.done .mex{display:block}
+.reel.k-mini .rb{overflow-y:auto!important;justify-content:safe center}
+
+/*/reels*/</style>
 </head>
 <body class="h2v hb2">
 <div id="bar"><div class="wrap">
@@ -982,4 +1248,381 @@ document.addEventListener('dblclick',e=>{if(!cur)return;const s=e.target.closest
 /*/mapfs*/(function(){let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;document.body.classList.toggle('hbar',d>0&&y>160);ly=y},{passive:true})})();
 </script>
 <script src="sb.js?v=9"></script>
+<script>window.REELS_CH="ch6";window.REELS_MAP={src:"rusmap-embed.html",t:1570};window.REELS_IMG=[{"k": "vasnetsov_kremlin_ivan3", "src": "img/vasnetsov_kremlin_ivan3.jpg", "cap": "Аполлинарий Васнецов. «Московский Кремль при Иване III», 1921. Взгляд XX века, основанный на археологии и старых планах.", "url": "https://commons.wikimedia.org/wiki/File:Vasnetsov_Moskovsky_Kreml_pri_Ivane_III.jpg", "tags": ["васнец", "московск", "крем", "иван"], "g": false}, {"k": "vasily2_blinding", "src": "img/vasily2_blinding.jpg", "cap": "Ослепление великого князя Василия II в 1446 году. Миниатюра Лицевого летописного свода, 1560–1570-е годы. С тех пор его звали Тёмным.", "url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.14,_p._119_-_Blinding_of_Vasiliy_II.jpg", "tags": ["васил", "лицево", "тёмн"], "g": false}, {"k": "constantinople_1453", "src": "img/constantinople_1453.jpg", "cap": "Осада Константинополя турками в 1453 году. Миниатюра Жана Ле Тавернье, вскоре после 1455 года. Город и войско художник изобразил на европейский лад.", "url": "https://commons.wikimedia.org/wiki/File:Le_si%C3%A8ge_de_Constantinople_(1453)_by_Jean_Le_Tavernier_after_1455.jpg", "tags": ["константинопо", "жана", "таверн"], "g": false}, {"k": "ivan3_thevet", "src": "img/ivan3_thevet.jpg", "cap": "Иван III. Гравюра из книги французского космографа Андре Теве, 1584. Изображение создано почти через восемьдесят лет после смерти государя.", "url": "https://commons.wikimedia.org/wiki/File:Ivan_III_of_Russia.jpg", "tags": ["андр", "теве"], "g": false}, {"k": "lebedev_marfa", "src": "img/lebedev_marfa.jpg", "cap": "Клавдий Лебедев. «Марфа Посадница. Уничтожение новгородского веча», 1889. Взгляд XIX века: вечевой колокол снимают на глазах у горожан.", "url": "https://commons.wikimedia.org/wiki/File:LebedevK_UnichNovgrodVecha.jpg", "tags": ["лебед", "марф", "посадни"], "g": false}, {"k": "sophia_paleologue", "src": "img/sophia_paleologue.jpg", "cap": "Царевна Софья плывёт в Москву. Миниатюра Лицевого летописного свода, XVI век.", "url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.15,_p._413_-_Sophia_Palaiologina_going_to_Moscow.jpg", "tags": ["софь", "моск", "лицево"], "g": false}, {"k": "ugra", "src": "img/ugra.jpg", "cap": "Стояние на Угре. Миниатюра Лицевого летописного свода, XVI век.", "url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.16,_p._462_-_Great_standing_on_the_Ugra.jpg", "tags": ["угре", "лицево"], "g": false}, {"k": "kremlin_assumption", "src": "img/kremlin_assumption.jpg", "cap": "Успенский собор Московского Кремля, 1475–1479, архитектор Аристотель Фиораванти. Образцом для него послужил Успенский собор во Владимире.", "url": "https://commons.wikimedia.org/wiki/File:Moscow._Kremlin._Dormition_Cathedral_P5152479_2600.jpg", "tags": ["московско", "крем", "аристоте", "фиораван", "успенск", "владими"], "g": false}, {"k": "herberstein_vasily3", "src": "img/herberstein_vasily3.jpg", "cap": "Василий III. Гравюра из «Записок о Московии» Сигизмунда Герберштейна, середина XVI века.", "url": "https://commons.wikimedia.org/wiki/File:Vasili_III_Ivanovich,_Grand_Prince_of_Moscow_(Illustration_from_the_Notes_on_Muscovite_Affairs_by_Siegmund_von_Herberstein,_alt).jpg", "tags": ["запис", "москов", "сигизмун", "герберштей"], "g": false}, {"k": "dionisy", "src": "img/dionisy.jpg", "cap": "Дионисий. «Брак в Кане Галилейской», роспись собора Рождества Богородицы Ферапонтова монастыря, 1502. Расцвет иконописи шёл рядом с церковными спорами.", "url": "https://commons.wikimedia.org/wiki/File:Les_Noces_de_Cana_,_fresque_de_l%27%C3%A9glise_de_la_Nativit%C3%A9-de-la-Vierge_par_Dionisius_%C3%A0_Ferapontov.jpg", "tags": ["брак", "кане", "галилейск", "рождест", "богороди", "ферапонто"], "g": false}, {"k": "herberstein_map", "src": "img/herberstein_map.jpg", "cap": "Карта Московии из книги Герберштейна, 1549. По этой и подобным картам Европа долго представляла себе русские земли.", "url": "https://commons.wikimedia.org/wiki/File:Moscovia_Sigismundi_liberi_Baronis_in_Herberstein,_Neiperg,_et_Gutenhag_anno_M.D._XLIX_-_btv1b55004862g.jpg", "tags": ["москов", "герберштей", "евро"], "g": false}, {"k": "shustov_basma", "src": "img/shustov_basma.jpg", "cap": "Николай Шустов. «Иван III свергает татарское иго, разорвав изображение хана и приказав умертвить послов», 1862. Взгляд XIX века: сцена из «Казанской истории».", "url": "https://commons.wikimedia.org/wiki/File:Nikolay_Shustov_002.jpg", "tags": ["шуст", "казанск"], "g": false}, {"k": "double_eagle", "src": "img/double_eagle.jpg", "cap": "Печать Ивана III: на одной стороне всадник, поражающий змея, на другой двуглавый орёл. Конец XV века.", "url": "https://commons.wikimedia.org/wiki/File:Seal_of_Ivan_3.png", "tags": ["иван"], "g": false}, {"k": "vasnetsov_ivan4", "src": "img/vasnetsov_ivan4.jpg", "cap": "Виктор Васнецов. «Царь Иван Васильевич Грозный», 1897. Взгляд XIX века.", "url": "https://commons.wikimedia.org/wiki/File:Vasnetsov_Ioann_4.jpg", "tags": ["васнец", "царь", "васильев", "грозн"], "g": true}, {"k": "ivan4_coronation", "src": "img/ivan4_coronation.jpg", "cap": "Митрополит Макарий венчает Ивана IV шапкой Мономаха, 1547. Рисунок из «Царственной книги», последнего тома Лицевого свода, 1560–1570-е годы; миниатюру так и не раскрасили.", "url": "https://commons.wikimedia.org/wiki/File:Facial_Chronicle_-_b.20,_p._284_-_Coronation_Ivan_IV.jpg", "tags": ["макар", "иван", "монома", "царственн", "лицево"], "g": true}, {"k": "kazan_siege", "src": "img/kazan_siege.jpg", "cap": "Григорий Угрюмов. «Взятие Казани Иваном Грозным», конец XVIII века. Взгляд XVIII века: царь принимает покорность казанцев.", "url": "https://commons.wikimedia.org/wiki/File:Capture_of_Kazan,_Ivan_the_Terrible_(Grigoriy_Ugryumov).jpg", "tags": ["угрюм", "взят", "каза", "иван", "грозн"], "g": true}, {"k": "basil_cathedral", "src": "img/basil_cathedral.jpg", "cap": "Собор Покрова на Рву (храм Василия Блаженного), 1555–1561. Яркая раскраска появилась позже, в XVII веке.", "url": "https://commons.wikimedia.org/wiki/File:Basil-cathedral-morning.jpg", "tags": ["покро", "васил", "блаженно"], "g": true}, {"k": "apostol_1564", "src": "img/apostol_1564.jpg", "cap": "«Апостол» Ивана Фёдорова, 1564. Гравюра с изображением апостола Луки.", "url": "https://commons.wikimedia.org/wiki/File:Apostol_1564_Frontispis.jpg", "tags": ["апост", "иван", "фёдоро", "луки"], "g": true}, {"k": "narva_flyer", "src": "img/narva_flyer.jpg", "cap": "«Ужасные и неслыханные злодеяния московитов» в Ливонии. Немецкий летучий листок, Нюрнберг, 1561. Война сопровождалась первой в истории информационной кампанией против России.", "url": "https://commons.wikimedia.org/wiki/File:Livonia.jpg", "tags": ["ужасн", "ливон", "нюрнбе", "росс"], "g": true}, {"k": "oprichniki_vasnetsov", "src": "img/oprichniki_vasnetsov.jpg", "cap": "Николай Неврев. «Опричники», конец 1890-х. Взгляд XIX века: расправа над боярином Фёдоровым в 1568 году.", "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%B2%D1%80%D0%B5%D0%B2_%D0%9D.%D0%92._%D0%9E%D0%BF%D1%80%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%D0%B8.JPG", "tags": ["невр", "опрични", "фёдоров"], "g": true}, {"k": "nevrev_philip", "src": "img/nevrev_philip.jpg", "cap": "Николай Неврев. «Последние минуты митрополита Филиппа» (Малюта Скуратов и митрополит Филипп), 1898. Взгляд XIX века по житию святителя.", "url": "https://commons.wikimedia.org/wiki/File:Nikolaj_Wassiljewitsch_Newrew_-_Philip_II,_Metropolitan_of_Moscow_and_Malyuta_Skuratov.jpg", "tags": ["невр", "последн", "филип", "малю", "скурат", "фили"], "g": true}, {"k": "surikov_ermak", "src": "img/surikov_ermak.jpg", "cap": "Василий Суриков. «Покорение Сибири Ермаком Тимофеевичем», 1895. Взгляд XIX века: битва на Иртыше как столкновение двух миров.", "url": "https://commons.wikimedia.org/wiki/File:Vasily_Surikov_-_Yermak%27s_Conquest_of_Siberia_-_Google_Art_Project.jpg", "tags": ["сурик", "покорен", "сиби", "ермак", "тимофеевич", "ирты"], "g": true}, {"k": "yermak_remezov", "src": "img/yermak_remezov.jpg", "cap": "Поход Ермака. Миниатюра Ремезовской летописи, конец XVII века. Сибирская летопись с рисунками, созданная внуком служилого человека.", "url": "https://commons.wikimedia.org/wiki/File:Yermak_Timofeyevich_and_his_band_of_adventurers_crossing_the_Ural_Mountains_at_Tagil,_entering_Asia_from_Europe.jpg", "tags": ["ерма", "ремезовск"], "g": true}, {"k": "repin_ivan", "src": "img/repin_ivan.jpg", "cap": "Илья Репин. «Иван Грозный и сын его Иван 16 ноября 1581 года», 1885. Взгляд XIX века по рассказу Поссевино.", "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9pine_Ivan_le_Terrible_et_son_fils_Ivan_principale_version_1883_-_1885.jpg", "tags": ["репи", "грозн", "поссеви"], "g": true}, {"k": "klushino", "src": "img/klushino.jpg", "cap": "Битва при Клушине 1610 года глазами победителей: картина Шимона Богушовича, написанная для гетмана Жолкевского около 1620 года.", "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Klushino_1610.PNG", "tags": ["клуши", "шимо", "богушови", "жолкевско"], "g": false}, {"k": "nesterov_dmitry", "src": "img/nesterov_dmitry.jpg", "cap": "Михаил Нестеров, «Царевич Дмитрий убиенный» (1899). Так видел царевича XIX век: святой мученик, а не мальчик-эпилептик из следственного дела. Канонизировал его в 1606 году Василий Шуйский.", "url": "https://commons.wikimedia.org/wiki/File:Tzarevich_Dmitriy_by_Nesterov_(1899,_GRM).jpg", "tags": ["нестер", "царев", "дмитр", "васил", "шуйск"], "g": false}, {"k": "godunov", "src": "img/godunov.jpg", "cap": "Борис Годунов в «Царском титулярнике» (список 1690-х годов). Прижизненных портретов нет: это образ, созданный при Романовых.", "url": "https://commons.wikimedia.org/wiki/File:Boris_Godunov_from_Titulyarnik_(17th_c.,_GIM).jpg", "tags": ["годун", "царск", "романов"], "g": false}, {"k": "dmitry", "src": "img/dmitry.jpg", "cap": "Лжедмитрий I. Портрет из Польши, около 1606 года, то есть прижизненный: таким его видели современники.", "url": "https://commons.wikimedia.org/wiki/File:Dymitr_Samozwaniec_Otrepiew.JPG", "tags": ["поль"], "g": false}, {"k": "godunov_map", "src": "img/godunov_map.jpg", "cap": "Карта России по чертежу царевича Фёдора Годунова, изданная в Амстердаме Гесселем Герритсом (издание 1614 года, с планом Москвы). Долгое время она оставалась одной из лучших карт России в Европе.", "url": "https://commons.wikimedia.org/wiki/File:Hessel_Gerritsz,_Tabula_Russiae_(FL36378843_2602498).jpg", "tags": ["росс", "фёдо", "годуно", "амстерда", "гессел", "герритс"], "g": false}, {"k": "marina", "src": "img/marina.jpg", "cap": "Марина Мнишек, около 1606 года. Её коронация в Москве как царицы, без перехода в православие, стала для многих москвичей скандалом.", "url": "https://commons.wikimedia.org/wiki/File:Maryna_Mniszch%C3%B3wna.JPG", "tags": ["мниш", "моск"], "g": false}, {"k": "wenig_dmitry", "src": "img/wenig_dmitry.jpg", "cap": "Карл Вениг, «Последние минуты Лжедмитрия I» (1879). Академическая картина XIX века: утро 17 мая 1606 года, в Кремлёвский дворец уже ворвались заговорщики.", "url": "https://commons.wikimedia.org/wiki/File:Last_minutes_of_False_Dmitry.jpg", "tags": ["вени", "последн", "лжедмитр", "кремлёвск"], "g": false}, {"k": "trinity", "src": "img/trinity.jpg", "cap": "Осада Троице-Сергиева монастыря (сентябрь 1608 – январь 1610): монастырь шестнадцать месяцев выдерживал тушинцев и отряды Сапеги и Лисовского. Это лаврская литография 1865 года, то есть уже память о событии.", "url": "https://commons.wikimedia.org/wiki/File:Osada_Lavry_1608_Vylazka_9_nov.jpg", "tags": ["трои", "сергие", "сапе", "лисовско"], "g": false}, {"k": "skopin", "src": "img/skopin.jpg", "cap": "Михаил Скопин-Шуйский. Надгробная парсуна XVII века, одно из самых ранних русских портретных изображений.", "url": "https://commons.wikimedia.org/wiki/File:Mikhail_Vasilievich_Skopin-Shuisky.jpg", "tags": ["скоп", "шуйск"], "g": false}, {"k": "shuisky", "src": "img/shuisky.jpg", "cap": "Пленный царь Василий Шуйский с братьями перед Сигизмундом III и сеймом в Варшаве, октябрь 1611 года. Картина мастерской Томмазо Долабеллы, 1640-е годы. Для поляков это триумф, для Москвы унижение; Шуйский умер в плену в 1612 году.", "url": "https://commons.wikimedia.org/wiki/File:Dolabella_Shuysky_Czars_before_Sigismund_III.jpg", "tags": ["васил", "шуйск", "сигизмунд", "варша", "томма", "долабел"], "g": false}, {"k": "moscow1610", "src": "img/moscow1610.jpg", "cap": "Москва около 1610 года на так называемом Сигизмундовом плане, составленном около 1610 года для короля Сигизмунда III. Видны Кремль, Китай-город, Белый и Земляной город.", "url": "https://commons.wikimedia.org/wiki/File:Sigismund%27s_plan_of_Moscow_1610.jpg", "tags": ["сигизмундов", "сигизмун", "крем", "кита", "белы", "землян"], "g": false}, {"k": "hermogenes", "src": "img/hermogenes.jpg", "cap": "Патриарх Гермоген в «Царском титулярнике» 1672–1673 годов. Его грамоты 1611 года ходили по городам и помогли объединить их против королевской власти.", "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D1%82%D1%80%D0%B8%D0%B0%D1%80%D1%85_%D0%93%D0%B5%D1%80%D0%BC%D0%BE%D0%B3%D0%B5%D0%BD.png", "tags": ["гермог", "царск"], "g": false}, {"k": "makovsky_minin", "src": "img/makovsky_minin.jpg", "cap": "Константин Маковский, «Воззвание Минина к нижегородцам» (1896). Картина написана через триста лет после событий и передаёт их романтическое понимание: народный порыв, горожане, несущие деньги и ценности на войско.", "url": "https://commons.wikimedia.org/wiki/File:Appeal_of_Minin.jpg", "tags": ["маковск", "воззван", "мини"], "g": false}, {"k": "election", "src": "img/election.jpg", "cap": "Земский собор 1613 года на миниатюре из «Книги об избрании на царство Михаила Фёдоровича» (1672–1673). Это официальная романовская версия событий, созданная через 60 лет.", "url": "https://commons.wikimedia.org/wiki/File:Election_of_Michael_I_of_Russia_05.jpg", "tags": ["книг", "михаи", "фёдорови"], "g": false}, {"k": "mikhail", "src": "img/mikhail.jpg", "cap": "Михаил Фёдорович в «Царском титулярнике» 1672 года.", "url": "https://commons.wikimedia.org/wiki/File:Michael_titularnik2.jpg", "tags": ["фёдоров", "царск"], "g": false}, {"k": "ugryumov_mikhail", "src": "img/ugryumov_mikhail.jpg", "cap": "Григорий Угрюмов, «Призвание Михаила Фёдоровича Романова на царство» (около 1800). Посольство Земского собора в Ипатьевском монастыре, март 1613 года, глазами художника рубежа XVIII–XIX веков.", "url": "https://commons.wikimedia.org/wiki/File:Vocation_of_Mikhail_Romanov_(Grigoriy_Ugryumov).jpg", "tags": ["угрюм", "призван", "михаи", "фёдорови", "романо", "земско"], "g": false}, {"k": "massa", "src": "img/massa.jpg", "cap": "Дворец Лжедмитрия I в Кремле: рисунок Исаака Массы, голландского купца, жившего в Москве в 1601–1609 годах.", "url": "https://commons.wikimedia.org/wiki/File:%D0%98%D1%81%D0%B0%D0%B0%D0%BA_%D0%9C%D0%B0%D1%81%D1%81%D0%B0_%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%9B%D0%B6%D0%B5%D0%B4%D0%BC%D0%B8%D1%82%D1%80%D0%B8%D1%8F.jpg", "tags": ["лжедмитр", "крем", "исаа", "масс", "моск"], "g": false}, {"k": "susanin_scotti", "src": "img/susanin_scotti.jpg", "cap": "Михаил Скотти, «Подвиг крестьянина Ивана Сусанина», 1851. Образ создан почти через 240 лет после событий, на волне николаевского культа.", "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D0%BE%D1%82%D1%82%D0%B8_-_%D0%9F%D0%BE%D0%B4%D0%B2%D0%B8%D0%B3_%D0%98%D0%B2%D0%B0%D0%BD%D0%B0_%D0%A1%D1%83%D1%81%D0%B0%D0%BD%D0%B8%D0%BD%D0%B0.jpg", "tags": ["скот", "подв", "иван", "сусани"], "g": false}, {"k": "minin", "src": "img/minin.jpg", "cap": "Памятник Минину и Пожарскому (Иван Мартос, 1818). Надпись: «Гражданину Минину и князю Пожарскому благодарная Россия».", "url": "https://commons.wikimedia.org/wiki/File:Monument_to_Minin_and_Pozharsky,_Red_Square,_2009-06-19.jpg", "tags": ["мини", "пожарско", "март", "граждани", "росс"], "g": false}, {"k": "glinka", "src": "img/glinka.jpg", "cap": "Михаил Глинка около 1840 года. Его опера «Жизнь за царя» (1836) превратила костромского крестьянина в государственный символ.", "url": "https://commons.wikimedia.org/wiki/File:Michail_Glinka_by_Brullov.jpg", "tags": ["глин", "жизн"], "g": false}, {"k": "kostomarov", "src": "img/kostomarov.jpg", "cap": "Николай Костомаров, историк, «разрушитель легенд» о Сусанине и Лжедмитрии.", "url": "https://commons.wikimedia.org/wiki/File:Nikola_i_Ivanovich_Kostomarov,_head-and-shoulders_portrait,_facing_front_LCCN99615560.jpg", "tags": ["костомар", "сусани", "лжедмитр"], "g": false}];window.REELS_QX=[{"id": "m2", "t": "in", "q": "Как называлась политика и особый удел царя с собственным войском в 1565–1572 годах? Впишите слово.", "ans": ["опричнина"], "show": "Опричнина", "ex": "От слова «опричь» — «кроме». Остальная страна называлась земщиной."}, {"id": "m3", "t": "mc", "q": "Почему монету, введённую в 1535 году, назвали копейкой?", "opts": ["По имени мастера", "На ней был всадник с копьём", "Она стоила копну сена", "Её чеканили в городе Копье"], "ans": 1, "ex": "Денежная реформа Елены Глинской ввела единую монету по всей стране."}, {"id": "m5_0", "t": "tf", "head": "Что подтверждают источники, а что легенда?", "q": "Зодчих собора Василия Блаженного ослепили", "cats": ["Подтверждено", "Легенда или не доказано"], "ans": 1, "ex": ""}, {"id": "m5_1", "t": "tf", "head": "Что подтверждают источники, а что легенда?", "q": "В 1571 году крымский хан сжёг Москву", "cats": ["Подтверждено", "Легенда или не доказано"], "ans": 0, "ex": ""}, {"id": "m5_2", "t": "tf", "head": "Что подтверждают источники, а что легенда?", "q": "Иван IV составил «Синодик опальных»", "cats": ["Подтверждено", "Легенда или не доказано"], "ans": 0, "ex": ""}, {"id": "m5_3", "t": "tf", "head": "Что подтверждают источники, а что легенда?", "q": "Библиотека Ивана Грозного спрятана под Кремлём", "cats": ["Подтверждено", "Легенда или не доказано"], "ans": 1, "ex": ""}, {"id": "m6", "t": "mc", "q": "Чем кончилась Ливонская война?", "opts": ["Россия получила выход к Балтике", "Россия отказалась от Ливонии и потеряла свои балтийские крепости", "Ливония стала русской провинцией", "Война кончилась вничью без договора"], "ans": 1, "ex": "Ям-Запольский мир 1582 года и Плюсское перемирие 1583 года."}, {"id": "m7", "t": "in", "q": "Какой митрополит открыто выступил против опричнины и был убит? Впишите имя.", "ans": ["филипп", "филипп колычев"], "show": "Филипп (Колычев)", "ex": "По житию, его задушил Малюта Скуратов в декабре 1569 года."}, {"id": "m8", "t": "mc", "q": "Кого Иван IV в 1575 году посадил на престол как «великого князя всея Руси»?", "opts": ["Сына Фёдора", "Симеона Бекбулатовича", "Владимира Старицкого", "Бориса Годунова"], "ans": 1, "ex": "Крещёный татарский царевич «правил» около года, а Иван подписывал челобитные «Иванец Васильев»."}, {"id": "m9", "t": "mc", "q": "Какой вывод сделали историки Веселовский, Зимин и Скрынников, изучив списки жертв опричнины?", "opts": ["Опричнина уничтожила боярство как класс", "Террор был направлен против всех слоёв общества, а не только бояр", "Жертв почти не было", "Опричнина была выдумкой иностранцев"], "ans": 1, "ex": "Среди казнённых были дворяне, дьяки, монахи, горожане и крестьяне."}, {"id": "m10", "t": "in", "q": "Какой город в 1581–1582 годах выдержал осаду Стефана Батория? Впишите название.", "ans": ["псков"], "show": "Псков", "ex": "Город отбил больше тридцати штурмов, и это помогло заключить мир без новых потерь."}, {"id": "m11", "t": "mc", "q": "Почему фильм Эйзенштейна «Иван Грозный» (вторая серия) был запрещён?", "opts": ["В нём были ошибки в датах", "Царь показан мучимым сомнениями и окружённым палачами", "Фильм был слишком длинным", "Режиссёр уехал за границу"], "ans": 1, "ex": "Вторая серия вышла на экраны только в 1958 году."}];</script><script>/*reels*/
+/* ===== Лента-«рилсы»: мобильная версия главы =====
+   Включается при ширине ≤700px (или window.REELS_FORCE).
+   Разделы главы режутся на экраны-карточки, листаются свайпом вверх/вниз.
+   У каждого экрана — «Сохранить» и «Заметка»; хранение: localStorage + облако (claude.use('db')). */
+(async()=>{
+const FORCE=!!window.REELS_FORCE;
+if(!FORCE&&!matchMedia('(max-width:700px)').matches)return;
+const art=document.getElementById('art');if(!art)return;
+document.body.classList.add('reels');
+const PK='hist-reels-pref';let PREF={theme:'light',size:'n',mode:'reels'};
+try{Object.assign(PREF,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+if(PREF.mode==='text'){document.body.classList.remove('reels');
+  const to=sessionStorage.getItem('hist-text-to');if(to){sessionStorage.removeItem('hist-text-to');setTimeout(()=>{const e=document.getElementById(to);if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-70)},500)}
+  const b=document.createElement('button');b.type='button';b.id='rtoReels';b.textContent='Лента';document.body.append(b);
+  b.onclick=()=>{let c=null;for(const x of art.querySelectorAll(':scope>section'))if(x.getBoundingClientRect().top<=90)c=x;
+    try{if(c)sessionStorage.setItem('hist-reels-to',c.id);PREF.mode='reels';localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}location.reload()};
+  return}
+const applyPref=()=>{document.body.classList.toggle('rl-light',PREF.theme==='light');document.body.classList.toggle('rl-big',PREF.size==='big');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=PREF.theme==='light'?'#ffffff':'#000000'};
+applyPref();
+await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
+const CH=window.REELS_CH||(location.pathname.match(/(ch\d+)/)||[])[1]||'ch';
+const LK='hist-reels-'+CH;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const txt=n=>(n.textContent||'').replace(/\s+/g,' ').trim();
+
+const IC={
+ save:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>',
+ note:'<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.8V17A2.5 2.5 0 0 1 4 14.5z"/></svg>',
+ menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>'
+};
+
+/* ---------- состояние ---------- */
+let R={saved:{},notes:{},pos:null,mini:{}};
+try{const r=JSON.parse(localStorage.getItem(LK)||'null');if(r)R=Object.assign(R,r)}catch(e){}
+let DB=null,UID=null,syncT;
+const docRef=()=>DB.doc('data/users/'+UID+'/reels_'+CH);
+const save=()=>{try{localStorage.setItem(LK,JSON.stringify(R))}catch(e){}
+  if(!DB)return;clearTimeout(syncT);syncT=setTimeout(()=>docRef().set({saved:R.saved,notes:R.notes,pos:R.pos,mini:R.mini||{}}).catch(()=>{}),700)};
+const merge=(a={},b={})=>{const o={...a};for(const k in b){if(!o[k]||(b[k].at||0)>(o[k].at||0))o[k]=b[k]}return o};
+
+/* ---------- каркас ---------- */
+const bar=el('div','');bar.id='rbar';
+const home=document.querySelector('#bar .brand');
+bar.innerHTML=`<button type="button" id="rbSet" aria-label="Настройки">${IC.gear}</button><button type="button" id="rbMenu" aria-label="Разделы, сохранённое и заметки">${IC.menu}<span class="badge"></span></button>`;
+const prog=el('div','','<i></i>');prog.id='rprog';
+const feed=el('div','');feed.id='feed';feed.tabIndex=-1;feed.className='pk';
+document.body.append(feed,bar,prog);
+const setRH=()=>document.documentElement.style.setProperty('--rh',feed.clientHeight+'px');
+setRH();
+
+const REELS=[];      // {node, sec, rid, units:[]}
+const UNIT={};       // uhash -> reel
+function newReel(kind,sec){
+  const r=el('div','reel k-'+kind);
+  const rc=el('div','rc');
+  const rh=el('div','rh',`<span>${esc(sec?sec.dataset.title:'')}</span><span class="cnt"></span>`);
+  const rb=el('div','rb');
+  const rf=el('div','rf',`<button type="button" class="rn" aria-label="Заметка"></button><button type="button" class="ra rnb" aria-label="Заметка">${IC.note}</button><button type="button" class="ra rs" aria-label="Сохранить">${IC.save}</button>`);
+  const ht=el('div','heart',IC.heart);
+  rc.append(rh,rb,rf,ht);r.append(rc);feed.append(r);
+  const o={node:r,rb,kind,sec:sec?sec.id:'',title:sec?sec.dataset.title:'',rid:null,units:[]};
+  r._o=o;REELS.push(o);return o}
+const POOL=(window.REELS_IMG||[]).map(x=>({...x,re:(x.tags||[]).map(t=>new RegExp('(^|[^а-яёa-z0-9])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi')),n:0}));
+const body=o=>[...o.rb.children].filter(x=>!x.classList.contains('rv'));
+const fits=o=>o.rb.scrollHeight<=o.rb.clientHeight+1;
+const posAt=(root,off)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n,acc=0,last=null;while(n=w.nextNode()){last=n;if(acc+n.length>=off)return [n,off-acc];acc+=n.length}return last?[last,last.length]:[root,0]};
+function splitP(p,o){
+  const T=p.textContent,cuts=[],re=/[.!?…][»"]?\s+(?=[«"(—–A-ZА-ЯЁ0-9])/g;let m;while(m=re.exec(T))cuts.push(m.index+m[0].length);
+  for(let k=cuts.length-1;k>=0;k--){
+    const c=p.cloneNode(true),[n,off]=posAt(c,cuts[k]),r=document.createRange();r.setStart(n,off);r.setEnd(c,c.childNodes.length);r.deleteContents();
+    p.replaceWith(c);const ok=fits(o);c.replaceWith(p);
+    if(ok){const [n2,off2]=posAt(p,cuts[k]),r2=document.createRange();r2.setStart(p,0);r2.setEnd(n2,off2);
+      const first=p.cloneNode(false);first.append(r2.extractContents());p.before(first);
+      p.classList.add('cont');p.classList.remove('lead');if(p.dataset.pid)p.dataset.pid+='b';return p}}
+  return null}
+const addUnit=(o,nodes)=>{const k=(o.sec||'c')+'-'+hash(nodes.map(txt).join(' ').slice(0,120));o.units.push(k);if(!o.rid)o.rid=k;UNIT[k]=o};
+
+/* обложка */
+const hero=document.querySelector('header.hero');
+if(hero){
+  const o=newReel('cover',null);o.title='Начало';
+  const f=hero.querySelector('figure');
+  if(f){const fc=f.querySelector('figcaption');f.classList.add('rcov');o.node.querySelector('.rc').prepend(f);
+    o.node.querySelector('.rh span').textContent='';
+    const k=hero.querySelector('.k'),h1=hero.querySelector('h1'),p=hero.querySelector('h1~p');
+    [k,h1,p].forEach(n=>n&&o.rb.append(n));
+    if(fc)o.rb.append(el('div','rcap',esc(txt(fc))));}
+  else hero.querySelectorAll('.k,h1,p').forEach(n=>o.rb.append(n));
+  const d=el('span','rdown',IC.down);o.rb.append(d);
+  addUnit(o,[o.rb]);
+}
+
+/* разделы */
+const SECS=[...art.querySelectorAll(':scope>section')];
+for(const sec of SECS){
+  const tech=sec.dataset.kind==='tech';
+  const kids=[...sec.children];
+  let cur=null,head=[],leadDone=tech;
+  const flow=()=>{if(!cur||cur.kind!=='flow'){cur=newReel('flow',sec)}return cur};
+  const solo=(kind,nodes)=>{const o=newReel(kind,sec);head.concat(nodes).forEach(n=>o.rb.append(n));addUnit(o,head.concat(nodes));head=[];cur=null;return o};
+  const pack=nodes=>{
+    let g=head.concat(nodes);head=[];
+    let o=flow();const had=body(o).length>0;
+    g.forEach(n=>o.rb.append(n));
+    if(had&&!fits(o)){
+      const p=g.length===1&&g[0].tagName==='P'?g[0]:null;const rest=p?splitP(p,o):null;
+      if(rest){addUnit(o,[rest.previousElementSibling]);o=cur=newReel('flow',sec);o.rb.append(rest);g=[rest]}
+      else{o=cur=newReel('flow',sec);g.forEach(n=>o.rb.append(n))}}
+    while(!fits(o)){const p=g[g.length-1];if(!p||p.tagName!=='P')break;const rest=splitP(p,o);if(!rest)break;
+      addUnit(o,g.slice(0,-1).concat([rest.previousElementSibling]));o=cur=newReel('flow',sec);o.rb.append(rest);g=[rest]}
+    if(!fits(o))o.node.classList.add('over');
+    addUnit(o,g)};
+  for(let i=0;i<kids.length;i++){
+    const n=kids[i],t=n.tagName,c=n.classList;
+    if(t==='H2'){
+      if(tech||i>0){head.push(n);continue}
+      const nodes=[n];
+      const m=txt(n).match(/^(Акт [^.]+)\.\s*(.+)$/);
+      if(m){n.textContent=m[2];const eb=el('span','eb',esc(m[1]));nodes.unshift(eb)}
+      else{nodes.unshift(el('span','eb',esc(sec.dataset.title||'')));if(txt(n)===sec.dataset.title)nodes[0].remove(),nodes.shift()}
+      if(kids[i+1]&&kids[i+1].matches('p.aq')){nodes.push(kids[++i])}
+      solo('title',nodes);continue}
+    if(n.matches('[data-end]')){const L=REELS[REELS.length-1];if(L)L.rb.append(n);continue}
+    if(t==='H3'){head.push(n);continue}
+    if(t==='FIGURE'&&c.contains('map')&&window.REELS_MAP){
+      const cap=n.querySelector('figcaption');const o=newReel('map',sec);head.forEach(x=>o.rb.append(x));head=[];cur=null;
+      const m=el('div','rmap','<button type="button" class="rpill go">Исследовать карту</button>');
+      m.append(el('span','myr',esc(REELS_MAP.t)+' год'));const fr=document.createElement('iframe');fr.title='Карта';fr.dataset.src=REELS_MAP.src+'#embed&t='+REELS_MAP.t;m.prepend(fr);o.rb.append(m);o.frame=fr;
+      const mc=el('p','mcap','Земли Руси и соседей около '+esc(REELS_MAP.t)+' года. Границы и расселение показаны приблизительно.');o.rb.append(mc);addUnit(o,[mc]);o.rb.append(el('div','mdone','<button type="button" class="rpill done">Вернуться к ленте</button>'));
+      m.querySelector('.go').onclick=()=>{if(!fr.src)fr.src=fr.dataset.src;o.node.classList.add('live');try{fr.contentWindow.postMessage('rm-live','*')}catch(_){}};
+      o.rb.querySelector('.done').onclick=()=>{o.node.classList.remove('live');try{fr.contentWindow.postMessage('rm-idle','*')}catch(_){}};
+      n.remove();continue}
+    if(t==='FIGURE'){solo('fig',[n]);continue}
+    if(n.matches('p.next')){solo('next',[n]);continue}
+    if(n.matches('details.recall')){n.remove();continue}
+    if(n.matches('div.qstart')){const o=solo('quiz',[n]);o.node.classList.remove('k-flow');continue}
+    if(n.matches('div.box')){
+      const tag=n.querySelector(':scope>.tag');const ps=[...n.querySelectorAll(':scope>p')];
+      ps.forEach((p,j)=>{const nodes=[];const tg=j===0&&tag?tag:(tag?tag.cloneNode(true):null);if(tg)nodes.push(tg);nodes.push(p);
+        const d=p.nextElementSibling&&p.nextElementSibling.matches('details.qt')?p.nextElementSibling:null;
+        if(d){d.open=true;const car=el('div','qcar');d.querySelectorAll('blockquote').forEach(b=>car.append(b));d.append(car);
+          const dots=el('div','qdots',[...car.children].map((_,k)=>`<i${k?'':' class="on"'}></i>`).join(''));d.append(dots);
+          car.addEventListener('scroll',()=>{const w=car.firstElementChild?car.firstElementChild.offsetWidth+10:1;const k=Math.round(car.scrollLeft/w);[...dots.children].forEach((x,q)=>x.classList.toggle('on',q===k))},{passive:true});
+          if(car.children.length<2)dots.remove();nodes.push(d)}
+        const o=newReel('voice',sec);head.concat(nodes).forEach(x=>o.rb.append(x));addUnit(o,head.concat(nodes));head=[];
+        if(!fits(o))o.node.classList.add('over');cur=null});
+      n.remove();continue}
+    if((t==='UL'||t==='OL')&&n.children.length>1){
+      const items=[...n.children];let ul=null,o=null;
+      items.forEach((li,j)=>{
+        const g=j===0?head.concat([]):[];if(j===0)head=[];
+        o=flow();const had=body(o).length>0;
+        if(!ul||ul.parentNode!==o.rb){ul=n.cloneNode(false);if(t==='OL'&&j)ul.start=j+1;g.forEach(x=>o.rb.append(x));o.rb.append(ul)}
+        ul.append(li);
+        if(had&&!fits(o)){
+          li.remove();if(!ul.children.length){ul.remove();g.forEach(x=>x.remove())}
+          o=cur=newReel('flow',sec);ul=n.cloneNode(false);if(t==='OL')ul.start=j+1;g.forEach(x=>o.rb.append(x));o.rb.append(ul);ul.append(li)}
+        if(!fits(o))o.node.classList.add('over');
+        addUnit(o,[li])});
+      n.remove();continue}
+    if(!leadDone&&t==='P'&&!n.className){n.classList.add('lead');leadDone=true}
+    pack([n]);
+  }
+  if(head.length)pack([]);
+  sec.remove();
+}
+feed.classList.remove('pk');
+/* пустые */
+for(let i=REELS.length-1;i>=0;i--){if(!body(REELS[i]).length){REELS[i].node.remove();REELS.splice(i,1)}}
+/* ---------- мини-вопрос ---------- */
+const normA=v=>String(v||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9 -]/g,'').replace(/\s+/g,' ').trim();
+function buildMini(o,q){
+  const eb=q.t==='tf'?q.head:'Вопрос';
+  let h=`<span class="eb">${esc(eb)}</span><p class="mq">${esc(q.t==='tf'?'«'+q.q+'»':q.q)}</p>`;
+  if(q.t==='mc')h+=`<div class="mopts">${q.opts.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='tf')h+=`<div class="mopts two">${q.cats.map((x,i)=>`<button type="button" data-i="${i}">${esc(x)}</button>`).join('')}</div>`;
+  if(q.t==='in')h+=`<form class="min"><input type="text" autocomplete="off" autocapitalize="off" placeholder="Ваш ответ" aria-label="Ваш ответ"><div class="row"><button type="submit" class="rpill">Проверить</button><button type="button" class="lnk">Не знаю</button></div></form>`;
+  h+=`<p class="mres"></p><p class="mex">${esc(q.ex||'')}</p>`;
+  o.rb.innerHTML=h;const mq=o.rb.querySelector('.mq');addUnit(o,[mq]);o.qid=q.id;
+  const done=(ok,shown)=>{o.node.classList.add('done',ok?'ok':'bad');
+    o.rb.querySelector('.mres').textContent=(ok?'✓ Верно':'✕ Неверно')+(q.t==='in'?' · '+q.show:'');
+    if(q.t!=='in')o.rb.querySelectorAll('.mopts button').forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i===q.ans)b.classList.add('right');else if(i===shown)b.classList.add('wrong')});
+    else{const f=o.rb.querySelector('.min');f.querySelectorAll('input,button').forEach(x=>x.disabled=true)}};
+  o.mini=done;
+  o.rb.addEventListener('click',e=>{const b=e.target.closest('.mopts button');if(!b||o.node.classList.contains('done'))return;const i=+b.dataset.i,ok=i===q.ans;
+    R.mini=R.mini||{};R.mini[q.id]={ok,i,at:Date.now()};save();done(ok,i)});
+  const f=o.rb.querySelector('.min');
+  if(f){f.addEventListener('submit',e=>{e.preventDefault();const v=normA(f.querySelector('input').value);if(!v)return;const ok=q.ans.map(normA).includes(v);
+      R.mini=R.mini||{};R.mini[q.id]={ok,v,at:Date.now()};save();f.querySelector('input').blur();done(ok)});
+    f.querySelector('.lnk').onclick=()=>{R.mini=R.mini||{};R.mini[q.id]={ok:false,at:Date.now()};save();done(false)}}
+}
+/* ---------- картинки ---------- */
+REELS.forEach(o=>{if(o.kind==='fig'){const im=o.rb.querySelector('figure img');if(im)o.isrc=im.getAttribute('src')}});
+const near=(src,i)=>{for(let j=Math.max(0,i-6);j<=Math.min(REELS.length-1,i+6);j++)if(REELS[j].isrc===src)return true;return false};
+function pick(text,i,min){let best=null,bs=0;
+  for(const p of POOL){if(near(p.src,i))continue;let sc=0;
+    p.re.forEach((r,q)=>{r.lastIndex=0;const m=text.match(r);if(m)sc+=(q?1:1.5)+Math.min(2,m.length-1)*.25});
+    if(sc<min)continue;sc-=p.n*.8;if(sc>=min&&sc>bs){bs=sc;best=p}}
+  return best}
+const secText={};REELS.forEach(o=>{secText[o.sec]=(secText[o.sec]||'')+' '+txt(o.rb)});
+REELS.forEach((o,i)=>{if(o.kind!=='title')return;const p=pick(txt(o.rb),i,1)||pick(secText[o.sec],i,3);
+  if(p){p.n++;o.isrc=p.src;o.node.querySelector('.rc').prepend(el('figure','rcov',`<img src="${esc(p.src)}" alt="">`));o.node.classList.add('img')}});
+/* картина во весь экран — не чаще раза в 3–4 текстовых экрана и только если подходит к тексту */
+const isVis=o=>['fig','map','cover','pic'].includes(o.kind)||o.node.classList.contains('img');
+const ins=[];let gap=0;
+REELS.forEach((o,i)=>{if(isVis(o)){gap=0;return}gap++;
+  if(o.kind!=='flow'||gap<3)return;const nx=REELS[i+1];if(!nx||isVis(nx)||nx.kind==='title')return;
+  const p=pick(txt(o.rb),i,1.5);if(!p)return;p.n++;o.isrc=p.src;ins.push([o,p]);gap=0});
+ins.reverse().forEach(([o,p])=>{
+  const n=newReel('pic',{id:o.sec,dataset:{title:o.title}});REELS.pop();
+  o.node.after(n.node);REELS.splice(REELS.indexOf(o)+1,0,n);n.isrc=p.src;
+  n.node.classList.add('img');n.node.querySelector('.rc').prepend(el('figure','rcov',`<img src="${esc(p.src)}" alt="" loading="lazy">`));
+  const cap=el('p','pcap',esc(p.cap)+(p.url&&/^https:\/\//.test(p.url)?` <a href="${esc(p.url)}" target="_blank" rel="noopener">Источник</a>`:''));n.rb.append(cap);addUnit(n,[cap])});
+/* мини-вопросы: раз в ~10 экранов, к только что прочитанному */
+const QXL=(window.REELS_QX||[]).slice();
+const toks=t=>new Set((t.toLowerCase().replace(/ё/g,'е').match(/[а-яa-z]{5,}/g)||[]).map(w=>w.slice(0,5)));
+QXL.forEach(q=>q.tk=toks([q.q,q.ex,q.opts?q.opts[q.ans]:'',q.show||''].join(' ')));
+{let cnt=0,win=[];const add=[];
+ REELS.slice().forEach(o=>{win.push(txt(o.rb));if(win.length>12)win.shift();if(o.kind==='quiz')return;cnt++;
+   if(cnt<10||!QXL.length||o.kind==='title')return;
+   const T=toks(win.join(' '));let best=-1,bs=1;QXL.forEach((q,k)=>{let sc=0;q.tk.forEach(w=>{if(T.has(w))sc++});if(sc>bs){bs=sc;best=k}});
+   if(best<0)return;add.push([o,QXL.splice(best,1)[0]]);cnt=0});
+ add.reverse().forEach(([o,q])=>{const n=newReel('mini',{id:o.sec,dataset:{title:o.title}});REELS.pop();o.node.after(n.node);REELS.splice(REELS.indexOf(o)+1,0,n);buildMini(n,q)})}
+/* счётчики */
+const bySec={};REELS.forEach(o=>(bySec[o.sec]=bySec[o.sec]||[]).push(o));
+REELS.forEach((o,i)=>{o.i=i;const a=bySec[o.sec];if(o.sec&&a.length>1)o.node.querySelector('.cnt').textContent=(a.indexOf(o)+1)+' / '+a.length});
+/* крупный шрифт на коротких экранах */
+feed.classList.add('pk');REELS.forEach(o=>{if(o.kind!=='flow'||o.node.classList.contains('over'))return;const b=body(o);
+  if(b.some(x=>/^(UL|OL|H3|H2|DIV)$/.test(x.tagName)||x.classList.contains('foot')))return;
+  const L=b.map(txt).join(' ').length;if(L&&L<330){o.node.classList.add('big');if(!fits(o))o.node.classList.remove('big')}});feed.classList.remove('pk');
+const snip=o=>txt(body(o).reduce((d,x)=>(d.append(x.cloneNode(true)),d),document.createElement('div'))).slice(0,160);
+const find=rid=>UNIT[rid]||REELS.find(o=>o.rid===rid)||null;
+
+/* ---------- отрисовка состояния ---------- */
+function paint(){
+  REELS.forEach(o=>{if(o.mini&&R.mini&&R.mini[o.qid]&&!o.node.classList.contains('done')){const a=R.mini[o.qid];o.mini(a.ok,a.i)}});
+  REELS.forEach(o=>{const s=R.saved[o.rid],n=R.notes[o.rid];
+    o.node.classList.toggle('saved',!!(s&&s.on));
+    const has=!!(n&&n.t);o.node.classList.toggle('noted',has);
+    o.node.querySelector('.rn').textContent=has?n.t.split('\n')[0]:''});
+  // записи, чей экран на этом устройстве начинается иначе, — привязать к экрану, где лежит этот фрагмент
+  for(const k of Object.keys(R.saved).concat(Object.keys(R.notes))){const o=find(k);if(o&&o.rid!==k){
+    if(R.saved[k]&&!R.saved[o.rid])R.saved[o.rid]=R.saved[k];if(R.notes[k]&&!R.notes[o.rid])R.notes[o.rid]=R.notes[k];}}
+  const ns=Object.values(R.saved).filter(x=>x.on).length;
+  bar.querySelector('.badge').textContent=ns||'';
+  if(menu.classList.contains('on'))renderMenu();
+}
+function toggleSave(o,force){
+  const s=R.saved[o.rid];const on=force!=null?force:!(s&&s.on);
+  R.saved[o.rid]={on,at:Date.now(),s:snip(o),sec:o.title};save();paint();
+  if(on){const h=o.node.querySelector('.heart');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
+}
+
+/* ---------- заметка ---------- */
+const shade=el('div','rshade');document.body.append(shade);
+const note=el('div','rsheet',`<div class="rsh"><b>Заметка</b><button type="button" class="x" aria-label="Закрыть">✕</button></div><textarea placeholder="Мысль, вопрос, связь с другой эпохой…"></textarea><div class="row"><button type="button" class="lnk">Удалить</button><button type="button" class="rpill">Готово</button></div>`);
+note.id='rnote';document.body.append(note);
+const ta=note.querySelector('textarea');let noteFor=null;
+function openNote(o){noteFor=o;ta.value=(R.notes[o.rid]&&R.notes[o.rid].t)||'';note.querySelector('.lnk').style.visibility=ta.value?'':'hidden';
+  note.classList.add('on');shade.classList.add('on');setTimeout(()=>ta.focus(),280)}
+function closeNote(){if(noteFor){const t=ta.value.trim();const was=R.notes[noteFor.rid];
+  if(t||was){R.notes[noteFor.rid]={t,at:Date.now(),s:snip(noteFor),sec:noteFor.title};save();paint()}}
+  noteFor=null;ta.blur();note.classList.remove('on');if(!menu.classList.contains('on'))shade.classList.remove('on')}
+note.querySelector('.x').onclick=closeNote;note.querySelector('.rpill').onclick=closeNote;
+note.querySelector('.lnk').onclick=()=>{ta.value='';closeNote()};
+
+/* ---------- меню ---------- */
+const menu=el('div','rsheet',`<div class="rsh"><b></b><button type="button" class="x" aria-label="Закрыть">✕</button></div><div class="rtabs"></div><div class="rlist"></div><div class="rlinks"></div>`);
+menu.id='rmenu';document.body.append(menu);
+menu.querySelector('.rsh b').textContent=txt(document.querySelector('#bar .cur')||document.createElement('i'))||document.title;
+let tab='sec';
+const links=menu.querySelector('.rlinks');
+[['#openC','Весь курс'],['#openP','Выделения в тексте']].forEach(([s,l])=>{const b=document.querySelector(s);if(b){const x=el('button','',esc(l));x.type='button';x.onclick=()=>{closeMenu();b.click()};links.append(x)}});
+{const a=el('a','','Оглавление');a.href=home?home.getAttribute('href'):'./';links.prepend(a)}
+const mapA=document.querySelector('#bar .mapb');if(mapA){const a=mapA.cloneNode(true);links.append(a)}
+function renderMenu(){
+  const ns=Object.entries(R.saved).filter(([k,v])=>v.on&&find(k)?.rid===k||v.on&&!find(k));
+  const nn=Object.entries(R.notes).filter(([k,v])=>v.t&&(find(k)?.rid===k||!find(k)));
+  menu.querySelector('.rtabs').innerHTML=[['sec','Разделы',''],['saved','Сохранённое',ns.length],['notes','Заметки',nn.length]]
+    .map(([k,l,c])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${l}${c?`<span>${c}</span>`:''}</button>`).join('');
+  const L=menu.querySelector('.rlist');const curO=REELS[curI]||{};
+  if(tab==='sec'){let h='',grp='';
+    REELS.forEach(o=>{if(o!==bySec[o.sec]?.[0]&&o.sec)return;
+      const s=o.sec?document.querySelector('#nav a[data-s="'+o.sec+'"]'):null;
+      h+=`<button type="button" class="it sec${curO.sec===o.sec?' cur':''}" data-rid="${esc(o.rid)}"><i></i>${esc(o.title||'Начало')}</button>`});
+    L.innerHTML=h}
+  else{const arr=(tab==='saved'?ns:nn).sort((a,b)=>(find(a[0])?.i??1e9)-(find(b[0])?.i??1e9));
+    L.innerHTML=arr.length?arr.map(([k,v])=>`<button type="button" class="it" data-rid="${esc(k)}"><small>${esc(v.sec||'')}</small>${tab==='notes'?`<span>${esc(v.t)}</span><em>${esc(v.s||'')}</em>`:`<span>${esc(v.s||'')}</span>`}</button>`).join('')
+      :`<div class="empty">${tab==='saved'?'Пока ничего не сохранено.':'Пока нет заметок.'}</div>`}
+}
+function openMenu(t){if(t)tab=t;renderMenu();menu.classList.add('on');shade.classList.add('on')}
+function closeMenu(){menu.classList.remove('on');if(!note.classList.contains('on'))shade.classList.remove('on')}
+menu.querySelector('.x').onclick=closeMenu;
+menu.querySelector('.rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderMenu()}});
+menu.querySelector('.rlist').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const o=find(b.dataset.rid);closeMenu();if(o)go(o.i,false)});
+bar.querySelector('#rbMenu').onclick=()=>openMenu();
+
+
+/* ---------- просмотр картинки ---------- */
+const lb=el('div','','<button type="button" class="x" aria-label="Закрыть">✕</button><img alt=""><p></p>');lb.id='rlb';document.body.append(lb);
+lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('on')};
+feed.addEventListener('click',e=>{const v=e.target.closest('.rv');if(!v||!v._p)return;const p=v._p;
+  lb.querySelector('img').src=p.src;lb.querySelector('p').innerHTML=esc(p.cap)+(p.url&&/^https:\/\//.test(p.url)?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:'');lb.classList.add('on')});
+
+/* ---------- настройки ---------- */
+const setS=el('div','rsheet',`<div class="rsh"><b>Настройки</b><button type="button" class="x" aria-label="Закрыть">✕</button></div>
+<div class="grp"><small>Режим чтения</small><div class="rseg" data-k="mode"><button type="button" data-v="reels">Лента</button><button type="button" data-v="text">Сплошной текст</button></div></div>
+<div class="grp"><small>Тема</small><div class="rseg" data-k="theme"><button type="button" data-v="dark">Тёмная</button><button type="button" data-v="light">Светлая</button></div></div>
+<div class="grp"><small>Размер текста</small><div class="rseg" data-k="size"><button type="button" data-v="n">Обычный</button><button type="button" data-v="big">Крупный</button></div></div>`);
+setS.id='rset';document.body.append(setS);
+const paintSet=()=>setS.querySelectorAll('.rseg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',PREF[g.dataset.k]===b.dataset.v)));
+setS.addEventListener('click',e=>{const b=e.target.closest('.rseg button');if(!b)return;const k=b.closest('.rseg').dataset.k;if(PREF[k]===b.dataset.v)return;
+  PREF[k]=b.dataset.v;try{localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}paintSet();applyPref();
+  if(k==='mode'){try{if(REELS[curI])sessionStorage.setItem('hist-text-to',REELS[curI].sec)}catch(_){}setTimeout(()=>location.reload(),200);return}
+  if(k==='size'){if(REELS[curI]){R.pos={rid:REELS[curI].rid,at:Date.now()};save()}setTimeout(()=>location.reload(),250)}});
+const closeSet=()=>{setS.classList.remove('on');if(!menu.classList.contains('on')&&!note.classList.contains('on'))shade.classList.remove('on')};
+setS.querySelector('.x').onclick=closeSet;
+bar.querySelector('#rbSet').onclick=()=>{paintSet();setS.classList.add('on');shade.classList.add('on')};
+
+/* ---------- действия на карточке ---------- */
+feed.addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const o=r._o;
+  if(e.target.closest('.rs'))toggleSave(o);
+  else if(e.target.closest('.rnb,.rn'))openNote(o)});
+/* нажатие по карточке — следующий экран; двойное нажатие — сохранить */
+const SKIP='form,.mopts,button,a,summary,input,textarea,select,label,.qcar,.rmap,.rv,.pp,.gl,mark,.k-fig figure img,.mtg,.msv,#rlb';
+let tapT=null,lastTap=0;
+feed.addEventListener('click',e=>{
+  if(e.target.closest(SKIP))return;const r=e.target.closest('.reel');if(!r)return;
+  if(!getSelection().isCollapsed)return;
+  const now=Date.now();
+  if(now-lastTap<320){clearTimeout(tapT);tapT=null;lastTap=0;toggleSave(r._o,true);return}
+  lastTap=now;clearTimeout(tapT);tapT=setTimeout(()=>{tapT=null;go(r._o.i+1)},320)});
+/* ---------- навигация ---------- */
+let curI=0;
+function go(i,smooth=true){i=Math.max(0,Math.min(REELS.length-1,i));
+  feed.scrollTo({top:REELS[i].node.offsetTop,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})}
+let posT;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{const o=en.target._o;
+  if(en.isIntersecting){o.node.classList.add('on');curI=o.i;
+    for(let j=Math.max(0,o.i-1);j<=Math.min(REELS.length-1,o.i+2);j++){const f=REELS[j].frame;if(f&&!f.src)f.src=f.dataset.src}
+    document.body.classList.toggle('rdark',o.node.classList.contains('img')||['next','recall','quiz','cover','pic'].includes(o.kind)||(o.kind==='title')||PREF.theme==='dark');
+    prog.firstChild.style.width=((o.i+1)/REELS.length*100).toFixed(1)+'%';
+    clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200)}})},{root:feed,threshold:.6});
+REELS.forEach(o=>io.observe(o.node));
+shade.onclick=()=>{closeNote();closeMenu();closeSet()};
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input')||document.querySelector('#qv.on,#lb.on,#qv[open]'))return;
+  if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(curI+1)}
+  else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(curI-1)}
+  else if(e.key==='Escape'){closeNote();closeMenu();closeSet();lb.classList.remove('on')}});
+addEventListener('resize',()=>{const w=innerWidth;setRH();if(REELS[curI])feed.scrollTop=REELS[curI].node.offsetTop},{passive:true});
+
+paint();
+{let to=null;try{to=sessionStorage.getItem('hist-reels-to');sessionStorage.removeItem('hist-reels-to')}catch(_){}
+ if(to&&bySec[to])requestAnimationFrame(()=>go(bySec[to][0].i,false));
+ else if(R.pos&&find(R.pos.rid))requestAnimationFrame(()=>go(find(R.pos.rid).i,false));}
+feed.focus({preventScroll:true});
+
+/* ---------- облако ---------- */
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;DB=db;UID=id;
+  const d=await docRef().get();
+  if(d.exists){const v=d.data()||{};R.saved=merge(R.saved,v.saved);R.notes=merge(R.notes,v.notes);R.mini=merge(R.mini,v.mini);
+    if(v.pos&&(!R.pos||(v.pos.at||0)>(R.pos.at||0))){R.pos=v.pos;const o=find(v.pos.rid);if(o&&curI<=1)go(o.i,false)}}
+  paint();save();
+}catch(e){}})();
+})();
+
+/*/reels*/</script>
 </body>
