@@ -623,6 +623,12 @@ body.reels{--fs:21px}body.reels.rl-big{--fs:23px}
 .rf .badge{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink2);color:var(--card);font:700 11px/17px Manrope,sans-serif;text-align:center;box-sizing:border-box}
 .rf .badge:empty{display:none}
 .reel.img .rf .badge{background:#fff;color:#000}
+/* скрытые шторки не дают тень над панелью Safari (Алина 20.12) */
+.rsheet{box-shadow:none!important;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.rsheet.on{box-shadow:0 -8px 30px rgba(0,0,0,.18)!important;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+#apanel:not(.open){box-shadow:none!important;visibility:hidden}
+/* мини-вопрос: чёрная карточка со скруглениями (Алина 20.12) */
+.reel.k-mini .rc{--card:#0e0e0e;--card2:#222;--ink:#ededed;--ink2:#fff;--mute:#9a9a9a;--mute2:#777;--line:#333;--chip:#2a2a2a;--inv:#fff;--invt:#000;background:#0e0e0e}
 
 /*/reels*/</style>
 </head>
@@ -1642,9 +1648,9 @@ const io=new IntersectionObserver(es=>{es.forEach(en=>{const o=en.target._o;
     document.body.classList.toggle('rdark',isDark(o));
     {const dk=isDark(o);let c='';if(dk)c=(o.node.classList.contains('img')||o.kind==='cover')?'#000':getComputedStyle(o.node.querySelector('.rc')).backgroundColor;
      /* фон страницы и полоса под панелью Safari — в цвет текущего экрана */
-     for(const e of [document.documentElement,document.body,feed])e.style.backgroundColor=c;
+     /* фон страницы остаётся светлым, чтобы карточки были видны скруглёнными (Алина 20.12) */
      let tm=document.querySelector('meta[name="theme-color"]');if(!tm){tm=document.createElement('meta');tm.name='theme-color';document.head.append(tm)}
-     tm.content=c||getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff'}
+     tm.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff'}
     prog.firstChild.style.width=((o.i+1)/REELS.length*100).toFixed(1)+'%';
     clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200);
     /* кнопка «назад» браузера = предыдущий экран */
