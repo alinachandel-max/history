@@ -611,6 +611,10 @@ body.reels{--fs:18px}body.reels.rl-big{--fs:20px}
 .reel{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
 #rbar{bottom:calc(24px + env(safe-area-inset-bottom))!important}
 html:has(body.reels),body.reels,#feed{transition:background-color .25s}
+/* текст сверху, крупнее, на всю страницу (Алина 20.12) */
+body.reels{--fs:21px}body.reels.rl-big{--fs:23px}
+.reel.k-flow .rb,.reel.k-next .rb,.reel.k-voice .rb{justify-content:flex-start!important;padding-top:18px!important}
+.rc .rb p,.rc .rb li{line-height:1.45!important}
 
 /*/reels*/</style>
 </head>
