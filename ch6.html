@@ -610,8 +610,12 @@ body.reels{--fs:18px}body.reels.rl-big{--fs:20px}
 #feed:has(.reel.k-map.live){overflow-x:hidden;touch-action:auto}
 .reel .rb{touch-action:pan-x pan-y}
 /* безопасные зоны (экран «Домой», вырез) */
-.reel{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
-#rbar{bottom:calc(24px + env(safe-area-inset-bottom))!important}
+:root{--sb:max(14px,calc(env(safe-area-inset-bottom) - 14px))}
+.reel{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:var(--sb)!important}
+#rbar{bottom:calc(var(--sb) + 10px)!important}
+#rprog{bottom:max(5px,calc(env(safe-area-inset-bottom) - 20px))}
+/* с экрана «Домой» панели браузера нет: лента на всю высоту экрана */
+@media (display-mode:standalone){html:has(body.reels),body.reels{height:100dvh;min-height:100dvh}#feed{height:100dvh;bottom:auto}}
 html:has(body.reels),body.reels,#feed{transition:background-color .25s}
 /* текст сверху, крупнее, на всю страницу (Алина 20.12) */
 body.reels{--fs:21px}body.reels.rl-big{--fs:23px}
