@@ -1757,7 +1757,8 @@ feed.addEventListener('click',e=>{
   if(!getSelection().isCollapsed)return;
   const now=Date.now();
   if(now-lastTap<320){clearTimeout(tapT);tapT=null;lastTap=0;toggleSave(r._o,true);return}
-  lastTap=now;clearTimeout(tapT);tapT=setTimeout(()=>{tapT=null;go(r._o.i+1)},320)});
+  const back=e.clientX<innerWidth*.3;/* тап по левой трети = назад */
+  lastTap=now;clearTimeout(tapT);tapT=setTimeout(()=>{tapT=null;go(r._o.i+(back?-1:1))},320)});
 /* ---------- навигация ---------- */
 const isDark=o=>{if(o.node.classList.contains('img')||o.kind==='cover')return true;
   const m=getComputedStyle(o.node.querySelector('.rc')).backgroundColor.match(/\d+(\.\d+)?/g);if(!m)return PREF.theme==='dark';
@@ -1776,7 +1777,11 @@ const io=new IntersectionObserver(es=>{es.forEach(en=>{const o=en.target._o;
      let tm=document.querySelector('meta[name="theme-color"]');if(!tm){tm=document.createElement('meta');tm.name='theme-color';document.head.append(tm)}
      tm.content=c||getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff'}
     prog.firstChild.style.width=((o.i+1)/REELS.length*100).toFixed(1)+'%';
-    clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200)}})},{root:feed,threshold:.6});
+    clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200);
+    /* кнопка «назад» браузера = предыдущий экран */
+    try{const st=history.state||{};if(popI===o.i){popI=null}else if(!histReady||st.ri===undefined){history.replaceState({ri:o.i},'');histReady=true}else if(st.ri!==o.i){history.pushState({ri:o.i},'')}}catch(_){}}})},{root:feed,threshold:.6});
+let popI=null,histReady=false;
+addEventListener('popstate',e=>{const ri=e.state&&e.state.ri;if(typeof ri==='number'&&REELS[ri]){popI=ri;go(ri)}});
 REELS.forEach(o=>io.observe(o.node));
 shade.onclick=()=>{closeNote();closeMenu();closeSet()};
 document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input')||document.querySelector('#qv.on,#lb.on,#qv[open]'))return;
