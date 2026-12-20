@@ -615,6 +615,14 @@ html:has(body.reels),body.reels,#feed{transition:background-color .25s}
 body.reels{--fs:21px}body.reels.rl-big{--fs:23px}
 .reel.k-flow .rb,.reel.k-next .rb,.reel.k-voice .rb{justify-content:flex-start!important;padding-top:18px!important}
 .rc .rb p,.rc .rb li{line-height:1.45!important}
+/* ⚙ и ≡ в карточке, а не закреплены (Алина 20.12) */
+#rbar{display:none!important}
+.rf{padding-left:6px!important}
+.rf .rset,.rf .rmenu{position:relative}
+.rf .rmenu{margin-right:6px}
+.rf .badge{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--ink2);color:var(--card);font:700 11px/17px Manrope,sans-serif;text-align:center;box-sizing:border-box}
+.rf .badge:empty{display:none}
+.reel.img .rf .badge{background:#fff;color:#000}
 
 /*/reels*/</style>
 </head>
@@ -1331,7 +1339,7 @@ function newReel(kind,sec){
   const rc=el('div','rc');
   const rh=el('div','rh',`<span>${esc(sec?sec.dataset.title:'')}</span><span class="cnt"></span>`);
   const rb=el('div','rb');
-  const rf=el('div','rf',`<button type="button" class="rn" aria-label="Заметка"></button><button type="button" class="ra rnb" aria-label="Заметка">${IC.note}</button><button type="button" class="ra rs" aria-label="Сохранить">${IC.save}</button>`);
+  const rf=el('div','rf',`<button type="button" class="ra rset" aria-label="Настройки">${IC.gear}</button><button type="button" class="ra rmenu" aria-label="Разделы, сохранённое и заметки">${IC.menu}<span class="badge"></span></button><button type="button" class="rn" aria-label="Заметка"></button><button type="button" class="ra rnb" aria-label="Заметка">${IC.note}</button><button type="button" class="ra rs" aria-label="Сохранить">${IC.save}</button>`);
   const ht=el('div','heart',IC.heart);
   rc.append(rh,rb,rf,ht);r.append(rc);feed.append(r);
   const o={node:r,rb,kind,sec:sec?sec.id:'',title:sec?sec.dataset.title:'',rid:null,units:[]};
@@ -1520,7 +1528,7 @@ function paint(){
   for(const k of Object.keys(R.saved).concat(Object.keys(R.notes))){const o=find(k);if(o&&o.rid!==k){
     if(R.saved[k]&&!R.saved[o.rid])R.saved[o.rid]=R.saved[k];if(R.notes[k]&&!R.notes[o.rid])R.notes[o.rid]=R.notes[k];}}
   const ns=Object.values(R.saved).filter(x=>x.on).length;
-  bar.querySelector('.badge').textContent=ns||'';
+  bar.querySelector('.badge').textContent=ns||'';document.querySelectorAll('.rmenu .badge').forEach(x=>x.textContent=ns||'');
   if(menu.classList.contains('on'))renderMenu();
 }
 function toggleSave(o,force){
@@ -1594,6 +1602,8 @@ setS.addEventListener('click',e=>{const b=e.target.closest('.rseg button');if(!b
 const closeSet=()=>{setS.classList.remove('on');if(!menu.classList.contains('on')&&!note.classList.contains('on'))shade.classList.remove('on')};
 setS.querySelector('.x').onclick=closeSet;
 bar.querySelector('#rbSet').onclick=()=>{paintSet();setS.classList.add('on');shade.classList.add('on')};
+/* ⚙ и ≡ внутри каждого экрана — листаются вместе с ним */
+feed.addEventListener('click',e=>{const b=e.target.closest('.rset,.rmenu');if(!b)return;e.stopPropagation();if(b.classList.contains('rset'))bar.querySelector('#rbSet').click();else openMenu()},true);
 
 /* ---------- действия на карточке ---------- */
 feed.addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const o=r._o;
