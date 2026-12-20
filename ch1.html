@@ -1338,7 +1338,7 @@ const QX=[
 {t:'mc',q:'Что такое дирхем?',opts:['Хазарский титул правителя','Арабская серебряная монета','Скандинавский боевой корабль','Славянский оберег от сглаза'],ans:1,ex:'Дирхемы шли в Восточную Европу сотнями тысяч. Их часто рубили на куски и взвешивали на весах.'}
 ];
 
-window.REELS_OPT={sense:1,noauto:1,quiet:1,whole:1,intro:1,compact:['media','lit'],
+window.REELS_OPT={sense:1,noauto:1,quiet:1,whole:1,intro:1,nomh:1,compact:['media','lit'],
  groups:[['Рассказ',['key','know','act1','act2','act3','act4']],['Закрепление',['legacy','recap']],['Углубления',['power','society','eco','life','faith','culture','world','voices','debate','myth','memory','read']],['Справка',['media','lit','quiz']]],
  fork:{after:'recap',eb:'Рассказ окончен',title:'Что дальше?',test:'quiz',testLabel:'Пройти тест',moreLabel:'Читать о жизни эпохи'}};
 window.REELS_MQ=[
@@ -1949,7 +1949,7 @@ for(const sec of SECS){
     if(!leadDone&&t==='P'&&!n.className){n.classList.add('lead');leadDone=true}
     if(OPT.sense&&t==='P'&&!n.matches('.foot,.aq')){/* текст течёт как в книге: экран заполняется до конца, абзац при нужде переносится по предложениям;
          микрозаголовок не отрывается от начала абзаца. Полупустой экран читается как конец текста (Алина 20.12) */
-      const g=head.concat(n.dataset.h?[el('span','mh',esc(n.dataset.h))]:[]).concat([n]);head=[];
+      const g=head.concat(n.dataset.h&&!OPT.nomh?[el('span','mh',esc(n.dataset.h))]:[]).concat([n]);head=[];
       let part=n,gg=g,o=null;
       const own=n.matches('.gv');/* вердикт по версии читателя дополняется после ответа — ему нужен свой экран */
       if(!own&&cur&&cur.kind==='flow'&&cur.sf&&!cur.node.classList.contains('over')){
