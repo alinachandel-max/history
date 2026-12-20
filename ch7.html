@@ -629,6 +629,7 @@ body.reels{--fs:21px}body.reels.rl-big{--fs:23px}
 #apanel:not(.open){box-shadow:none!important;visibility:hidden}
 /* мини-вопрос: чёрная карточка со скруглениями (Алина 20.12) */
 .reel.k-mini .rc{--card:#0e0e0e;--card2:#222;--ink:#ededed;--ink2:#fff;--mute:#9a9a9a;--mute2:#777;--line:#333;--chip:#2a2a2a;--inv:#fff;--invt:#000;background:#0e0e0e}
+.rsnd .x{display:none}.rsnd.off .x{display:inline}.rsnd.off .w1,.rsnd.off .w2{display:none}
 
 /*/reels*/</style>
 </head>
@@ -1709,13 +1710,17 @@ feed.addEventListener('click',e=>{
   lastTap=now;clearTimeout(tapT);tapT=setTimeout(()=>{tapT=null;go(r._o.i+(back?-1:1))},320)});
 /* ---------- звуки эпохи на экранах-разделителях (синтез WebAudio, без чужих записей) ---------- */
 const SND=(()=>{let AC=null,bus=null,cur=null,curTheme=null,timers=[];const on=()=>(PREF.snd||'on')==='on';
-  const init=()=>{if(AC)return true;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){return false}
+  const init=()=>{if(AC)return true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}/* iPhone: играть и в беззвучном режиме */
+    try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){return false}
     const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);bus=AC.createGain();bus.gain.value=0;
     const dl=AC.createDelay(1.5),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.33;fb.gain.value=.38;wet.gain.value=.35;
     bus.connect(comp);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(comp);
     const n=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=b*3.5*.6+w*.4}AC._n=n;return true};
-  const unlock=()=>{if(AC&&AC.state==='suspended')AC.resume();if(!AC&&on()&&init()&&REELS[curI])enter(REELS[curI])};
-  ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true}));
+  const unlock=()=>{if(!on())return;const fresh=!AC;if(!init())return;
+    try{if(!window._rsil){const a=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');a.loop=true;a.setAttribute('playsinline','');a.volume=.01;window._rsil=a}window._rsil.play().catch(()=>{})}catch(_){}/* старые iOS: HTML5-аудио переводит сессию в режим воспроизведения */
+    try{const b=AC.createBuffer(1,1,22050),src=AC.createBufferSource();src.buffer=b;src.connect(AC.destination);src.start(0)}catch(_){}
+    if(AC.state!=='running')AC.resume().then(()=>{if(REELS[curI])enter(REELS[curI])}).catch(()=>{});else if(fresh&&REELS[curI])enter(REELS[curI])};
+  ['touchend','click','keydown'].forEach(t=>addEventListener(t,unlock,{passive:true,capture:true}));
   const T=()=>AC.currentTime;const rnd=(a,b)=>a+Math.random()*(b-a);
   const later=(fn,ms)=>{const id=setTimeout(()=>{if(cur)fn()},ms);timers.push(id)};
   const loopNoise=(type,f,q,vol,lfoF,lfoD)=>{const s=AC.createBufferSource();s.buffer=AC._n;s.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.value=vol;
@@ -1753,7 +1758,14 @@ const SND=(()=>{let AC=null,bus=null,cur=null,curTheme=null,timers=[];const on=(
     const th=theme(o);if(cur&&curTheme===th)return;fadeOut();const g=AC.createGain();g.gain.value=0;g.connect(bus);cur={g,nodes:[]};curTheme=th;bus.gain.value=1;
     THEMES[th]();g.gain.linearRampToValueAtTime(.9,T()+1.8)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)fadeOut();else if(REELS[curI])enter(REELS[curI])});
-  return {enter,stop:fadeOut}})();
+  const paintBtn=()=>document.querySelectorAll('.rsnd').forEach(x=>{x.classList.toggle('off',!on());x.setAttribute('aria-label',on()?'Выключить звук':'Включить звук')});
+  feed.addEventListener('click',e=>{const b=e.target.closest('.rsnd');if(!b)return;e.stopPropagation();PREF.snd=on()?'off':'on';try{localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}
+    paintBtn();if(on()){unlock();if(AC)enter(REELS[curI])}else fadeOut()},true);
+  return {enter,stop:fadeOut,paint:paintBtn}})();
+/* кнопка звука на экранах-разделителях */
+REELS.forEach(o=>{if(o.kind!=='title'&&o.kind!=='cover')return;const rf=o.node.querySelector('.rf');if(!rf)return;
+  const b=el('button','ra rsnd','<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>');b.type='button';
+  const m=rf.querySelector('.rmenu');(m||rf.firstChild).after(b)});SND.paint();
 /* ---------- навигация ---------- */
 const isDark=o=>{if(o.node.classList.contains('img')||o.kind==='cover')return true;
   const m=getComputedStyle(o.node.querySelector('.rc')).backgroundColor.match(/\d+(\.\d+)?/g);if(!m)return PREF.theme==='dark';
