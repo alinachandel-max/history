@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}
  #zoom{right:8px;bottom:10px}#zoom button{width:36px;height:36px}
 }
 
-/*embed*/body.emb #bar{display:none}body.emb #app{top:0}body.emb #fsB{display:none}body.emb:not(.live) #modes,body.emb:not(.live) #zoom,body.emb:not(.live) #sideO,body.emb:not(.live) #leg,body.emb:not(.live) #evt,body.emb:not(.live) #nowB,body.emb:not(.live) #play{display:none!important}body.emb:not(.live) #time,body.emb:not(.live) #fds,body.emb:not(.live) #ecs,body.emb:not(.live) #bts,body.emb:not(.live) #riders,body.emb:not(.live) #flows,body.emb:not(.live) #evp,body.emb:not(.live) #pls,body.emb:not(.live) #routes,body.emb:not(.live) #mig,body.emb:not(.live) #trees{display:none!important}/*/embed*/
+/*embed*/body.emb #bar{display:none}body.emb #app{top:0}body.emb #fsB{display:none}body.emb:not(.live) #modes,body.emb:not(.live) #zoom,body.emb:not(.live) #sideO,body.emb:not(.live) #leg,body.emb:not(.live) #evt,body.emb:not(.live) #nowB,body.emb:not(.live) #play{display:none!important}body.emb:not(.live) #time,body.emb:not(.live) #fds,body.emb:not(.live) #ecs,body.emb:not(.live) #bts,body.emb:not(.live) #riders,body.emb:not(.live) #flows,body.emb:not(.live) #evp,body.emb:not(.live) #pls,body.emb:not(.live) #routes,body.emb:not(.live) #mig,body.emb:not(.live) #trees,body.emb:not(.live) .sea,body.emb:not(.live) .rl,body.emb:not(.live) #lakes text{display:none!important}/*/embed*/
 </style></head><body>
 <script>if(/(^|[#&])embed/.test(location.hash))document.body.classList.add('emb')</script>
 <div id="bar"><a class="brand" href="./">История</a><span class="cur">Земли Руси и России: карта</span><a class="lk" href="./">Оглавление</a><a class="lk" href="atlas.html">Карта и лента времени</a></div>
@@ -390,10 +390,15 @@ function collide(){const boxes=[];const items=[];
  items.sort((a,b)=>b[0]-a[0]);
  for(const [,el] of items){el.style.visibility='';const r=el.getBoundingClientRect();if(!r.width)continue;
   const hit=boxes.some(b=>r.left<b.right-2&&r.right>b.left+2&&r.top<b.bottom-1&&r.bottom>b.top+1);
-  if(hit)el.style.visibility='hidden';else boxes.push(r)}}
+  const out=document.body.classList.contains('emb')&&!document.body.classList.contains('live')&&(r.left<4||r.right>innerWidth-4||r.top<60||r.bottom>innerHeight-70);
+  if(hit||out)el.style.visibility='hidden';else boxes.push(r)}}
 let colT=0;function updLabels(){clearTimeout(colT);colT=setTimeout(collide,60);{const z=K/KEU,sv=$('svg');if(typeof modLabels!='undefined')for(const m of modLabels)m.g.style.display=(m.r<=2||(m.r<=4&&z>=1.3)||z>=2)?'':'none';sv.classList.toggle('z1',z>=2.1);sv.classList.toggle('z2',z>=2.8);for(const m of ['peoples','places','econ','nature'])sv.classList.toggle('m-'+m,mode==m)}
  for(const o of ents){if(!o.on)continue;const px=Math.sqrt(o.area)*K;const show=px>34||sel===o;o.lg.style.display=show?'':'none';
   o.lg.style.opacity=mode=='peoples'?o.a:.6*o.a;o.tx.style.fontSize=(o.e.kind=='s'?11:Math.max(12,Math.min(16,9+px/40)))+'px'}
+ if(document.body.classList.contains('emb')&&!document.body.classList.contains('live')){const fb=(location.hash.match(/[#&]f=([\d.,-]+)/)||[])[1];const f=fb?fb.split(',').map(Number):null;
+  const vis=ents.filter(o=>o.on&&(!f||(o.cx>f[0]&&o.cx<f[0]+f[2]&&o.cy>f[1]&&o.cy<f[1]+f[3]))).filter(o=>!/trib/.test(o.e.id)).sort((a,b)=>(b.e.kind=='s')-(a.e.kind=='s')||b.area-a.area).slice(0,5);
+  for(const o of ents)if(o.on&&o.e.kind!='s'){const big=Math.sqrt(o.area)*K>70;o.g.style.display=big?'':'none'}
+  for(const o of ents)if(o.on){const v=vis.includes(o);o.lg.style.display=v?'':'none';if(v)o.tx.style.fontSize=(o.e.kind=='s'?12:14)+'px'}}
  for(const r of rivLabels)r.g.style.display=K/KEU>=r.min*1.25?'':'none';
  for(const o of finds)if(o.on)o.t.style.display=(K/KEU>1.5||mode=='places')?'':'none';
  const zE=K/KEU;for(const o of places){if(o.g.style.display=='none')continue;const minor=!['greek','capital','trade'].includes(o.p.type);o.g.style.visibility=(zE<.75&&mode!='places'&&!o.p.big)?'hidden':'';o.t.style.display=(mode=='places'||K/KEU>1.6||!minor)?'':'none'}
@@ -614,11 +619,12 @@ if(innerWidth<=860)app.classList.add('closed');
 $('leg').addEventListener('click',e=>{const d=e.target.closest('#leg div');if(!d)return;const k=d.dataset.k;if(!k)return;const [a,b]=k.split(':');if(a=='k')showFKind(b);else if(a=='f')showFam(b);else if(a=='e'){const o=econ.find(o=>o.on&&o.c.type==b);if(o)showEcon(o)}else if(a=='p')showPType(b);else if(a=='n')showNature();else if(a=='r')showRoute(routes.find(o=>o.on)||routes[0])});
 map.addEventListener('click',e=>{if(e.target.closest('.ent,.pl,.ec,.rt,.lbl,.mg,.sea,.fd,.bt,.fl,#riders g,#leg'))return;if(sel){sel=null;ents.forEach(o=>o.g.classList.remove('sel'));showPeriod()}});
 const EMB=document.body.classList.contains('emb');
-const fitEu=()=>{const r=map.getBoundingClientRect(),e=D.eu;K=Math.min(r.width/e[2],r.height/e[3])*(document.body.classList.contains('live')?1.15:.85);X=r.width/2-(e[0]+e[2]*.55)*K;Y=r.height/2-(e[1]+e[3]*.5)*K;apply()};
-window.addEventListener('message',e=>{if(e.data==='rm-live'){document.body.classList.add('live');fitEu()}else if(e.data==='rm-idle'){document.body.classList.remove('live');app.classList.add('closed');fitEu()}});
+const FB=(location.hash.match(/[#&]f=([\d.,-]+)/)||[])[1];const FBx=FB?FB.split(',').map(Number):null;
+const fitEu=()=>{const r=map.getBoundingClientRect(),e=D.eu;if(FBx&&!document.body.classList.contains('live')){const f=FBx;K=Math.min(r.width/f[2],r.height/f[3]);X=r.width/2-(f[0]+f[2]/2)*K;Y=r.height/2-(f[1]+f[3]/2)*K;apply();return}K=Math.min(r.width/e[2],r.height/e[3])*(document.body.classList.contains('live')?1.15:.85);X=r.width/2-(e[0]+e[2]*.55)*K;Y=r.height/2-(e[1]+e[3]*.5)*K;apply()};
+window.addEventListener('message',e=>{if(e.data==='rm-live'){document.body.classList.add('live');fitEu()}else if(e.data==='rm-idle'){document.body.classList.remove('live');app.classList.add('closed');fitEu()}if(e.data==='rm-live')render()});
 window.addEventListener('resize',()=>{fit();if(EMB)fitEu()});
 {const m=location.hash.match(/[#&]t=(-?\d+)/);if(m){U=t2u(+m[1]);T=u2t(U)}if(document.body.classList.contains('emb'))app.classList.add('closed')}
-fit();if(EMB)fitEu();render();showPeriod();
+fit();if(EMB)fitEu();render();showPeriod();if(EMB)setTimeout(updLabels,80);
 window.RM={ms:()=>{const s=mState();return [T|0,+s.lvl.toFixed(2),+mLvl.toFixed(2),s.nSl,s.kiev,s.route,s.mig,s.on.length,Object.keys(SG).map(k=>k+':'+(SG[k].v||0).toFixed(2)).join(' '),$('songT').textContent]},go:u=>{U=u;render()},year:t=>{U=t2u(t);render()},mode:m=>document.querySelector('#modes [data-m='+m+']').click(),ent:id=>showEnt(ents.find(o=>o.e.id==id)),zoom:(f,x,y)=>zoomAt(f,x,y),at:(x,y,z)=>{const r=map.getBoundingClientRect();K=KMIN*z;X=(r.width-(app.classList.contains('closed')?0:432))/2-x*K;Y=r.height/2-y*K;apply();render()},bt:id=>battles.find(o=>o.b.id==id).b.p,pl:id=>places.find(o=>o.p.id==id).p.p};
 })();
 </script>
