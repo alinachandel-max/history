@@ -610,6 +610,7 @@ body.reels{--fs:18px}body.reels.rl-big{--fs:20px}
 /* безопасные зоны (экран «Домой», вырез) */
 .reel{padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
 #rbar{bottom:calc(24px + env(safe-area-inset-bottom))!important}
+html:has(body.reels),body.reels,#feed{transition:background-color .25s}
 
 /*/reels*/</style>
 </head>
@@ -1620,6 +1621,11 @@ const io=new IntersectionObserver(es=>{es.forEach(en=>{const o=en.target._o;
   if(en.isIntersecting){o.node.classList.add('on');curI=o.i;
     for(let j=Math.max(0,o.i-1);j<=Math.min(REELS.length-1,o.i+2);j++){const f=REELS[j].frame;if(f&&!f.src)f.src=f.dataset.src}
     document.body.classList.toggle('rdark',isDark(o));
+    {const dk=isDark(o);let c='';if(dk)c=(o.node.classList.contains('img')||o.kind==='cover')?'#000':getComputedStyle(o.node.querySelector('.rc')).backgroundColor;
+     /* фон страницы и полоса под панелью Safari — в цвет текущего экрана */
+     for(const e of [document.documentElement,document.body,feed])e.style.backgroundColor=c;
+     let tm=document.querySelector('meta[name="theme-color"]');if(!tm){tm=document.createElement('meta');tm.name='theme-color';document.head.append(tm)}
+     tm.content=c||getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#fff'}
     prog.firstChild.style.width=((o.i+1)/REELS.length*100).toFixed(1)+'%';
     clearTimeout(posT);posT=setTimeout(()=>{R.pos={rid:o.rid,at:Date.now()};save()},1200)}})},{root:feed,threshold:.6});
 REELS.forEach(o=>io.observe(o.node));
