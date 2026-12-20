@@ -721,6 +721,15 @@ body.rl-quiet .reel.k-next p.next{font-size:calc(var(--fs) + 1px)!important;line
 }
 @media (max-height:650px){.reel.k-mini.guess .gnote{display:none}}
 
+/* источники картинок — только в полноэкранном просмотре по нажатию (Алина 20.12) */
+body.rl-whole .reel.k-fig .cr,body.rl-whole .rcap2,body.rl-whole .reel.k-cover .rcap{display:none!important}
+body.rl-whole .reel.k-fig figure img,body.rl-whole .rcov img{cursor:zoom-in}
+#rlb p .cr{display:block;margin-top:10px;font:400 12.5px/1.45 Manrope,sans-serif;color:#bdbdbd}#rlb p .cr a{color:#e6e6e6}
+/* обложка: картина занимает место, которое осталось над текстом, и не находит на него */
+body.rl-whole .reel.k-cover .rcov{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:0}
+body.rl-whole .reel.k-cover .rcov img{width:100%;height:100%;max-height:none;object-fit:contain}
+body.rl-whole .reel.k-cover .rb{flex:0 0 auto;overflow:visible;padding-top:14px}
+
 /*/reels*/</style>
 </head>
 <body class="h2v hb2">
@@ -2073,6 +2082,14 @@ bar.querySelector('#rbMenu').onclick=()=>openMenu();
 /* ---------- просмотр картинки ---------- */
 const lb=el('div','','<button type="button" class="x" aria-label="Закрыть">✕</button><img alt=""><p></p>');lb.id='rlb';document.body.append(lb);
 lb.onclick=e=>{if(e.target.tagName!=='A')lb.classList.remove('on')};
+if(OPT.whole)feed.addEventListener('click',e=>{const im=e.target.closest('.k-fig figure img,.rcov img');if(!im)return;e.stopPropagation();e.preventDefault();
+  /* картинка во весь экран, под ней подпись и источник */
+  const r=im.closest('.reel'),fg=im.closest('figure');let cap='',cr='';
+  const fc=fg&&fg.querySelector('figcaption'),c2=r.querySelector('.rcap2'),c1=r.querySelector('.rcap');const src=fc&&txt(fc)?fc:(c2||c1);
+  if(src){const k=src.cloneNode(true),x=k.querySelector('.cr');if(x){cr=x.innerHTML;x.remove()}cap=txt(k)}
+  if(!cr){const x=r.querySelector('.cr');if(x)cr=x.innerHTML}
+  lb.querySelector('img').src=im.currentSrc||im.src;lb.querySelector('p').innerHTML=esc(cap)+(cr?'<span class="cr">'+cr+'</span>':'');
+  lb.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});lb.classList.add('on')},true);
 feed.addEventListener('click',e=>{const v=e.target.closest('.rv');if(!v||!v._p)return;const p=v._p;
   lb.querySelector('img').src=p.src;lb.querySelector('p').innerHTML=esc(p.cap)+(p.url&&/^https:\/\//.test(p.url)?` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Wikimedia Commons</a>`:'');lb.classList.add('on')});
 
