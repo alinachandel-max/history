@@ -1664,7 +1664,7 @@ const SND=(()=>{let AC=null,bus=null,cur=null,curTheme=null,timers=[];const on=(
   const init=()=>{if(AC)return true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}/* iPhone: играть и в беззвучном режиме */
     try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){return false}
     const comp=AC.createDynamicsCompressor();comp.connect(AC.destination);bus=AC.createGain();bus.gain.value=0;
-    const dl=AC.createDelay(1.5),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.33;fb.gain.value=.38;wet.gain.value=.35;
+    const dl=AC.createDelay(1.5),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.33;fb.gain.value=.25;wet.gain.value=.18;
     bus.connect(comp);bus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(comp);
     const n=AC.createBuffer(1,AC.sampleRate*3,AC.sampleRate),d=n.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=b*3.5*.6+w*.4}AC._n=n;return true};
   const unlock=()=>{if(!on())return;const fresh=!AC;if(!init())return;
@@ -1680,34 +1680,85 @@ const SND=(()=>{let AC=null,bus=null,cur=null,curTheme=null,timers=[];const on=(
   const tone=(f,t,dur,type,vol,dst)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.4,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dst||cur.g);o.start(t);o.stop(t+dur+.05);return o};
   const bird=()=>{const t=T(),n=2+Math.floor(rnd(0,4)),base=rnd(2600,4200);for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain(),t0=t+i*rnd(.09,.16);o.type='sine';o.frequency.setValueAtTime(base,t0);o.frequency.exponentialRampToValueAtTime(base*rnd(1.15,1.5),t0+.07);
       g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.11);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.13)}later(bird,rnd(900,3200))};
-  const voice=(f,t,dur,vol)=>{for(const [fm,q] of [[650,5],[1080,7]])for(const dt of [-6,6]){const o=AC.createOscillator(),bp=AC.createBiquadFilter(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;
-      const v=AC.createOscillator(),vg=AC.createGain();v.frequency.value=4.8;vg.gain.value=f*.01;v.connect(vg);vg.connect(o.frequency);v.start(t);v.stop(t+dur);
-      bp.type='bandpass';bp.frequency.value=fm;bp.Q.value=q;lp.type='lowpass';lp.frequency.value=1400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.linearRampToValueAtTime(0,t+dur);
-      o.connect(bp);bp.connect(lp);lp.connect(g);g.connect(cur.g);o.start(t);o.stop(t+dur+.05)}};
-  const chant=()=>{/* далёкий напев: несколько голосов поют простую попевку */const sc=[196,220,247,262,294],t=T();let x=t;const ph=[0,1,2,1,0,0];for(const k of ph){const d=rnd(.7,1.1);voice(sc[k],x,d,.012);voice(sc[k]/2,x,d,.008);x+=d*.92}later(chant,rnd(7000,12000))};
-  const bell=(f,v)=>{const t=T();for(const [m,g,d] of [[1,1,4],[2.76,.45,2.2],[5.4,.22,1.3],[.5,.55,5]])tone(f*m,t,d,'sine',v*g)};
-  const bells=()=>{bell(rnd(0,1)<.5?196:262,.07);later(bells,rnd(3500,6500))};
-  const choir=()=>{const t=T();for(const f of [147,220,294,349])for(const dt of [-4,4]){const o=tone(f,t,6,'sawtooth',.006);o.detune.value=dt}later(choir,5200)};
-  const hoof=()=>{const t=T();for(let i=0;i<8;i++){const o=AC.createOscillator(),g=AC.createGain(),t0=t+i*.17+(i%2)*.05;o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(60,t0+.06);g.gain.setValueAtTime(.06,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.09);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.1)}later(hoof,rnd(5000,9000))};
-  const drum=()=>{const t=T();for(let i=0;i<4;i++){const o=AC.createOscillator(),g=AC.createGain(),t0=t+i*.45;o.frequency.setValueAtTime(110,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.3);g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.45);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.5)}later(drum,rnd(2600,4200))};
-  const horn=()=>{const t=T();const o=tone(110,t,2.2,'sawtooth',.03);o.frequency.setValueAtTime(110,t);o.frequency.linearRampToValueAtTime(147,t+.35);later(horn,rnd(7000,11000))};
-  const drone=(fs,vol)=>{for(const f of fs){const o=AC.createOscillator(),lp=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=500;g.gain.value=vol;o.connect(lp);lp.connect(g);g.connect(cur.g);o.start();cur.nodes.push(o)}};
-  const water=()=>{const t=T();tone(rnd(500,900),t,.18,'sine',.02);later(water,rnd(400,1600))};
+  /* мягкие светлые звуки (Алина: «пугающие» → свирель, птицы, тихие колокола) */
+  const flute=(f,t,dur,vol)=>{const o=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();o.type='sine';o.frequency.value=f;v.frequency.value=5;vg.gain.value=f*.006;v.connect(vg);vg.connect(o.frequency);
+    const o2=AC.createOscillator(),g2=AC.createGain();o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.12;o2.connect(g2);g2.connect(g);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.12);g.gain.setValueAtTime(vol*.85,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(cur.g);
+    for(const x of [o,o2,v]){x.start(t);x.stop(t+dur+.05)}};
+  const melody=(sc,base)=>{/* короткая светлая попевка на пентатонике */let x=T()+.1;const ph=[[0,.5],[1,.5],[2,1],[1,.5],[0,1.2]];const sh=Math.floor(rnd(0,2));for(const [k,d] of ph){flute(sc[(k+sh)%sc.length]*base,x,d*.95,.05);x+=d}};
+  const svirel=()=>{melody([523,587,659,784,880],1);later(svirel,rnd(9000,14000))};
+  const pad=(fs,dur,vol)=>{const t=T();for(const f of fs){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(cur.g);o.start(t);o.stop(t+dur+.05)}};
+  const bell=(f,v)=>{const t=T();for(const [m,g,d] of [[1,1,3.5],[2,.35,2],[3,.15,1.2]])tone(f*m,t,d,'sine',v*g)};
+  const bells=()=>{bell([523,659,784][Math.floor(rnd(0,3))],.035);later(bells,rnd(4500,7500))};
+  const choir=()=>{pad([262,330,392],7,.02);later(choir,6800)};
+  const hoof=()=>{const t=T();for(let i=0;i<6;i++){const o=AC.createOscillator(),g=AC.createGain(),t0=t+i*.2+(i%2)*.05;o.type='sine';o.frequency.setValueAtTime(220,t0);o.frequency.exponentialRampToValueAtTime(120,t0+.05);g.gain.setValueAtTime(.025,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.07);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.08)}later(hoof,rnd(7000,11000))};
+  const lute=()=>{const sc=[294,330,392,440,494];let x=T()+.1;for(let i=0;i<5;i++){tone(sc[Math.floor(rnd(0,5))],x,1.2,'triangle',.035);x+=rnd(.3,.5)}later(lute,rnd(6000,9000))};
+  const drum=()=>{const t=T();for(let i=0;i<3;i++){const o=AC.createOscillator(),g=AC.createGain(),t0=t+i*.6;o.type='sine';o.frequency.setValueAtTime(90,t0);o.frequency.exponentialRampToValueAtTime(55,t0+.25);g.gain.setValueAtTime(.07,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+.4);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.45)}later(drum,rnd(5000,8000))};
+  const water=()=>{const t=T();tone(rnd(700,1100),t,.15,'sine',.012);later(water,rnd(500,1800))};
+  const swell=(type,f,vol,per)=>{/* волны: шум с медленным нарастанием */const sN=AC.createBufferSource();sN.buffer=AC._n;sN.loop=true;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=AC.createGain();g.gain.value=vol*.3;
+    const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=1/per;lg.gain.value=vol*.7;l.connect(lg);lg.connect(g.gain);const l2=AC.createGain();l2.gain.value=f*.6;l.connect(l2);l2.connect(fl.frequency);
+    sN.connect(fl);fl.connect(g);g.connect(cur.g);sN.start();l.start();cur.nodes.push(sN,l)};
+  const burst=(f,q,dur,vol,type='bandpass')=>{const t=T(),sN=AC.createBufferSource();sN.buffer=AC._n;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);sN.connect(fl);fl.connect(g);g.connect(cur.g);sN.start(t,rnd(0,2));sN.stop(t+dur+.02)};
+  const bubbles=()=>{const t=T();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';const f=rnd(400,900);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.8,t+.06);g.gain.setValueAtTime(.018,t);g.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(g);g.connect(cur.g);o.start(t);o.stop(t+.1);later(bubbles,rnd(120,600))};
+  const crackle=()=>{burst(rnd(1500,4000),2,rnd(.02,.06),rnd(.08,.2),'highpass');if(Math.random()<.2)burst(rnd(300,700),1,.15,.06);later(crackle,rnd(60,400))};
+  const rain=()=>{burst(rnd(3000,6000),1.5,.03,rnd(.02,.05),'highpass');later(rain,rnd(15,70))};
+  const coins=()=>{const t=T();for(let i=0;i<2+Math.floor(rnd(0,3));i++){const t0=t+i*rnd(.06,.12);tone(rnd(2600,3600),t0,.25,'triangle',.02)}later(coins,rnd(1800,4000))};
+  const gull=()=>{const t=T();for(let i=0;i<2;i++){const t0=t+i*.35,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(1700,t0);o.frequency.exponentialRampToValueAtTime(1100,t0+.3);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.02,t0+.05);g.gain.exponentialRampToValueAtTime(.0001,t0+.32);o.connect(g);g.connect(cur.g);o.start(t0);o.stop(t0+.35)}later(gull,rnd(6000,11000))};
+  const chimes=()=>{tone([1047,1175,1319,1568,1760][Math.floor(rnd(0,5))],T(),2.5,'sine',.015);later(chimes,rnd(700,2200))};
+  const gusli=sc=>()=>{let x=T()+.1;const n=4+Math.floor(rnd(0,4));for(let i=0;i<n;i++){tone(sc[Math.floor(rnd(0,sc.length))],x,1.6,'triangle',.03);x+=rnd(.22,.45)}};
+  const loopM=(fn,a,b)=>{const r=()=>{fn();later(r,rnd(a,b))};r()};
+  const SC={maj:[392,440,494,587,659],min:[440,523,587,659,784],dor:[294,330,392,440,494],hi:[659,784,880,988,1175]};
+  const melodyIn=(sc,mul)=>()=>{let x=T()+.1;const len=4+Math.floor(rnd(0,3));let k=Math.floor(rnd(0,3));for(let i=0;i<len;i++){const d=[.4,.6,.8,1.2][Math.floor(rnd(0,4))];flute(sc[k]*mul,x,d*.95,.045);x+=d;k=Math.max(0,Math.min(sc.length-1,k+[-1,1,1,-2,2][Math.floor(rnd(0,5))]))}};
   const THEMES={
-    forest:()=>{loopNoise('bandpass',500,.7,.22,.06,250);bird();later(bird,700);later(chant,1800)},
-    steppe:()=>{loopNoise('bandpass',900,1.2,.3,.11,500);drone([73.4],.035);later(hoof,1500)},
-    river:()=>{loopNoise('lowpass',520,.8,.35,.4,180);water();later(chant,2500)},
-    church:()=>{loopNoise('lowpass',300,.5,.06);bells();later(choir,600)},
-    battle:()=>{loopNoise('bandpass',700,1,.18,.09,300);drum();later(horn,1200)},
-    calm:()=>{loopNoise('bandpass',450,.7,.15,.05,200);drone([98,147],.012);later(bird,1500)}};
-  const theme=o=>{const t=(o.node.querySelector('.rb')?.textContent||'').toLowerCase()+' '+(o.title||'').toLowerCase();
-    if(/битв|войн|нашеств|осад|поход|опричн|смут|ополчен|куликов|побоищ|рыцар/.test(t))return 'battle';if(/крещ|вер[аыуе]\b|церк|храм|монаст|святы|бог(?!ат)/.test(t))return 'church';
-    if(/лес|славян|племен|деревн|общин|верил|язычес|идол|семь/.test(t))return 'forest';if(/степ|кочев|орд|печенег|половц|хазар|казан|сибир/.test(t))return 'steppe';
-    if(/варяг|скандинав|норманн|ладь|путь|пути|рек|мор[ея]|торг|серебр|волхов|днепр|богатств/.test(t))return 'river';return 'calm'};
+    forest:()=>{loopNoise('bandpass',700,.6,.07,.05,200);bird();later(bird,900);later(()=>loopM(melodyIn(SC.maj,1),9000,14000),1500)},
+    river:()=>{loopNoise('lowpass',900,.6,.12,1.3,350);loopNoise('bandpass',2200,1.5,.03,.9,600);bubbles();later(()=>loopM(gusli(SC.dor),7000,11000),1200)},
+    sea:()=>{swell('lowpass',700,.22,7);later(gull,2500);later(()=>loopM(melodyIn(SC.min,1),11000,16000),4000)},
+    steppe:()=>{loopNoise('bandpass',900,.8,.06,.08,300);later(()=>loopM(gusli(SC.dor),6000,9000),800);later(hoof,4000)},
+    church:()=>{if(CHN>=3)bells();/* колокола на Руси — с XI–XII в.; раньше только пение */later(choir,500)},
+    hearth:()=>{loopNoise('lowpass',400,.5,.04,.03,80);crackle();later(()=>loopM(gusli(SC.maj),8000,12000),1500)},
+    market:()=>{loopNoise('bandpass',1000,.5,.03,.1,200);coins();later(()=>loopM(gusli(SC.hi),5000,8000),700)},
+    north:()=>{loopNoise('bandpass',1400,.9,.05,.07,600);chimes();later(()=>loopM(melodyIn(SC.hi,.5),10000,15000),3000)},
+    rain:()=>{loopNoise('highpass',3500,.4,.03);rain();later(()=>pad([262,330,392],7,.012),800);later(()=>loopM(()=>pad([294,349,440],7,.012),8000,9000),7000)},
+    battle:()=>{loopNoise('bandpass',800,.8,.04,.08,250);drum();later(()=>loopM(melodyIn(SC.min,.75),9000,13000),3000)},
+    calm:()=>{loopNoise('bandpass',700,.6,.05,.05,200);later(bird,800);later(()=>loopM(melodyIn(SC.maj,1.5),9000,14000),2000)}};
+  const CHN=parseInt(String(window.REELS_CH||'ch1').replace(/\D/g,''))||1;
+  const ROT=['forest','river','hearth','rain','sea','north','market'];let lastSep=null;
+  const theme=o=>{const t=(o.node.querySelector('.rb')?.textContent||'').toLowerCase()+' '+(o.title||'').toLowerCase();let th=null;
+    if(/битв|войн|нашеств|осад|поход|опричн|смут|ополчен|куликов|побоищ|рыцар/.test(t))th='battle';
+    else if(/крещ|вер[аыуе]\b|церк|храм|монаст|святы|бог(?!ат)/.test(t))th='church';
+    else if(/мор[еяю]|византи|константинопол|балти|черномор/.test(t))th='sea';
+    else if(/варяг|скандинав|норманн|ладь|путь|пути|рек|волхов|днепр|волг/.test(t))th='river';
+    else if(/торг|серебр|богатств|экономик|рынк|купц|город/.test(t))th='market';
+    else if(/степ|кочев|орд[аы]|печенег|половц|хазар|казан|сибир|ханы/.test(t))th='steppe';
+    else if(/повседнев|семь|быт|жил|дом|язык|общест/.test(t))th='hearth';
+    else if(/новгород|север|литв|швед|ливон/.test(t))th='north';
+    else if(/спор|миф|расслед|помнил|голос|итог|конспект/.test(t))th='rain';
+    else if(/лес|славян|племен|деревн|общин|верил|язычес|идол/.test(t))th='forest';
+    if(!th||th===lastSep){const i=REELS.indexOf(o);let k=i%ROT.length;th=ROT[k];if(th===lastSep)th=ROT[(k+1)%ROT.length]}
+    if(th==='church'&&CHN<2)th='forest';/* до крещения — без церковных звуков */
+    lastSep=th;return th};
+  /* акценты «динь-дзинь»: короткие, звонкие, у каждой сцены свои */
+  const pl=(f,t,d,v,type='triangle')=>{const o=AC.createOscillator(),gg=AC.createGain();o.type=type;o.frequency.value=f;gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v,t+.005);gg.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gg);gg.connect(bus);o.start(t);o.stop(t+d+.05)};
+  const arp=(fs,step,d,v,type)=>{const t=T()+.05;fs.forEach((f,i)=>{pl(f,t+i*step,d,v,type);pl(f*2,t+i*step,d*.6,v*.25,'sine')})};
+  const STING={
+    forest:()=>{arp([784,988,1175],.11,1.6,.09,'sine')},
+    river:()=>{arp([587,659,784,880,988,1175],.06,1.4,.07)},
+    sea:()=>{arp([440,659,880,1319],.13,2,.08,'sine')},
+    steppe:()=>{arp([294,440,587,740],.04,1.5,.09)},
+    church:()=>{if(CHN>=3){pl(523,T(),3.5,.1,'sine');pl(1046,T(),2,.035,'sine');pl(1568,T(),1.2,.02,'sine')}else arp([392,494,587],.0,3,.06,'sine')},
+    hearth:()=>{arp([523,659],.18,1.4,.09)},
+    market:()=>{arp([1319,1568,1760,2093],.05,.7,.06)},
+    north:()=>{arp([1319,1175,988,880,1047],.09,2.2,.06,'sine')},
+    rain:()=>{arp([1568,1175,1397,1047],.14,1.2,.05,'sine')},
+    battle:()=>{pl(80,T(),.5,.25,'sine');arp([392,523,659],.12,1.3,.08)},
+    calm:()=>{arp([659,784,988],.1,1.5,.08,'sine')}};
   const fadeOut=()=>{if(!cur)return;const c=cur;cur=null;timers.forEach(clearTimeout);timers=[];const t=T();c.g.gain.cancelScheduledValues(t);c.g.gain.setValueAtTime(c.g.gain.value,t);c.g.gain.linearRampToValueAtTime(0,t+1.2);setTimeout(()=>{c.nodes.forEach(n=>{try{n.stop()}catch(_){}});c.g.disconnect()},1400);curTheme=null};
   function enter(o){if(!o)return;const sep=o.kind==='title'||o.kind==='cover';if(!sep||!on()){fadeOut();return}if(!AC)return;if(AC.state==='suspended')AC.resume();
     const th=theme(o);if(cur&&curTheme===th)return;fadeOut();const g=AC.createGain();g.gain.value=0;g.connect(bus);cur={g,nodes:[]};curTheme=th;bus.gain.value=1;
-    THEMES[th]();g.gain.linearRampToValueAtTime(.9,T()+1.8)}
+    const t0=T();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.55,t0+1.2);g.gain.setValueAtTime(.55,t0+3.5);g.gain.linearRampToValueAtTime(0,t0+8);
+    STING[th]();/* звонкий акцент — сразу, мимо огибающей фона */
+    THEMES[th]();setTimeout(()=>{if(cur&&cur.g===g){timers.forEach(clearTimeout);timers=[];const c=cur;cur=null;setTimeout(()=>{c.nodes.forEach(n=>{try{n.stop()}catch(_){}});c.g.disconnect()},300)}},8200)}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)fadeOut();else if(REELS[curI])enter(REELS[curI])});
   const paintBtn=()=>document.querySelectorAll('.rsnd').forEach(x=>{x.classList.toggle('off',!on());x.setAttribute('aria-label',on()?'Выключить звук':'Включить звук')});
   feed.addEventListener('click',e=>{const b=e.target.closest('.rsnd');if(!b)return;e.stopPropagation();PREF.snd=on()?'off':'on';try{localStorage.setItem(PK,JSON.stringify(PREF))}catch(_){}
