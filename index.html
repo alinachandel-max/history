@@ -11,7 +11,7 @@
 /* айдентика «охра»: червлень (только логотип), чернила; серый фон и серые тексты */
 :root{
   color-scheme:light;
-  --red:#C8401A;--ink:#2A1510;
+  --red:#C8401A;--ink:#2A1510;--btn:#000;
   --bg:#FFFFFF;              /* белый фон */
   --card:#F4F4F2;            /* светло-серые блоки на белом */
   --chip:#F1F1EF;
@@ -47,8 +47,8 @@ main{padding:28px 0 96px}
 .track{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
 .fill{height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .5s ease}
 .pcap{margin-top:10px;font:500 14px/1.4 Manrope,sans-serif;color:var(--ink-2)}
-.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:700 14px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .15s}
-.btn:hover{background:#43261E}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:999px;background:var(--btn);color:#fff;text-decoration:none;font:700 14px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .15s}
+.btn:hover{background:#2b2b2b}
 
 /* строка: карта */
 .row{display:flex;align-items:center;gap:20px;margin-top:var(--gap);background:var(--card);border-radius:var(--r);padding:18px 24px 18px 18px;text-decoration:none}
@@ -138,7 +138,7 @@ a.tile:hover .pic img{transform:scale(1.04)}
 .sheet .mini{padding:0 0 22px;margin:0}
 .sheet .facts{margin:-10px 0 26px;font:600 14px/1.4 Manrope,sans-serif;color:var(--ink-2)}
 .sheet .more{list-style:none;margin:8px 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.sheet .more li{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #E8E8E6;font:500 15px/1.2 Manrope,sans-serif;color:#000}
+.sheet .more li{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:999px;background:#000;font:500 15px/1.2 Manrope,sans-serif;color:#fff}
 .sheet .more li img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--chip)}
 .sheet .btn{width:100%}
 body.lock{overflow:hidden}
