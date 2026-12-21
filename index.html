@@ -6,55 +6,213 @@
 <meta name="robots" content="noindex">
 <title>История России</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Literata:opsz,wght@7..72,400;7..72,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
+/* айдентика «охра»: червлень, чернила, синь, бумага */
+:root{
+  color-scheme:light;
+  --red:#C8401A;--ink:#2A1510;--blue:#1F3D8C;--paper:#EFE8DD;
+  --card:#F8F4EE;            /* светлая бумага для карточек */
+  --ink-2:rgba(42,21,16,.66);/* второстепенный текст */
+  --ink-3:rgba(42,21,16,.46);
+  --line:rgba(42,21,16,.10);
+  --gap:20px;--r:20px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#111;font:17px/1.6 Literata,Georgia,serif}
-main{max-width:640px;margin:0 auto;padding:56px 20px 80px}
-h1{font:400 44px/1.05 'Ruslan Display',Literata,serif;margin:0 0 12px}
-.sub{color:#555;margin:0 0 36px}
-.go{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font:700 15px Manrope,sans-serif;margin:0 0 36px}
-.go[hidden]{display:none}
-ol{list-style:none;margin:0;padding:0;border-top:1px solid #e3e3e3}
-li a{display:flex;gap:16px;align-items:baseline;padding:18px 4px;border-bottom:1px solid #e3e3e3;color:#111;text-decoration:none}
-li a:hover{background:#f5f5f5}
-.n{font:700 14px Manrope,sans-serif;color:#737373;min-width:22px}
-.t{font:600 19px/1.3 Literata,serif}
-#top{display:flex;justify-content:flex-end;padding:12px 20px 0;max-width:640px;margin:0 auto}
-#authB{background:none;border:0;min-height:40px;padding:0 10px;font:700 14px Manrope,sans-serif;color:#555;border-radius:8px;cursor:pointer}
-#authB:hover{color:#111;background:#f4f4f4}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Literata,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* верхняя панель */
+#top{max-width:1200px;margin:0 auto;padding:20px 32px 0;display:flex;align-items:center;gap:8px}
+.logo{font:400 30px/1 'Ruslan Display',serif;color:var(--red);text-decoration:none;margin-right:auto;padding:4px 0}
+.tl{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;font:600 15px Manrope,sans-serif;color:var(--ink);text-decoration:none}
+.tl:hover{background:rgba(42,21,16,.06)}
+#authB{background:none;border:0;min-height:40px;padding:0 12px;font:600 15px Manrope,sans-serif;color:var(--ink);border-radius:10px;cursor:pointer}
+#authB:hover{background:rgba(42,21,16,.06)}
 #openC{display:none}
+
+main{padding:28px 0 96px}
+
+/* главная карточка: курс и прогресс */
+.hero{background:var(--card);border-radius:var(--r);padding:40px 44px 44px}
+.eyebrow{font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.hero h1{font:400 52px/1.02 'Ruslan Display',serif;margin:0 0 14px;letter-spacing:.005em}
+.hero .lead{max-width:560px;color:var(--ink-2);margin:0 0 36px;font-size:17px}
+.prog{display:flex;align-items:center;gap:40px}
+.pbar{flex:1;min-width:0}
+.track{height:8px;border-radius:99px;background:rgba(42,21,16,.09);overflow:hidden}
+.fill{height:100%;width:0;background:var(--red);border-radius:99px;transition:width .5s ease}
+.pcap{margin-top:10px;font:500 14px/1.4 Manrope,sans-serif;color:var(--ink-2)}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;border-radius:999px;background:var(--red);color:var(--paper);text-decoration:none;font:700 14px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .15s}
+.btn:hover{background:#B23814}
+
+/* строка: карта */
+.row{display:flex;align-items:center;gap:20px;margin-top:var(--gap);background:var(--card);border-radius:var(--r);padding:18px 24px 18px 18px;text-decoration:none}
+.row img{flex:none;width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--paper)}
+.row .rt{flex:1;min-width:0}
+.row b{display:block;font:700 17px/1.3 Manrope,sans-serif}
+.row span{display:block;margin-top:2px;font:500 15px/1.4 Manrope,sans-serif;color:var(--ink-2)}
+.row .ghost{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:rgba(42,21,16,.07);font:700 14px Manrope,sans-serif;color:var(--ink)}
+.row:hover .ghost{background:rgba(42,21,16,.12)}
+
+/* сетка частей */
+h2{font:400 34px/1.1 'Ruslan Display',serif;margin:64px 0 24px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.tile{height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .2s ease}
+a.tile:hover{transform:translateY(-3px)}
+a.tile:hover .pic img{transform:scale(1.03)}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.tx{flex:1;display:flex;flex-direction:column;padding:18px 18px 20px}
+.no{font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.tt{font:400 21px/1.12 'Ruslan Display',serif;margin:10px 0 0}
+.ts{font:400 15px/1.45 Literata,serif;color:var(--ink-2);margin:8px 0 0}
+.st{margin-top:auto;padding-top:18px;font:600 13px/1.3 Manrope,sans-serif;color:var(--ink-3)}
+.st .mini{height:4px;border-radius:99px;background:rgba(42,21,16,.09);overflow:hidden;margin-bottom:8px}
+.st .mini i{display:block;height:100%;background:var(--red);border-radius:99px}
+.tile.cur .st{color:var(--red)}
+.tile.soon{background:transparent;box-shadow:inset 0 0 0 0 transparent}
+.tile.soon .pic{background:rgba(42,21,16,.06);display:flex;align-items:center;justify-content:center}
+.tile.soon .pic b{font:400 44px/1 'Ruslan Display',serif;color:rgba(42,21,16,.18)}
+.tile.soon .no{color:var(--ink-3)}
+.tile.soon .tt{color:var(--ink-3)}
+.credit{margin:40px 0 0;font:500 13px/1.6 Manrope,sans-serif;color:var(--ink-3);max-width:760px}
+
+/* планшет */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* телефон */
+@media (max-width:640px){
+  :root{--gap:12px;--r:18px}
+  .wrap{padding:0 16px}
+  #top{padding:10px 12px 0 16px}
+  .logo{font-size:26px}
+  .tl{padding:0 10px}
+  main{padding:16px 0 64px}
+  .hero{padding:26px 22px 24px}
+  .eyebrow{font-size:11px;margin-bottom:12px}
+  .hero h1{font-size:30px;margin-bottom:12px}
+  .hero .lead{font-size:16px;margin-bottom:26px}
+  .prog{flex-direction:column;align-items:stretch;gap:22px}
+  .btn{width:100%;height:54px;padding:0 20px}
+  .row{padding:14px 16px 14px 14px;gap:14px}
+  .row img{width:60px;height:60px;border-radius:10px}
+  .row b{font-size:16px}
+  .row span{font-size:14px}
+  .row .ghost{display:none}
+  h2{font-size:26px;margin:44px 0 16px}
+  .pic{aspect-ratio:1/1}
+  .tx{padding:12px 12px 16px}
+  .no{font-size:11px;letter-spacing:.06em}
+  .tt{font-size:15px;line-height:1.18;margin-top:7px;overflow-wrap:break-word}
+
+  .ts{display:none}
+  .st{padding-top:12px;font-size:12px}
+  .tile.soon .pic b{font-size:30px}
+  .credit{font-size:12px;margin-top:28px}
+}
+/* самое длинное слово («раздробленность») помещается в половину экрана */
+@media (max-width:420px){.tt{font-size:min(15px,calc((50vw - 46px) / 10.6))}}
+@media (max-width:370px){.no{font-size:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#EFE8DD">
 </head>
 <body>
-<div id="top"><span id="openC"></span></div>
-<main>
-<h1>История России</h1>
-<p class="sub">От славян до Смутного времени. Заметки, тесты и место чтения сохраняются после входа.</p>
-<a class="go" id="go" hidden>Продолжить чтение</a>
-<ol>
-<li><a href="rusmap.html"><span class="n">↗</span><span class="t">Карта: земли до Руси</span></a></li>
-<li><a href="ch1.html"><span class="n">1</span><span class="t">До Руси: степь, славяне, Византия, варяги</span></a></li>
-<li><a href="ch2.html"><span class="n">2</span><span class="t">Киевская Русь и крещение</span></a></li>
-<li><a href="ch3.html"><span class="n">3</span><span class="t">Раздробленность: Новгород, Галич, Владимир</span></a></li>
-<li><a href="ch4.html"><span class="n">4</span><span class="t">Орда и Великое княжество Литовское</span></a></li>
-<li><a href="ch5.html"><span class="n">5</span><span class="t">Возвышение Москвы, Иван III</span></a></li>
-<li><a href="ch6.html"><span class="n">6</span><span class="t">Иван Грозный, Казань, Сибирь</span></a></li>
-<li><a href="ch7.html"><span class="n">7</span><span class="t">Смутное время</span></a></li>
-</ol>
+<header id="top">
+  <a class="logo" href="./" aria-label="охра — на главную">охра</a>
+  <a class="tl" href="rusmap.html">Карта</a>
+  <span id="openC"></span>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="ttl">
+    <p class="eyebrow">Учебник · части I–VII</p>
+    <h1 id="ttl">история россии</h1>
+    <p class="lead">От славян до Смутного времени. Заметки, тесты и место чтения сохраняются после входа.</p>
+    <div class="prog">
+      <div class="pbar">
+        <div class="track" role="progressbar" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
+        <div class="pcap" id="pcap">Вы ещё не начали читать</div>
+      </div>
+      <a class="btn" id="go" href="ch1.html">Начать читать</a>
+    </div>
+  </section>
+
+  <a class="row" href="rusmap.html">
+    <img src="img/rusmap_thumb.jpg" alt="">
+    <div class="rt"><b>Карта: земли до Руси</b><span>Интерактивная карта к первой части</span></div>
+    <span class="ghost">Открыть карту</span>
+  </a>
+
+  <h2>части учебника</h2>
+  <ol class="grid" id="grid"></ol>
+
+  <p class="credit">Иллюстрации: Н. Рерих «Заморские гости» (1901); мозаика «Богоматерь Оранта», София Киевская (1040-е); В. Васнецов «После побоища Игоря Святославича с половцами» (1880); Куликовская битва, миниатюра XVII века; А. Васнецов «Московский Кремль при Иване III» (1921); В. Васнецов «Царь Иван Васильевич Грозный» (1897); Ш. Богушович «Битва при Клушине» (ок. 1620).</p>
 </main>
+
 <script>
-function showGo(n){var g=document.getElementById('go');g.href='ch'+n+'.html';g.textContent='Продолжить: глава '+n;g.hidden=false}
-try{var c=localStorage.getItem('lastCh');if(c&&/^ch\d+\.html$/.test(c))showGo(c.match(/\d+/)[0])}catch(e){}
+/* части учебника: ссылки и полные названия сохранены из прежней главной */
+var PARTS=[
+  {n:1,r:'I',  d:'VI век – 882', t:'до руси',          s:'Степь, славяне, Византия, варяги', f:'До Руси: степь, славяне, Византия, варяги', img:'roerich_guests', sec:23,k:'hist-book-ch1'},
+  {n:2,r:'II', d:'882–1132',     t:'киевская русь',    s:'Князья, крещение, Ярослав Мудрый', f:'Киевская Русь и крещение', img:'sophia_kyiv_oranta', pos:'50% 18%', sec:17,k:'hist-book-ch2'},
+  {n:3,r:'III',d:'1132–1237',    t:'раздробленность',  s:'Новгород, Галич, Владимир', f:'Раздробленность: Новгород, Галич, Владимир', img:'vasnetsov_igor', sec:17,k:'hist-book-ch3'},
+  {n:4,r:'IV', d:'1237–1430',    t:'орда и литва',     s:'Золотая Орда и Великое княжество Литовское', f:'Орда и Великое княжество Литовское', img:'kulikovo_minia', pos:'50% 30%', sec:17,k:'hist-book-ch4'},
+  {n:5,r:'V',  d:'1425–1533',    t:'возвышение москвы',s:'Иван III, Угра, Третий Рим', f:'Возвышение Москвы, Иван III', img:'vasnetsov_kremlin_ivan3', sec:17,k:'hist-book-ch5'},
+  {n:6,r:'VI', d:'1533–1584',    t:'иван грозный',     s:'Казань, опричнина, Сибирь', f:'Иван Грозный, Казань, Сибирь', img:'vasnetsov_ivan4', pos:'50% 20%', sec:17,k:'hist-book-ch6'},
+  {n:7,r:'VII',d:'1598–1618',    t:'смута',            s:'Самозванцы, ополчение, новая династия', f:'Смутное время', img:'klushino', sec:17,k:'hist-book-v1'}
+];
+var READ={},CUR=null;
+function localRead(p){try{var r=JSON.parse(localStorage.getItem(p.k)||'null');return r&&r.read?Object.keys(r.read).length:0}catch(e){return 0}}
+PARTS.forEach(function(p){READ[p.n]=localRead(p)});
+try{var c=localStorage.getItem('lastCh');if(c&&/^ch\d+\.html$/.test(c))CUR=+c.match(/\d+/)[0]}catch(e){}
+
+function render(){
+  var g=document.getElementById('grid'),h='',tot=0,done=0;
+  PARTS.forEach(function(p){
+    var r=Math.min(READ[p.n]||0,p.sec),pc=Math.round(r/p.sec*100);tot+=p.sec;done+=r;
+    var cur=CUR===p.n, st;
+    if(pc>=100) st='Прочитано';
+    else if(cur) st='<div class="mini"><i style="width:'+Math.max(pc,4)+'%"></i></div>Вы читаете'+(pc?' · '+pc+'%':'');
+    else if(pc>0) st='<div class="mini"><i style="width:'+pc+'%"></i></div>Прочитано '+pc+'%';
+    else st='';
+    h+='<li><a class="tile'+(cur?' cur':'')+'" href="ch'+p.n+'.html" aria-label="Часть '+p.n+'. '+p.f+'">'
+      +'<div class="pic"><img src="img/'+p.img+'.jpg" alt="" loading="'+(p.n<5?'eager':'lazy')+'"'+(p.pos?' style="object-position:'+p.pos+'"':'')+'></div>'
+      +'<div class="tx"><span class="no">Часть '+p.r+' · '+p.d+'</span>'
+      +'<span class="tt">'+p.t+'</span><span class="ts">'+p.s+'</span>'
+      +(st?'<div class="st">'+st+'</div>':'')+'</div></a></li>';
+  });
+  h+='<li><div class="tile soon" aria-label="Части с восьмой по четырнадцатую готовятся"><div class="pic"><b>VIII–XIV</b></div>'
+    +'<div class="tx"><span class="no">Части VIII–XIV</span><span class="tt">готовятся</span></div></div></li>';
+  g.innerHTML=h;
+
+  var pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('fill').style.width=pct+'%';
+  document.querySelector('.track').setAttribute('aria-valuenow',pct);
+  var cap=document.getElementById('pcap'),go=document.getElementById('go');
+  if(CUR){go.href='ch'+CUR+'.html';go.textContent='Продолжить: часть '+PARTS[CUR-1].r;}
+  else {go.href='ch1.html';go.textContent='Начать читать';}
+  if(done>0) cap.textContent='Прочитано '+pct+'% учебника'+(CUR?' · сейчас: '+PARTS[CUR-1].f.split(':')[0]:'');
+  else if(CUR) cap.textContent='Сейчас: '+PARTS[CUR-1].f.split(':')[0];
+  else cap.textContent='Вы ещё не начали читать';
+}
+render();
 </script>
 <script src="config.js?v=9"></script>
 <script src="supabase.js?v=9"></script>
 <script src="sb.js?v=9"></script>
 <script>
+/* после входа: последнее место чтения и прогресс из аккаунта */
 (async()=>{try{const u=await window.claude.use('user'),db=await window.claude.use('db');if(!u||!db)return;
-const d=await db.doc('data/users/'+(await u.id())+'/last').get();if(d.exists){const ch=String(d.data().ch||'');if(/^\d+$/.test(ch)){showGo(ch);try{localStorage.setItem('lastCh','ch'+ch+'.html')}catch(e){}}}}catch(e){}})();
+const uid=await u.id();
+const d=await db.doc('data/users/'+uid+'/last').get();
+if(d.exists){const ch=String(d.data().ch||'');if(/^\d+$/.test(ch)&&PARTS[+ch-1]){CUR=+ch;try{localStorage.setItem('lastCh','ch'+ch+'.html')}catch(e){}}}
+await Promise.all(PARTS.map(async p=>{try{const s=await db.doc('data/users/'+uid+'/state_'+(p.n===7?'smuta':'ch'+p.n)).get();
+  if(s.exists&&s.data().read){READ[p.n]=Math.max(READ[p.n]||0,Object.keys(s.data().read).length)}}catch(e){}}));
+render();}catch(e){}})();
 </script>
 </body>
 </html>
