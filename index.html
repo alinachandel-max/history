@@ -138,7 +138,12 @@ a.tile:hover .pic img{transform:scale(1.04)}
 .sheet .mini{padding:0 0 22px;margin:0}
 .sheet .facts{margin:-10px 0 26px;font:600 14px/1.4 Manrope,sans-serif;color:var(--ink-2)}
 .sheet .more{list-style:none;margin:8px 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.sheet .more li{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:999px;background:#000;font:500 15px/1.2 Manrope,sans-serif;color:#fff}
+.sheet .more li{display:inline-flex;align-items:center;gap:10px;padding:4px 16px 4px 4px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #E8E8E6;font:500 15px/1.2 Manrope,sans-serif;color:#000}
+.sheet .more li.hid{display:none}
+.sheet .more.all li.hid{display:inline-flex}
+.sheet .more li.all{padding:0}
+.sheet .more li.all button{height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--chip);font:600 15px/1 Manrope,sans-serif;color:#000;cursor:pointer}
+.sheet .more.all li.all{display:none}
 .sheet .more li img{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--chip)}
 .sheet .btn{width:100%}
 body.lock{overflow:hidden}
@@ -176,7 +181,6 @@ body.lock{overflow:hidden}
     <div class="prog">
       <div class="pbar">
         <div class="track" role="progressbar" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
-        <div class="pcap" id="pcap">Вы ещё не начали читать</div>
       </div>
       <a class="btn" id="go" href="ch1.html">Начать читать</a>
     </div>
@@ -248,12 +252,10 @@ function render(){
   var pct=tot?Math.round(done/tot*100):0;
   document.getElementById('fill').style.width=pct+'%';
   document.querySelector('.track').setAttribute('aria-valuenow',pct);
-  var cap=document.getElementById('pcap'),go=document.getElementById('go');
+  var go=document.getElementById('go');
+  document.querySelector('.pbar').style.display=done>0?'':'none';
   if(CUR){go.href='ch'+CUR+'.html';go.textContent='Продолжить: часть '+PARTS[CUR-1].r;}
   else {go.href='ch1.html';go.textContent='Начать читать';}
-  if(done>0) cap.textContent='Прочитано '+pct+'% учебника'+(CUR?' · сейчас: '+PARTS[CUR-1].f.split(':')[0]:'');
-  else if(CUR) cap.textContent='Сейчас: '+PARTS[CUR-1].f.split(':')[0];
-  else cap.textContent='Вы ещё не начали читать';
 }
 render();
 
@@ -277,7 +279,10 @@ function openPart(n){
   document.getElementById('shT').textContent=p.t;
   document.getElementById('shL').textContent=it.lead;
   document.getElementById('shF').textContent='≈ '+it.min+' мин чтения · 4 акта и '+it.more.length+' разделов'+(it.map?' · карта':'')+(it.test?' · тест':'');
-  document.getElementById('shM').innerHTML=it.more.map(function(t){return '<li><img src="img/home/ic/'+t[1]+'.jpg" alt="" loading="lazy">'+t[0]+'</li>'}).join('');
+  var mEl=document.getElementById('shM');mEl.classList.remove('all');
+  mEl.innerHTML=it.more.map(function(t,i){return '<li'+(i>=5?' class="hid"':'')+'><img src="img/home/ic/'+t[1]+'.jpg" alt="" loading="lazy">'+t[0]+'</li>'}).join('')
+    +(it.more.length>5?'<li class="all"><button type="button">Показать все · '+it.more.length+'</button></li>':'');
+  var ab=mEl.querySelector('.all button');if(ab)ab.onclick=function(){mEl.classList.add('all')};
   document.getElementById('shA').innerHTML=it.acts.map(function(a,i){return '<li><span>'+(i+1)+'</span>'+a[1]+'</li>'}).join('');
   document.getElementById('shP').innerHTML=pc>0?'<div class="mini" title="Прочитано '+pc+'%"><span><i style="width:'+pc+'%"></i></span></div>':'';
   var go=document.getElementById('shGo');go.href='ch'+n+'.html';
