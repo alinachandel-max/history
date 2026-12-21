@@ -67,6 +67,16 @@ a.tile:hover .pic img{transform:scale(1.04)}
 /* иллюстрации эпох: один приём — тонирование в чернилах и плотное кадрирование */
 .pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:#E8E6E2}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+/* цветные и тонированные кадры в шахматном порядке */
+.pic img.c{display:none}
+@media (min-width:1001px){
+  .grid li:nth-child(8n+1) .pic img.c,.grid li:nth-child(8n+3) .pic img.c,.grid li:nth-child(8n+6) .pic img.c{display:block}
+  .grid li:nth-child(8n+1) .pic img.g,.grid li:nth-child(8n+3) .pic img.g,.grid li:nth-child(8n+6) .pic img.g{display:none}
+}
+@media (max-width:1000px){
+  .grid li:nth-child(4n+2) .pic img.c,.grid li:nth-child(4n+3) .pic img.c{display:block}
+  .grid li:nth-child(4n+2) .pic img.g,.grid li:nth-child(4n+3) .pic img.g{display:none}
+}
 .tx{flex:1;display:flex;flex-direction:column;padding:18px 18px 20px}
 .no{font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .tt{font:400 21px/1.12 'Ruslan Display',serif;margin:10px 0 0}
@@ -210,7 +220,7 @@ body.lock{overflow:hidden}
 var PARTS=[
   {n:1,r:'I',  d:'VI век – 882', t:'до руси',          s:'Степь, славяне, Византия, варяги', f:'До Руси: степь, славяне, Византия, варяги', img:'home/p1', mp:'50% 45%', alt:'Н. Рерих. «Заморские гости», 1901, фрагмент', sec:23,k:'hist-book-ch1'},
   {n:2,r:'II', d:'882–1132',     t:'киевская русь',    s:'Князья, крещение, Ярослав Мудрый', f:'Киевская Русь и крещение', img:'home/p2', mp:'50% 12%', alt:'Богоматерь Оранта, мозаика Софии Киевской, 1040-е, фрагмент', sec:17,k:'hist-book-ch2'},
-  {n:3,r:'III',d:'1132–1237',    t:'раздробленность',  s:'Новгород, Галич, Владимир', f:'Раздробленность: Новгород, Галич, Владимир', img:'home/p3', mp:'50% 40%', alt:'А. Рябушкин. «Новгородское вече», фрагмент', sec:17,k:'hist-book-ch3'},
+  {n:3,r:'III',d:'1132–1237',    t:'раздробленность',  s:'Новгород, Галич, Владимир', f:'Раздробленность: Новгород, Галич, Владимир', img:'home/p3', mp:'50% 40%', alt:'В. Васнецов. «После побоища Игоря Святославича с половцами», 1880, фрагмент', sec:17,k:'hist-book-ch3'},
   {n:4,r:'IV', d:'1237–1430',    t:'орда и литва',     s:'Золотая Орда и Великое княжество Литовское', f:'Орда и Великое княжество Литовское', img:'home/p4', mp:'50% 35%', alt:'Куликовская битва, миниатюра XVII века, фрагмент', sec:17,k:'hist-book-ch4'},
   {n:5,r:'V',  d:'1425–1533',    t:'возвышение москвы',s:'Иван III, Угра, Третий Рим', f:'Возвышение Москвы, Иван III', img:'home/p5', mp:'50% 30%', alt:'Иван III, гравюра из книги А. Теве, 1584', sec:17,k:'hist-book-ch5'},
   {n:6,r:'VI', d:'1533–1584',    t:'иван грозный',     s:'Казань, опричнина, Сибирь', f:'Иван Грозный, Казань, Сибирь', img:'home/p6', mp:'50% 40%', alt:'Иван Грозный, парсуна, фрагмент', sec:17,k:'hist-book-ch6'},
@@ -227,7 +237,7 @@ function render(){
     var r=Math.min(READ[p.n]||0,p.sec),pc=Math.round(r/p.sec*100);tot+=p.sec;done+=r;
     var st=pc>0?'<div class="mini" title="Прочитано '+pc+'%"><span><i style="width:'+pc+'%"></i></span></div>':'';
     h+='<li><a class="tile" href="ch'+p.n+'.html" aria-label="Часть '+p.n+'. '+p.f+'">'
-      +'<div class="pic"><img src="img/'+p.img+'.jpg" alt="'+p.alt+'" loading="'+(p.n<5?'eager':'lazy')+'"></div>'
+      +'<div class="pic"><img class="c" src="img/'+p.img+'c.jpg" alt="'+p.alt+'" loading="'+(p.n<5?'eager':'lazy')+'"><img class="g" src="img/'+p.img+'.jpg" alt="'+p.alt+'" loading="'+(p.n<5?'eager':'lazy')+'"></div>'
       +'<div class="tx"><span class="no">Часть '+p.r+' · '+p.d+'</span>'
       +'<span class="tt">'+p.t+'</span><span class="ts">'+p.s+'</span>'
       +st+'</div></a></li>';
@@ -253,7 +263,7 @@ var INTRO={"1": {"lead": "Эта история начинается там, г�
 var sheet=document.getElementById('sheet'),lastFocus=null;
 function openPart(n){
   var p=PARTS[n-1],it=INTRO[n],r=Math.min(READ[n]||0,p.sec),pc=Math.round(r/p.sec*100);
-  document.getElementById('shI').src='img/'+p.img+'.jpg';document.getElementById('shI').style.objectPosition=p.mp;document.getElementById('shI').alt=p.alt;
+  document.getElementById('shI').src='img/'+p.img+'c.jpg';document.getElementById('shI').style.objectPosition=p.mp;document.getElementById('shI').alt=p.alt;
   document.getElementById('shN').textContent='Часть '+p.r+' · '+p.d;
   document.getElementById('shT').textContent=p.t;
   document.getElementById('shL').textContent=it.lead;
