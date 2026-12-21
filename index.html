@@ -210,7 +210,6 @@ body.lock{overflow:hidden}
       <p class="facts" id="shF"></p>
       <p class="ah">Содержание</p>
       <ol id="shA"></ol>
-      <p class="th" id="shTh"></p>
       <p class="ah">Дополнительные материалы</p>
       <ul class="more" id="shM"></ul>
       <div id="shP"></div>
@@ -282,8 +281,7 @@ function openPart(n){
   document.getElementById('shN').textContent='Часть '+p.r+' · '+p.d;
   document.getElementById('shT').textContent=p.t;
   document.getElementById('shL').textContent=it.lead;
-  document.getElementById('shF').textContent='≈ '+it.min+' мин чтения · 4 акта'+(it.test?' и тест':'')+' · '+it.themes.length+' '+pl(it.themes.length,'тематическая глава','тематические главы','тематических глав')+' · '+it.mat.length+' '+pl(it.mat.length,'материал','материала','материалов');
-  document.getElementById('shTh').innerHTML='<span>Темы</span>'+it.themes.join(' · ');
+  document.getElementById('shF').textContent='≈ '+it.min+' мин чтения · 4 акта'+(it.test?' и тест':'')+' · '+it.mat.length+' '+pl(it.mat.length,'материал','материала','материалов');
   var mEl=document.getElementById('shM');mEl.classList.remove('all');
   mEl.innerHTML=it.mat.map(function(t,i){return '<li'+(i>=5?' class="hid"':'')+'><img src="img/home/ic/'+t[1]+'.jpg" alt="" loading="lazy">'+t[0]+'</li>'}).join('')
     +(it.mat.length>5?'<li class="all"><button type="button">Показать все · '+it.mat.length+'</button></li>':'');
