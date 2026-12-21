@@ -115,9 +115,40 @@ a.tile:hover .pic img{transform:scale(1.04)}
 /* самое длинное слово («раздробленность») помещается в половину экрана */
 @media (max-width:420px){.tt{font-size:min(15px,calc((50vw - 46px) / 10.6))}}
 @media (max-width:370px){.no{font-size:10px}}
+/* окно части: короткое введение */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden}
+.sheet.open{visibility:visible}
+.sheet .bd{position:absolute;inset:0;background:rgba(20,16,14,.42);opacity:0;transition:opacity .2s ease}
+.sheet.open .bd{opacity:1}
+.sheet .box{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border-radius:24px;display:grid;grid-template-columns:340px 1fr;opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .25s ease}
+.sheet.open .box{opacity:1;transform:none}
+.sheet .im{background:#E8E6E2;min-height:100%}
+.sheet .im img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.sheet .bx{padding:36px 40px 36px}
+.sheet .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:400 22px/1 Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sheet .x:hover{background:var(--bg)}
+.sheet .no{display:block}
+.sheet h3{font:400 34px/1.05 'Ruslan Display',serif;margin:12px 0 16px}
+.sheet .ld{font:400 17px/1.6 Literata,serif;color:var(--ink);margin:0 0 28px}
+.sheet .ah{font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+.sheet ol{list-style:none;margin:0 0 30px;padding:0}
+.sheet ol li{display:flex;gap:14px;align-items:baseline;padding:9px 0;font:600 16px/1.35 Manrope,sans-serif;color:var(--ink)}
+.sheet ol span{flex:none;width:22px;font:600 13px Manrope,sans-serif;color:var(--ink-3)}
+.sheet .mini{padding:0 0 22px;margin:0}
+.sheet .btn{width:100%}
+body.lock{overflow:hidden}
+@media (max-width:760px){
+  .sheet{align-items:flex-end;padding:0}
+  .sheet .box{grid-template-columns:1fr;width:100%;max-height:92vh;border-radius:22px 22px 0 0;transform:translateY(40px)}
+  .sheet .im img{aspect-ratio:16/11}
+  .sheet .bx{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+  .sheet h3{font-size:28px;margin:10px 0 12px}
+  .sheet .ld{font-size:16px;margin-bottom:22px}
+  .sheet ol{margin-bottom:22px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#EFE8DD">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#F1F1F0">
 </head>
 <body>
 <header id="top">
@@ -151,16 +182,33 @@ a.tile:hover .pic img{transform:scale(1.04)}
 
 </main>
 
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
+  <div class="bd" data-close></div>
+  <div class="box">
+    <div class="im"><img id="shI" alt=""></div>
+    <div class="bx">
+      <span class="no" id="shN"></span>
+      <h3 id="shT"></h3>
+      <p class="ld" id="shL"></p>
+      <p class="ah">В этой части</p>
+      <ol id="shA"></ol>
+      <div id="shP"></div>
+      <a class="btn" id="shGo" href="#">Читать</a>
+    </div>
+    <button class="x" type="button" data-close aria-label="Закрыть">✕</button>
+  </div>
+</div>
+
 <script>
 /* части учебника: ссылки и полные названия сохранены из прежней главной */
 var PARTS=[
-  {n:1,r:'I',  d:'VI век – 882', t:'до руси',          s:'Степь, славяне, Византия, варяги', f:'До Руси: степь, славяне, Византия, варяги', img:'home/p1', alt:'Н. Рерих. «Заморские гости», 1901, фрагмент', sec:23,k:'hist-book-ch1'},
-  {n:2,r:'II', d:'882–1132',     t:'киевская русь',    s:'Князья, крещение, Ярослав Мудрый', f:'Киевская Русь и крещение', img:'home/p2', alt:'Богоматерь Оранта, мозаика Софии Киевской, 1040-е, фрагмент', sec:17,k:'hist-book-ch2'},
-  {n:3,r:'III',d:'1132–1237',    t:'раздробленность',  s:'Новгород, Галич, Владимир', f:'Раздробленность: Новгород, Галич, Владимир', img:'home/p3', alt:'А. Рябушкин. «Новгородское вече», фрагмент', sec:17,k:'hist-book-ch3'},
-  {n:4,r:'IV', d:'1237–1430',    t:'орда и литва',     s:'Золотая Орда и Великое княжество Литовское', f:'Орда и Великое княжество Литовское', img:'home/p4', alt:'Куликовская битва, миниатюра XVII века, фрагмент', sec:17,k:'hist-book-ch4'},
-  {n:5,r:'V',  d:'1425–1533',    t:'возвышение москвы',s:'Иван III, Угра, Третий Рим', f:'Возвышение Москвы, Иван III', img:'home/p5', alt:'Иван III, гравюра из книги А. Теве, 1584', sec:17,k:'hist-book-ch5'},
-  {n:6,r:'VI', d:'1533–1584',    t:'иван грозный',     s:'Казань, опричнина, Сибирь', f:'Иван Грозный, Казань, Сибирь', img:'home/p6', alt:'Иван Грозный, парсуна, фрагмент', sec:17,k:'hist-book-ch6'},
-  {n:7,r:'VII',d:'1598–1618',    t:'смута',            s:'Самозванцы, ополчение, новая династия', f:'Смутное время', img:'home/p7', alt:'К. Маковский. «Воззвание Минина к нижегородцам», 1896, фрагмент', sec:17,k:'hist-book-v1'}
+  {n:1,r:'I',  d:'VI век – 882', t:'до руси',          s:'Степь, славяне, Византия, варяги', f:'До Руси: степь, славяне, Византия, варяги', img:'home/p1', mp:'50% 45%', alt:'Н. Рерих. «Заморские гости», 1901, фрагмент', sec:23,k:'hist-book-ch1'},
+  {n:2,r:'II', d:'882–1132',     t:'киевская русь',    s:'Князья, крещение, Ярослав Мудрый', f:'Киевская Русь и крещение', img:'home/p2', mp:'50% 12%', alt:'Богоматерь Оранта, мозаика Софии Киевской, 1040-е, фрагмент', sec:17,k:'hist-book-ch2'},
+  {n:3,r:'III',d:'1132–1237',    t:'раздробленность',  s:'Новгород, Галич, Владимир', f:'Раздробленность: Новгород, Галич, Владимир', img:'home/p3', mp:'50% 40%', alt:'А. Рябушкин. «Новгородское вече», фрагмент', sec:17,k:'hist-book-ch3'},
+  {n:4,r:'IV', d:'1237–1430',    t:'орда и литва',     s:'Золотая Орда и Великое княжество Литовское', f:'Орда и Великое княжество Литовское', img:'home/p4', mp:'50% 35%', alt:'Куликовская битва, миниатюра XVII века, фрагмент', sec:17,k:'hist-book-ch4'},
+  {n:5,r:'V',  d:'1425–1533',    t:'возвышение москвы',s:'Иван III, Угра, Третий Рим', f:'Возвышение Москвы, Иван III', img:'home/p5', mp:'50% 30%', alt:'Иван III, гравюра из книги А. Теве, 1584', sec:17,k:'hist-book-ch5'},
+  {n:6,r:'VI', d:'1533–1584',    t:'иван грозный',     s:'Казань, опричнина, Сибирь', f:'Иван Грозный, Казань, Сибирь', img:'home/p6', mp:'50% 40%', alt:'Иван Грозный, парсуна, фрагмент', sec:17,k:'hist-book-ch6'},
+  {n:7,r:'VII',d:'1598–1618',    t:'смута',            s:'Самозванцы, ополчение, новая династия', f:'Смутное время', img:'home/p7', mp:'50% 40%', alt:'К. Маковский. «Воззвание Минина к нижегородцам», 1896, фрагмент', sec:17,k:'hist-book-v1'}
 ];
 var READ={},CUR=null;
 function localRead(p){try{var r=JSON.parse(localStorage.getItem(p.k)||'null');return r&&r.read?Object.keys(r.read).length:0}catch(e){return 0}}
@@ -193,6 +241,35 @@ function render(){
   else cap.textContent='Вы ещё не начали читать';
 }
 render();
+
+/* введение к части: текст и акты взяты из самих глав */
+var INTRO={"1": {"lead": "Эта история начинается там, где ещё нет ни Руси, ни русских. Есть степь, по которой идут кочевники, лес, где расчищают поля славяне, и реки, по которым чужаки с севера плывут за серебром. Из их встречи родится страна.", "acts": [["act1", "Степь и лес"], ["act2", "Откуда славяне"], ["act3", "Серебро и каганы"], ["act4", "Призвание и Киев"]]}, "2": {"lead": "За два с половиной века союз князей-сборщиков дани превратился в одну из крупнейших держав Европы. Её правители ходили войной на Константинополь, а потом крестились по его обряду, строили соборы по образцу Царьграда и выдавали дочерей за королей Франции, Венгрии и Норвегии.", "acts": [["act1", "Князья-сборщики дани"], ["act2", "Святослав"], ["act3", "Выбор веры"], ["act4", "Ярослав и наследники"]]}, "3": {"lead": "Когда умер последний князь, которого слушалась вся Русь, держава не рухнула, а разошлась на полтора десятка земель. Во Владимире князья строили белокаменные соборы и правили как хозяева, в Новгороде их приглашали и изгоняли на вече, в Галиче их судьбу решали бояре, а в степи по-прежнему стояли половцы.", "acts": [["act1", "Почему распалась держава"], ["act2", "Владимиро-Суздальская земля"], ["act3", "Господин Великий Новгород"], ["act4", "Галич, Волынь и поход Игоря"]]}, "4": {"lead": "За три зимы войско Батыя прошло от Рязани до Киева, и Русь распалась на два мира. Северо-восток платил дань ханам Золотой Орды и боролся за их ярлыки, а запад и юг один за другим входили в Великое княжество Литовское. Между ними медленно поднималась Москва.", "acts": [["act1", "Нашествие"], ["act2", "Александр и Орда"], ["act3", "Литва"], ["act4", "Москва и Куликово поле"]]}, "5": {"lead": "За одно столетие Московское княжество прошло путь от гражданской войны, в которой великого князя ослепил двоюродный брат, до государства всея Руси с итальянским Кремлём, двуглавым орлом и государем, перед которым, по словам иностранцев, трепетали все. Новгородское вече замолчало, Орда ушла от Угры, а Москва назвала себя Третьим Римом.", "acts": [["act1", "Война внуков"], ["act2", "Флоренция и Царьград"], ["act3", "Иван III"], ["act4", "Василий III"]]}, "6": {"lead": "Трёхлетний сирота, ставший первым венчанным русским царём, начал с реформ и взятия Казани, а кончил опричниной, сожжённой Москвой и проигранной войной. За полвека его правления страна выросла почти вдвое, вышла к Каспию и перешла Урал, но заплатила за это разорением, которое через двадцать лет обернётся Смутой.", "acts": [["act1", "Сирота на троне"], ["act2", "Реформы и Казань"], ["act3", "Ливонская война и опричнина"], ["act4", "Ермак и Сибирь"]]}, "7": {"lead": "За двадцать лет Московское царство пережило пресечение династии, страшный голод, трёх самозванцев, гражданскую войну, польский гарнизон в Кремле и шведов в Новгороде, и всё же уцелело. Как это получилось и почему об этом до сих пор спорят?", "acts": [["act1", "Пустой трон"], ["act2", "Царь Димитрий"], ["act3", "Война всех"], ["act4", "Ополчение"]]}};
+var sheet=document.getElementById('sheet'),lastFocus=null;
+function openPart(n){
+  var p=PARTS[n-1],it=INTRO[n],r=Math.min(READ[n]||0,p.sec),pc=Math.round(r/p.sec*100);
+  document.getElementById('shI').src='img/'+p.img+'.jpg';document.getElementById('shI').style.objectPosition=p.mp;document.getElementById('shI').alt=p.alt;
+  document.getElementById('shN').textContent='Часть '+p.r+' · '+p.d;
+  document.getElementById('shT').textContent=p.t;
+  document.getElementById('shL').textContent=it.lead;
+  document.getElementById('shA').innerHTML=it.acts.map(function(a,i){return '<li><span>'+(i+1)+'</span>'+a[1]+'</li>'}).join('');
+  document.getElementById('shP').innerHTML=pc>0?'<div class="mini" title="Прочитано '+pc+'%"><span><i style="width:'+pc+'%"></i></span></div>':'';
+  var go=document.getElementById('shGo');go.href='ch'+n+'.html';
+  go.textContent=(CUR===n||(pc>0&&pc<100))?'Продолжить чтение':'Читать часть '+p.r;
+  lastFocus=document.activeElement;
+  sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+  sheet.querySelector('.box').scrollTop=0;
+  setTimeout(function(){go.focus({preventScroll:true})},50);
+}
+function closePart(){
+  sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  if(lastFocus)lastFocus.focus({preventScroll:true});
+}
+document.getElementById('grid').addEventListener('click',function(e){
+  var a=e.target.closest('a.tile');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+  e.preventDefault();openPart(+a.getAttribute('href').match(/\d+/)[0]);
+});
+sheet.addEventListener('click',function(e){if(e.target.closest('[data-close]'))closePart()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet.classList.contains('open'))closePart()});
 </script>
 <script src="config.js?v=9"></script>
 <script src="supabase.js?v=9"></script>
