@@ -12,8 +12,9 @@
 :root{
   color-scheme:light;
   --red:#C8401A;--ink:#2A1510;
-  --bg:#F1F1F0;              /* серый фон */
-  --card:#FFFFFF;
+  --bg:#FFFFFF;              /* белый фон */
+  --card:#F4F4F2;            /* светло-серые блоки на белом */
+  --chip:#F1F1EF;
   --ink-2:#77746F;           /* второстепенный текст */
   --ink-3:#A3A09B;
   --track:#E7E6E3;
@@ -55,8 +56,8 @@ main{padding:28px 0 96px}
 .row .rt{flex:1;min-width:0}
 .row b{display:block;font:700 17px/1.3 Manrope,sans-serif}
 .row span{display:block;margin-top:2px;font:500 15px/1.4 Manrope,sans-serif;color:var(--ink-2)}
-.row .ghost{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--bg);font:700 14px Manrope,sans-serif;color:var(--ink)}
-.row:hover .ghost{background:#E6E6E4}
+.row .ghost{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#fff;font:700 14px Manrope,sans-serif;color:var(--ink)}
+.row:hover .ghost{background:#EAEAE8}
 
 /* сетка частей */
 h2{font:400 34px/1.1 'Ruslan Display',serif;margin:64px 0 24px}
@@ -108,27 +109,25 @@ a.tile:hover .pic img{transform:scale(1.04)}
   h2{font-size:26px;margin:44px 0 16px}
   .tx{padding:12px 0 6px}
   .no{font-size:11px;letter-spacing:.06em}
-  .tt{font-size:15px;line-height:1.18;margin-top:7px;overflow-wrap:break-word}
+  .tt{font-size:20px;line-height:1.15;margin-top:7px;white-space:normal}
 
   .ts{display:none}
   .mini{padding-top:12px}
   .tile.soon .pic b{font-size:30px}
 }
-/* самое длинное слово («раздробленность») помещается в половину экрана */
-@media (max-width:420px){.tt{font-size:min(15px,calc((50vw - 24px) / 10.6))}}
 @media (max-width:370px){.no{font-size:10px}}
 /* окно части: короткое введение */
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden}
 .sheet.open{visibility:visible}
 .sheet .bd{position:absolute;inset:0;background:rgba(20,16,14,.42);opacity:0;transition:opacity .2s ease}
 .sheet.open .bd{opacity:1}
-.sheet .box{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--card);border-radius:24px;display:grid;grid-template-columns:340px 1fr;opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .25s ease}
+.sheet .box{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#fff;border-radius:24px;display:grid;grid-template-columns:340px 1fr;opacity:0;transform:translateY(12px);transition:opacity .2s ease,transform .25s ease}
 .sheet.open .box{opacity:1;transform:none}
 .sheet .im{background:#E8E6E2;min-height:100%}
 .sheet .im img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
 .sheet .bx{padding:36px 40px 36px}
 .sheet .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:400 22px/1 Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.sheet .x:hover{background:var(--bg)}
+.sheet .x:hover{background:var(--chip)}
 .sheet .no{display:block}
 .sheet h3{font:400 34px/1.05 'Ruslan Display',serif;margin:12px 0 16px}
 .sheet .ld{font:400 17px/1.6 Literata,serif;color:var(--ink);margin:0 0 28px}
@@ -139,7 +138,7 @@ a.tile:hover .pic img{transform:scale(1.04)}
 .sheet .mini{padding:0 0 22px;margin:0}
 .sheet .facts{margin:-10px 0 26px;font:600 14px/1.4 Manrope,sans-serif;color:var(--ink-2)}
 .sheet .more{list-style:none;margin:6px 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.sheet .more li{padding:7px 12px;border-radius:999px;background:var(--bg);font:600 13px/1.25 Manrope,sans-serif;color:var(--ink-2)}
+.sheet .more li{padding:7px 12px;border-radius:999px;background:var(--chip);font:600 13px/1.25 Manrope,sans-serif;color:var(--ink-2)}
 .sheet .btn{width:100%}
 body.lock{overflow:hidden}
 @media (max-width:760px){
@@ -153,7 +152,7 @@ body.lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#F1F1F0">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="История"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#FFFFFF">
 </head>
 <body>
 <header id="top">
@@ -237,6 +236,7 @@ function render(){
   h+='<li><div class="tile soon" aria-label="Части с восьмой по четырнадцатую готовятся"><div class="pic"><b>VIII–XIV</b></div>'
     +'<div class="tx"><span class="no">Части VIII–XIV</span><span class="tt">готовятся</span></div></div></li>';
   g.innerHTML=h;
+  if(window.fitTitles)setTimeout(fitTitles,0);
 
   var pct=tot?Math.round(done/tot*100):0;
   document.getElementById('fill').style.width=pct+'%';
@@ -250,6 +250,16 @@ function render(){
 }
 render();
 
+/* телефон: названия частей крупные; если длинное слово не влезает в колонку, уменьшаем только его */
+function fitTitles(){
+  document.querySelectorAll('.grid .tt').forEach(function(el){
+    el.style.fontSize='';
+    var base=parseFloat(getComputedStyle(el).fontSize),fs=base;
+    while(fs>12&&el.scrollWidth>el.clientWidth+1){fs-=0.5;el.style.fontSize=fs+'px'}
+  });
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitTitles);
+window.addEventListener('resize',fitTitles);
 /* введение к части: текст и акты взяты из самих глав */
 var INTRO={"1": {"lead": "Эта история начинается там, где ещё нет ни Руси, ни русских. Есть степь, по которой идут кочевники, лес, где расчищают поля славяне, и реки, по которым чужаки с севера плывут за серебром. Из их встречи родится страна.", "acts": [["act1", "Степь и лес"], ["act2", "Откуда славяне"], ["act3", "Серебро и каганы"], ["act4", "Призвание и Киев"]], "more": ["Итоги", "Конспект", "Как мы это знаем", "Власть", "Общество", "Экономика", "Повседневность", "Вера и мировоззрение", "Культура и искусство", "Мир вокруг", "Голоса эпохи", "Расследование", "Миф и факт: Синеус и Трувор", "Как это помнили", "Что почитать", "Видео и аудио", "Источники", "Тест"], "min": 50, "map": true, "test": true}, "2": {"lead": "За два с половиной века союз князей-сборщиков дани превратился в одну из крупнейших держав Европы. Её правители ходили войной на Константинополь, а потом крестились по его обряду, строили соборы по образцу Царьграда и выдавали дочерей за королей Франции, Венгрии и Норвегии.", "acts": [["act1", "Князья-сборщики дани"], ["act2", "Святослав"], ["act3", "Выбор веры"], ["act4", "Ярослав и наследники"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: крещение огнём и мечом", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 30, "map": true, "test": true}, "3": {"lead": "Когда умер последний князь, которого слушалась вся Русь, держава не рухнула, а разошлась на полтора десятка земель. Во Владимире князья строили белокаменные соборы и правили как хозяева, в Новгороде их приглашали и изгоняли на вече, в Галиче их судьбу решали бояре, а в степи по-прежнему стояли половцы.", "acts": [["act1", "Почему распалась держава"], ["act2", "Владимиро-Суздальская земля"], ["act3", "Господин Великий Новгород"], ["act4", "Галич, Волынь и поход Игоря"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: «Слово» — подделка?", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 20, "map": true, "test": true}, "4": {"lead": "За три зимы войско Батыя прошло от Рязани до Киева, и Русь распалась на два мира. Северо-восток платил дань ханам Золотой Орды и боролся за их ярлыки, а запад и юг один за другим входили в Великое княжество Литовское. Между ними медленно поднималась Москва.", "acts": [["act1", "Нашествие"], ["act2", "Александр и Орда"], ["act3", "Литва"], ["act4", "Москва и Куликово поле"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: Ледовое побоище", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 20, "map": true, "test": true}, "5": {"lead": "За одно столетие Московское княжество прошло путь от гражданской войны, в которой великого князя ослепил двоюродный брат, до государства всея Руси с итальянским Кремлём, двуглавым орлом и государем, перед которым, по словам иностранцев, трепетали все. Новгородское вече замолчало, Орда ушла от Угры, а Москва назвала себя Третьим Римом.", "acts": [["act1", "Война внуков"], ["act2", "Флоренция и Царьград"], ["act3", "Иван III"], ["act4", "Василий III"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: разорванная басма", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 20, "map": true, "test": true}, "6": {"lead": "Трёхлетний сирота, ставший первым венчанным русским царём, начал с реформ и взятия Казани, а кончил опричниной, сожжённой Москвой и проигранной войной. За полвека его правления страна выросла почти вдвое, вышла к Каспию и перешла Урал, но заплатила за это разорением, которое через двадцать лет обернётся Смутой.", "acts": [["act1", "Сирота на троне"], ["act2", "Реформы и Казань"], ["act3", "Ливонская война и опричнина"], ["act4", "Ермак и Сибирь"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: ослеплённые зодчие", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 20, "map": true, "test": true}, "7": {"lead": "За двадцать лет Московское царство пережило пресечение династии, страшный голод, трёх самозванцев, гражданскую войну, польский гарнизон в Кремле и шведов в Новгороде, и всё же уцелело. Как это получилось и почему об этом до сих пор спорят?", "acts": [["act1", "Пустой трон"], ["act2", "Царь Димитрий"], ["act3", "Война всех"], ["act4", "Ополчение"]], "more": ["Вера", "Народы", "Язык и быт", "Экономика", "Голоса эпохи", "Спор историков", "Миф и факт: Сусанин", "Как это помнили", "Конспект", "Видео и аудио", "Источники", "Тест"], "min": 40, "map": true, "test": true}};
 var sheet=document.getElementById('sheet'),lastFocus=null;
