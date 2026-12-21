@@ -61,13 +61,13 @@ main{padding:28px 0 96px}
 /* сетка частей */
 h2{font:400 34px/1.1 'Ruslan Display',serif;margin:64px 0 24px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.tile{height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:transform .2s ease}
+.tile{height:100%;display:flex;flex-direction:column;background:transparent;text-decoration:none;transition:transform .2s ease}
 a.tile:hover{transform:translateY(-3px)}
 a.tile:hover .pic img{transform:scale(1.04)}
 /* иллюстрации эпох: цветные чередуются с подлинно чёрно-белыми (гравюры, рисунки, фото); плотное кадрирование */
-.pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:#E8E6E2}
+.pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:#E8E6E2;border-radius:var(--r)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.tx{flex:1;display:flex;flex-direction:column;padding:18px 18px 20px}
+.tx{flex:1;display:flex;flex-direction:column;padding:16px 0 8px}
 .no{font:700 12px/1.2 Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .tt{font:400 21px/1.12 'Ruslan Display',serif;margin:10px 0 0}
 .ts{font:400 15px/1.45 Literata,serif;color:var(--ink);margin:8px 0 0}
@@ -104,7 +104,7 @@ a.tile:hover .pic img{transform:scale(1.04)}
   .row span{font-size:14px}
   .row .ghost{display:none}
   h2{font-size:26px;margin:44px 0 16px}
-  .tx{padding:12px 12px 16px}
+  .tx{padding:12px 0 6px}
   .no{font-size:11px;letter-spacing:.06em}
   .tt{font-size:15px;line-height:1.18;margin-top:7px;overflow-wrap:break-word}
 
@@ -113,7 +113,7 @@ a.tile:hover .pic img{transform:scale(1.04)}
   .tile.soon .pic b{font-size:30px}
 }
 /* самое длинное слово («раздробленность») помещается в половину экрана */
-@media (max-width:420px){.tt{font-size:min(15px,calc((50vw - 46px) / 10.6))}}
+@media (max-width:420px){.tt{font-size:min(15px,calc((50vw - 24px) / 10.6))}}
 @media (max-width:370px){.no{font-size:10px}}
 /* окно части: короткое введение */
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden}
